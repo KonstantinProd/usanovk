@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>B2C: воронка для продукта 1 (курс)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --ink:#1a1a1a; --ink-2:#4a4a4a; --ink-3:#8a8a8a;
+  --line:#ececec; --bg:#ffffff; --bg-soft:#f7f7f7;
+  --accent:#1F3A5F; --accent-soft:#eef3f9;
+  --warm:#B83A3A; --warm-soft:#F7EAEA;
+  --cold:#3A5F8A; --cold-soft:#EAF0F7;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{
+  font-family:'Montserrat',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:14.5px;line-height:1.65;font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:840px;margin:64px auto;padding:0 28px}
+h1{font-size:29px;font-weight:700;letter-spacing:-0.02em;margin:0 0 14px}
+.lead{color:var(--ink-2);font-size:15px;line-height:1.55;margin:0 0 32px;font-weight:400}
+h2{font-size:18px;font-weight:600;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.diagram{margin:8px 0 24px}
+.diagram svg{display:block;width:100%;height:auto}
+.legend{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:18px 32px;
+  margin:0 0 8px;padding:0;
+}
+.legend > div{margin:0}
+.legend dt{font-weight:600;font-size:13.5px;color:var(--ink);margin:0 0 3px}
+.legend dd{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.note{color:var(--ink-3);font-size:12.5px;margin:6px 0 0}
+.tag-warm{
+  display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:3px;
+  background:var(--warm-soft);color:var(--warm);font-weight:600;
+  letter-spacing:0.03em;margin-left:6px;
+}
+.tag-cold{
+  display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:3px;
+  background:var(--cold-soft);color:var(--cold);font-weight:600;
+  letter-spacing:0.03em;margin-left:6px;
+}
+.callout{
+  border-left:3px solid var(--ink);padding:6px 16px;margin:16px 0;
+  color:var(--ink-2);font-size:13.5px;
+}
+.callout.warn{border-left-color:#b8860b}
+.callout.warn b{color:#8a6508}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px}
+th{text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink);font-weight:600;font-size:12.5px;letter-spacing:0.02em}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.num{font-family:'JetBrains Mono',monospace;font-weight:500;white-space:nowrap;font-size:12.5px}
+@media (max-width:640px){ .legend{grid-template-columns:1fr} }
+</style>
+<style id="site-skin">
+:root{--ink:#111014;--ink-2:#3b3942;--ink-3:#797680;--line:rgba(17,16,20,.13);--line-2:rgba(17,16,20,.07);--bg:#f7f6f2;--bg-soft:#fffefa;--accent:#4334ff;--accent-soft:#eae7ff}
+html{scroll-behavior:smooth;scroll-padding-top:170px;-webkit-text-size-adjust:100%}
+body{background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important;font-family:"Montserrat",system-ui,sans-serif!important;line-height:1.7!important}
+.wrap{max-width:980px!important;margin:0 auto!important;padding:172px 28px 70px!important}
+h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-.045em!important;font-weight:600!important;color:var(--ink)!important;margin-bottom:18px!important}
+h2{font-size:22px!important;line-height:1.25!important;letter-spacing:-.02em!important;color:var(--ink)!important;border-color:var(--line)!important;margin-top:42px!important}
+h3{color:var(--ink-soft)!important;font-size:15px!important}
+p,li,td,th{color:var(--ink-soft)}
+a{color:var(--accent)!important;border-bottom-color:rgba(67,52,255,.3)!important}
+a:hover{border-bottom-color:var(--accent)!important}
+table{font-size:13px!important}
+th{border-bottom:2px solid var(--ink)!important;color:var(--ink)!important}
+td{border-bottom:1px solid var(--line)!important}
+.formula,.toc,.conclusion{background:var(--bg-soft)!important}
+.conclusion strong{color:var(--accent)!important}
+.callout{border-left-color:var(--accent)!important}
+small,.src,.note{color:var(--ink-3)!important}
+.docnav{position:sticky;top:0;z-index:90;background:rgba(247,246,242,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.docnav__in{max-width:980px;margin:auto;padding:0 28px;height:54px;display:flex;align-items:center;gap:18px}
+.docnav__back{font-size:12px!important;color:var(--muted)!important;border:0!important;white-space:nowrap}
+.docnav__back:hover{color:var(--accent)!important}
+.docnav__title{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docnav__toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:980px;margin:auto;padding:0 28px 10px;scroll-behavior:smooth}
+.docnav__toc::-webkit-scrollbar{display:none}
+.docnav__toc a{font-size:10.5px;border:1px solid var(--line)!important;border-radius:999px;padding:5px 7px;white-space:nowrap;color:var(--ink-soft)!important;transition:background .3s,color .3s}
+.docnav__toc a:hover{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)!important}
+@media(min-width:861px){.docnav__toc{flex-wrap:wrap;row-gap:6px;padding-bottom:10px}}
+.docnav__bar{display:block;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.docnav.is-current a[data-hit]{background:var(--accent);color:#fff!important;border-color:var(--accent)!important}
+@media(max-width:860px){.wrap{padding:110px 18px 50px!important}.docnav__in,.docnav__toc{padding-left:18px;padding-right:18px}.docnav__title{font-size:12px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.docnav__bar');
+  var nav=document.querySelector('.docnav');
+  var hits=Array.prototype.slice.call(document.querySelectorAll('[data-hit]'));
+  function update(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+    var best=null;
+    hits.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<180)best=a;});
+    if(nav){hits.forEach(function(a){a.classList.remove('is-current')});if(best)best.classList.add('is-current')}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+});
+</script>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+</head>
+<body>
+<header class="docnav"><div class="docnav__in"><a class="docnav__back" href="index.html">← Карта проекта</a><span class="docnav__title">B2C: воронка для продукта 1 (курс)</span></div><nav class="docnav__toc" aria-label="Оглавление документа"><a href="#sec-1" data-hit>Каналы — разной температуры</a><a href="#sec-2" data-hit>Раздельные посадочные — зачем</a><a href="#sec-3" data-hit>Этапы воронки</a><a href="#sec-4" data-hit>Ориентиры из b2c-metrics (агрегаты по 8 кейсам)</a></nav><i class="docnav__bar"></i></header>
+
+<div class="wrap">
+
+<h1>B2C: воронка для продукта 1 (курс)</h1>
+<p class="lead">Путь клиента к курсу: 5 каналов трафика разной температуры → <b>5 раздельных посадочных с UTM</b> → единый лендинг продукта → заявка → покупка Трипваера (4 500 ₽) или Стандарта (15 000 ₽). Скидка 15 % — апгрейд с мини-курса на основной за 48 часов.</p>
+
+<div class="diagram">
+
+<svg viewBox="0 0 920 740" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="B2C воронка Продукта 1: каналы, посадочные с UTM, лендинг, заявка, Трипваер, Стандарт">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1F3A5F"/>
+    </marker>
+  </defs>
+
+  <style>
+    .node{fill:#EEF3F9;stroke:#1F3A5F;stroke-width:1.5}
+    .node-main{fill:#EEF3F9;stroke:#1F3A5F;stroke-width:2.5}
+    .node-warm{fill:#F7EAEA;stroke:#B83A3A;stroke-width:1.5}
+    .node-cold{fill:#EAF0F7;stroke:#3A5F8A;stroke-width:1.5}
+    .node-land{fill:#F7F7F7;stroke:#4A4A4A;stroke-width:1.2;stroke-dasharray:4 2}
+    .t-title{font-family:'Montserrat',sans-serif;font-weight:600;font-size:13px;fill:#1A1A1A}
+    .t-sub{font-family:'Montserrat',sans-serif;font-weight:400;font-size:10.5px;fill:#4A4A4A}
+    .t-cpl{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:10.5px;fill:#8A8A8A}
+    .t-warm{font-family:'Montserrat',sans-serif;font-weight:600;font-size:10px;fill:#B83A3A;letter-spacing:0.04em}
+    .t-cold{font-family:'Montserrat',sans-serif;font-weight:600;font-size:10px;fill:#3A5F8A;letter-spacing:0.04em}
+    .t-label{font-family:'Montserrat',sans-serif;font-weight:500;font-size:11.5px;fill:#1F3A5F}
+    .t-annot{font-family:'Montserrat',sans-serif;font-weight:500;font-size:10.5px;fill:#8A8A8A}
+    .line{stroke:#1F3A5F;stroke-width:1.4;fill:none}
+  </style>
+
+  <!-- ===================== Row 1: 5 каналов ===================== -->
+
+  <rect class="node-warm" x="20"  y="30" width="160" height="88" rx="4"/>
+  <text class="t-title" x="100" y="58" text-anchor="middle">Виральный YouTube</text>
+  <text class="t-cpl"   x="100" y="78" text-anchor="middle">CPL 300–500 ₽</text>
+  <text class="t-warm"  x="100" y="102" text-anchor="middle">ТЁПЛЫЙ</text>
+
+  <rect class="node-cold" x="200" y="30" width="160" height="88" rx="4"/>
+  <text class="t-title" x="280" y="58" text-anchor="middle">Таргет в соцсетях</text>
+  <text class="t-cpl"   x="280" y="78" text-anchor="middle">CPL 600–900 ₽</text>
+  <text class="t-cold"  x="280" y="102" text-anchor="middle">ХОЛОДНЫЙ</text>
+
+  <rect class="node-warm" x="380" y="30" width="160" height="88" rx="4"/>
+  <text class="t-title" x="460" y="58" text-anchor="middle">SEO + блоги</text>
+  <text class="t-cpl"   x="460" y="78" text-anchor="middle">CPL 400–700 ₽</text>
+  <text class="t-warm"  x="460" y="102" text-anchor="middle">ТЁПЛЫЙ</text>
+
+  <rect class="node-warm" x="560" y="30" width="160" height="88" rx="4"/>
+  <text class="t-title" x="640" y="58" text-anchor="middle">Партнёрские</text>
+  <text class="t-cpl"   x="640" y="78" text-anchor="middle">CPL 800–1 200 ₽</text>
+  <text class="t-warm"  x="640" y="102" text-anchor="middle">ТЁПЛЫЙ</text>
+
+  <rect class="node-cold" x="740" y="30" width="160" height="88" rx="4"/>
+  <text class="t-title" x="820" y="58" text-anchor="middle">Контекстная</text>
+  <text class="t-cpl"   x="820" y="78" text-anchor="middle">CPL 1 000–1 500 ₽</text>
+  <text class="t-cold"  x="820" y="102" text-anchor="middle">ХОЛОДНЫЙ</text>
+
+  <!-- ===================== Row 2: 5 посадочных с UTM ===================== -->
+
+  <line class="line" x1="100" y1="118" x2="100" y2="150" marker-end="url(#arrow)"/>
+  <line class="line" x1="280" y1="118" x2="280" y2="150" marker-end="url(#arrow)"/>
+  <line class="line" x1="460" y1="118" x2="460" y2="150" marker-end="url(#arrow)"/>
+  <line class="line" x1="640" y1="118" x2="640" y2="150" marker-end="url(#arrow)"/>
+  <line class="line" x1="820" y1="118" x2="820" y2="150" marker-end="url(#arrow)"/>
+
+  <rect class="node-land" x="20"  y="156" width="160" height="70" rx="4"/>
+  <text class="t-title" x="100" y="182" text-anchor="middle">Посадочная 1</text>
+  <text class="t-sub"   x="100" y="200" text-anchor="middle">скрипт «продолжение»</text>
+  <text class="t-cpl"   x="100" y="216" text-anchor="middle">utm_source=youtube</text>
+
+  <rect class="node-land" x="200" y="156" width="160" height="70" rx="4"/>
+  <text class="t-title" x="280" y="182" text-anchor="middle">Посадочная 2</text>
+  <text class="t-sub"   x="280" y="200" text-anchor="middle">скрипт «знакомство»</text>
+  <text class="t-cpl"   x="280" y="216" text-anchor="middle">utm_source=target</text>
+
+  <rect class="node-land" x="380" y="156" width="160" height="70" rx="4"/>
+  <text class="t-title" x="460" y="182" text-anchor="middle">Посадочная 3</text>
+  <text class="t-sub"   x="460" y="200" text-anchor="middle">скрипт «запрос → решение»</text>
+  <text class="t-cpl"   x="460" y="216" text-anchor="middle">utm_source=seo</text>
+
+  <rect class="node-land" x="560" y="156" width="160" height="70" rx="4"/>
+  <text class="t-title" x="640" y="182" text-anchor="middle">Посадочная 4</text>
+  <text class="t-sub"   x="640" y="200" text-anchor="middle">скрипт «рекомендация»</text>
+  <text class="t-cpl"   x="640" y="216" text-anchor="middle">utm_source=affiliate</text>
+
+  <rect class="node-land" x="740" y="156" width="160" height="70" rx="4"/>
+  <text class="t-title" x="820" y="182" text-anchor="middle">Посадочная 5</text>
+  <text class="t-sub"   x="820" y="200" text-anchor="middle">скрипт «ключ → оффер»</text>
+  <text class="t-cpl"   x="820" y="216" text-anchor="middle">utm_source=context</text>
+
+  <!-- ===================== Слияние → единый лендинг ===================== -->
+
+  <line class="line" x1="100" y1="226" x2="100" y2="256"/>
+  <line class="line" x1="280" y1="226" x2="280" y2="256"/>
+  <line class="line" x1="460" y1="226" x2="460" y2="256"/>
+  <line class="line" x1="640" y1="226" x2="640" y2="256"/>
+  <line class="line" x1="820" y1="226" x2="820" y2="256"/>
+  <line class="line" x1="100" y1="256" x2="820" y2="256"/>
+  <line class="line" x1="460" y1="256" x2="460" y2="286" marker-end="url(#arrow)"/>
+
+  <!-- ===================== Единый лендинг продукта ===================== -->
+
+  <rect class="node" x="300" y="292" width="320" height="70" rx="4"/>
+  <text class="t-title" x="460" y="322" text-anchor="middle">Единый лендинг продукта</text>
+  <text class="t-sub"   x="460" y="344" text-anchor="middle">курс · снимает возражения · объясняет продукт</text>
+
+  <line class="line" x1="460" y1="362" x2="460" y2="392" marker-end="url(#arrow)"/>
+
+  <!-- ===================== Заявка ===================== -->
+
+  <rect class="node" x="300" y="398" width="320" height="70" rx="4"/>
+  <text class="t-title" x="460" y="428" text-anchor="middle">Заявка</text>
+  <text class="t-sub"   x="460" y="450" text-anchor="middle">квалификация · выбор продукта</text>
+
+  <!-- ===================== Развилка ===================== -->
+
+  <line class="line" x1="460" y1="468" x2="460" y2="506"/>
+  <line class="line" x1="260" y1="506" x2="660" y2="506"/>
+  <line class="line" x1="260" y1="506" x2="260" y2="542" marker-end="url(#arrow)"/>
+  <line class="line" x1="660" y1="506" x2="660" y2="542" marker-end="url(#arrow)"/>
+
+  <rect class="node"      x="120" y="548" width="280" height="70" rx="4"/>
+  <text class="t-title"   x="260" y="578" text-anchor="middle">Трипваер</text>
+  <text class="t-sub"     x="260" y="600" text-anchor="middle">мини-курс · 4 500 ₽</text>
+
+  <rect class="node-main" x="520" y="548" width="280" height="70" rx="4"/>
+  <text class="t-title"   x="660" y="578" text-anchor="middle">Стандарт</text>
+  <text class="t-sub"     x="660" y="600" text-anchor="middle">основной курс · 15 000 ₽</text>
+
+  <!-- ===================== Трипваер → Стандарт ===================== -->
+
+  <line class="line" x1="400" y1="583" x2="518" y2="583" marker-end="url(#arrow)"/>
+  <text class="t-label" x="459" y="573" text-anchor="middle">Скидка 15 %</text>
+  <text class="t-annot" x="459" y="633" text-anchor="middle">апгрейд за 48 часов</text>
+
+</svg>
+
+</div>
+
+<h2 id="sec-1">Каналы — разной температуры</h2>
+<dl class="legend">
+  <div>
+    <dt>Виральный YouTube <span class="tag-warm">тёплый</span></dt>
+    <dd>CPL 300–500 ₽. Сначала смотрит контент, потом кликает. Органика, доверие к автору.</dd>
+  </div>
+  <div>
+    <dt>Таргет в соцсетях <span class="tag-cold">холодный</span></dt>
+    <dd>CPL 600–900 ₽. Прерывание. Человек не искал — ему показали.</dd>
+  </div>
+  <div>
+    <dt>SEO + блоги <span class="tag-warm">тёплый</span></dt>
+    <dd>CPL 400–700 ₽. Пришёл по конкретному запросу — уже в задаче.</dd>
+  </div>
+  <div>
+    <dt>Партнёрские программы <span class="tag-warm">тёплый</span></dt>
+    <dd>CPL 800–1 200 ₽. Пришёл по рекомендации — базовое доверие есть.</dd>
+  </div>
+  <div>
+    <dt>Контекстная реклама <span class="tag-cold">холодный</span></dt>
+    <dd>CPL 1 000–1 500 ₽. Прерывание. Дорого, но целевая аудитория по ключам.</dd>
+  </div>
+</dl>
+<p class="note">CPL по каналам — бенчмарк по данным научной статьи Skyeng (см. b2c-metrics.html).</p>
+
+<h2 id="sec-2">Раздельные посадочные — зачем</h2>
+
+<p>Каждый канал ведёт на <b>свою посадочную</b> с уникальным UTM. Это даёт две вещи:</p>
+
+<table>
+<thead><tr><th>Что даёт</th><th>Как работает</th></tr></thead>
+<tbody>
+<tr>
+  <td><b>Точный замер CR по каналу</b></td>
+  <td>Если все 5 каналов идут на один лендинг — вы видите только общую конверсию «лендинг → заявка». Не видно, какой канал даёт людей, которые оставляют заявку, а какой — тех, кто уходит. Раздельные посадочные с UTM дают CR отдельно по каждому каналу.</td>
+</tr>
+<tr>
+  <td><b>Разный скрипт под разную температуру</b></td>
+  <td>Тёплый лид с YouTube уже знает автора — ему можно сразу про продукт. Холодный из таргета не знает — нужен блок «кто мы». Партнёрский пришёл по рекомендации — нужен акцент на «блогер X советует». Раздельные посадочные позволяют настроить каждый скрипт отдельно.</td>
+</tr>
+</tbody>
+</table>
+
+<div class="callout warn">
+<b>Единый лендинг продукта — после посадочных.</b> Посадочная — это короткая страница под конкретный канал (5–10 экранов), задача которой — <b>отфильтровать и подготовить</b> лида. Дальше все идут на <b>единый лендинг продукта</b> — там уже подробное описание курса, программа, отзывы, цена. Это даёт чистый замер: посадочные различают источник, лендинг продукта — общая точка.
+</div>
+
+<h2 id="sec-3">Этапы воронки</h2>
+<dl class="legend">
+  <div>
+    <dt>Посадочные с UTM</dt>
+    <dd>5 посадочных под 5 каналов. Каждая — со своим скриптом под температуру трафика. UTM обязателен для замера.</dd>
+  </div>
+  <div>
+    <dt>Единый лендинг продукта</dt>
+    <dd>Общая точка сборки. Программа курса, отзывы, цена, оффер.</dd>
+  </div>
+  <div>
+    <dt>Заявка</dt>
+    <dd>Квалификация клиента. Дальше — выбор продукта.</dd>
+  </div>
+  <div>
+    <dt>Трипваер (мини-курс)</dt>
+    <dd>Низкий порог входа. 4 500 ₽. Цель — дать быстрый результат.</dd>
+  </div>
+  <div>
+    <dt>Стандарт (основной курс)</dt>
+    <dd>Основной продукт. 15 000 ₽. Скидка 15 % — апгрейд с трипваера за 48 часов.</dd>
+  </div>
+</dl>
+
+<h2 id="sec-4">Ориентиры из b2c-metrics (агрегаты по 8 кейсам)</h2>
+
+<table>
+<thead><tr><th>Метрика</th><th class="num">Значение</th><th>Комментарий</th></tr></thead>
+<tbody>
+<tr><td>CPL, медиана</td><td class="num">850 ₽</td><td>Медиана по 8 кейсам 2024–2025</td></tr>
+<tr><td>CR лид → оплата, медиана</td><td class="num">18,73 %</td><td>Разброс 8,24 – 28,92 %</td></tr>
+<tr><td>CAC, медиана</td><td class="num">5 437 ₽</td><td>Разброс 3 071 – 10 619 ₽</td></tr>
+<tr><td>AOV, медиана</td><td class="num">41 000 ₽</td><td>Разброс 18 500 – 91 905 ₽</td></tr>
+</tbody>
+</table>
+
+<div class="callout warn">
+<b>Оговорка по применимости.</b> В b2c-metrics — медианы по 8 кейсам с разными продуктами и чеками (от 18 500 до 91 905 ₽). У продукта 1 AOV ниже: Трипваер 4 500 ₽, Стандарт 15 000 ₽, средний — ниже медианы 41 000 ₽. Значит:
+<ul>
+<li><b>CR может быть выше</b> 18,73 % — низкий чек снижает порог покупки</li>
+<li><b>CAC может быть ниже</b> 5 437 ₽ — при низком CPL и высоком CR</li>
+<li><b>Точные цифры</b> — только после пилота с раздельным учётом по каналам</li>
+</ul>
+</div>
+
+<div class="callout">
+<b>Роль продукта 1 в кейсе.</b> Продукт 1 — этап исследования: гипотеза о дешёвом производстве курсов. По итогам стало ясно, что клиенту нужна не профессия и не разовая услуга, а система снижения издержек. Продукт 1 в план запуска Продукта 2 не входит. Возможное расширение (узкие курсы по инструментам) — гипотеза на год 3+.
+</div>
+
+</div>
+
+</body>
+</html>

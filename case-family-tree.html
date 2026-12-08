@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Family Tree: семейный архив в одном файле — кейс Константина Усанова</title>
+<meta name="description" content="Дерево и фотоальбом в одном HTML-файле: открыл — и работает, без аккаунта, сервера и установки." />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="theme-color" content="#f7f6f2" />
+<meta property="og:title" content="Family Tree: семейный архив в одном файле — кейс Константина Усанова" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111014'/%3E%3Ctext x='50' y='68' font-family='Montserrat,Arial' font-size='50' font-weight='600' fill='%23f7f6f2' text-anchor='middle'%3E%D0%9A%D0%A3%3C/text%3E%3C/svg%3E" />
+</head>
+<body class="case-page">
+<a class="skip" href="#caseRoot">Перейти к содержанию</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="docbar" id="docbar">
+  <div class="docbar__inner">
+    <a class="docbar__back" href="index.html#cases"><span>←</span><span>Все кейсы</span></a>
+    <span class="docbar__title">Family Tree</span>
+    <nav class="docbar__toc" id="docToc" aria-label="Содержание кейса"><a href="#s1" class="docbar__link" data-toc="1"><b>01</b><span>Задача</span></a><a href="#s2" class="docbar__link" data-toc="2"><b>02</b><span>Продукт</span></a><a href="#s3" class="docbar__link" data-toc="3"><b>03</b><span>Решения</span></a><a href="#s4" class="docbar__link" data-toc="4"><b>04</b><span>Результат</span></a></nav>
+    <span class="docbar__count"><b id="tocNow">01</b> / 04</span>
+  </div>
+  <div class="docbar__progress"><i id="progressBar"></i></div>
+</header>
+
+<main id="caseRoot">
+  <header class="case-hero container">
+    <p class="eyebrow">Продукт · offline-first · 2025 — 2026</p>
+    <h1 class="case-hero__title">Family Tree: семейный архив в одном файле</h1>
+    <div class="case-hero__row">
+      <p class="case-hero__lead">Нужен был семейный архив, который открывается сразу: без установки, регистрации, облака и подписки. Готовые сервисы требовали аккаунт, были перегружены функциями или не умели держать фотографии рядом с деревом.</p>
+      <dl class="case-hero__meta">
+        <div><dt>Роль</dt><dd>Продукт и разработка</dd></div>
+        <div><dt>Тип</dt><dd>Web · offline-first</dd></div>
+        <div><dt>Год</dt><dd>2025 — 2026</dd></div>
+      </dl>
+    </div>
+    <div class="projlinks"><a class="projlink projlink--main" href="https://tinomakesdev.github.io/familyTree/index.html" target="_blank" rel="noopener"><span>Открыть демо</span><i>↗</i></a></div>
+  </header>
+
+  <div class="case-cover container"><img src="assets/img/case-family-tree.jpg" alt="Семейное древо с карточками и цветными ветвями" /></div>
+
+  <section class="deck container" aria-label="История кейса"><article class="slide" id="s1" data-slide="1">
+  <div class="slide__main">
+    <p class="slide__kicker">01 · Задача</p>
+    <h2 class="slide__title">Задача: личный архив без сервиса</h2>
+    <p class="slide__lead">Продукт вырос из личной боли: семейное дерево и фотоальбом, которые запускаются двойным щелчком и остаются на компьютере.</p>
+    <ul class="slide__list"><li>Никаких аккаунтов, сервера и синхронизации.</li><li>Никаких сторонних библиотек, сборки и зависимостей.</li><li>Discovery не проводился: гипотезы о пользователях помечены явно.</li></ul>
+    <div class="metrics"><div class="metric"><b>1</b><span>HTML-файл</span></div><div class="metric"><b>0</b><span>зависимостей</span></div><div class="metric"><b>285 КБ</b><span>размер сборки</span></div></div>
+  </div>
+  
+</article>
+<article class="slide" id="s2" data-slide="2">
+  <div class="slide__main">
+    <p class="slide__kicker">02 · Продукт</p>
+    <h2 class="slide__title">Дерево и альбом в одном холсте</h2>
+    <p class="slide__lead">В файле два режима, между которыми не нужно переключать приложения.</p>
+    <ul class="slide__list"><li>Дерево: карточки людей на бесконечном холсте, связи «супруги» и «родитель → ребёнок», цветные ветви.</li><li>Альбом: коллажи-полароиды, подписи, поворот, размер и лайтбокс.</li><li>Экспорт проекта в читаемый .txt и древа в изображение; undo на 40 шагов.</li></ul>
+    <div class="metrics"><div class="metric"><b>2</b><span>режима</span></div><div class="metric"><b>40</b><span>шагов undo</span></div></div>
+  </div>
+  
+</article>
+<article class="slide" id="s3" data-slide="3">
+  <div class="slide__main">
+    <p class="slide__kicker">03 · Решения</p>
+    <h2 class="slide__title">Решения: один файл как стратегия</h2>
+    <p class="slide__lead">Ограничение «один файл, ноль зависимостей» заменило стратегию: когда нет исследования, опираешься на ясные принципы.</p>
+    <ul class="slide__list"><li>Фотографии лежат в реальной папке, а не копируются в хранилище приложения.</li><li>Свободный холст вместо авто-раскладки: пользователь сохраняет свою пространственную модель семьи.</li><li>Связь перетаскиванием с выбором типа: невалидные цели сразу подсвечиваются, есть встроенная помощь.</li></ul>
+    <div class="metrics"><div class="metric"><b>3</b><span>типа связей</span></div><div class="metric"><b>1</b><span>файл на всё</span></div></div>
+  </div>
+  
+</article>
+<article class="slide" id="s4" data-slide="4">
+  <div class="slide__main">
+    <p class="slide__kicker">04 · Результат</p>
+    <h2 class="slide__title">Результат: рабочая сборка v1.3</h2>
+    <p class="slide__lead">Проект доведён до версии, пригодной для другого человека: с валидацией связей, экспортом и понятными отказами.</p>
+    <ul class="slide__list"><li>Проверка связей: не больше одного супруга, не больше двух родителей, без циклов.</li><li>Данные переносятся вместе с HTML-файлом и импортируются обратно.</li><li>Главный вывод: предсказуемый локальный файл ценится выше ещё одного сервиса.</li></ul>
+    <div class="metrics"><div class="metric"><b>v1.3</b><span>релиз</span></div><div class="metric"><b>0</b><span>серверов</span></div></div>
+  </div>
+  
+</article></section>
+
+  <section class="shots container" aria-label="Экраны проекта">
+  <header class="shots__head"><p class="eyebrow" data-reveal>Экраны</p><h2 class="h2" data-reveal>Как это выглядит<span class="accent">.</span></h2></header>
+  <div class="shots__grid"><figure class="shot" data-reveal><button type="button" class="shot__btn" data-zoom="assets/img/screens/family-tree-canvas.jpg" data-alt="Дерево на бесконечном холсте с цветными ветвями." aria-label="Открыть изображение"><img src="assets/img/screens/family-tree-canvas.jpg" alt="Дерево на бесконечном холсте с цветными ветвями." loading="lazy" /><span class="shot__zoom">Открыть ⤢</span></button><figcaption>Дерево на бесконечном холсте с цветными ветвями.</figcaption></figure><figure class="shot" data-reveal><button type="button" class="shot__btn" data-zoom="assets/img/screens/family-drag-connect.jpg" data-alt="Связь перетаскиванием с выбором типа." aria-label="Открыть изображение"><img src="assets/img/screens/family-drag-connect.jpg" alt="Связь перетаскиванием с выбором типа." loading="lazy" /><span class="shot__zoom">Открыть ⤢</span></button><figcaption>Связь перетаскиванием с выбором типа.</figcaption></figure><figure class="shot" data-reveal><button type="button" class="shot__btn" data-zoom="assets/img/screens/family-help.jpg" data-alt="Встроенная помощь и подсказки по жестам." aria-label="Открыть изображение"><img src="assets/img/screens/family-help.jpg" alt="Встроенная помощь и подсказки по жестам." loading="lazy" /><span class="shot__zoom">Открыть ⤢</span></button><figcaption>Встроенная помощь и подсказки по жестам.</figcaption></figure></div>
+</section>
+
+  <section class="case-out container">
+    <div class="case-out__grid">
+      <div><p class="eyebrow">Инструменты</p><ul class="tags"><li>Vanilla JavaScript</li><li>Canvas</li><li>localStorage</li><li>File System Access API</li></ul></div>
+      <div><p class="eyebrow">Что дальше</p><p class="case-out__text">Следующий шаг — проверить решения на реальных пользователях и зафиксировать, что изменилось.</p></div>
+    </div>
+  </section>
+
+  <section class="case-next">
+    <div class="container case-next__inner">
+      <span class="case-next__label">Следующий кейс</span>
+      <a class="case-next__link" href="case-implant-prototype.html"><span>Прототип приложения для подбора имплантов</span><span>→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container footer__inner"><a href="index.html" class="footer__top">← На главную</a><span>Product Manager</span><span>© 2026 Константин Усанов</span></div></footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="Источник">
+    <header class="drawer__head">
+      <div><span class="drawer__label">Источник</span><b id="drawerTitle">Документ</b></div>
+      <div class="drawer__actions"><a id="drawerOpen" href="#" target="_blank" rel="noopener">Открыть отдельно ↗</a><button type="button" id="drawerClose" aria-label="Закрыть источник">Закрыть ✕</button></div>
+    </header>
+    <iframe id="drawerFrame" title="Документ-источник"></iframe>
+  </aside>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения" aria-hidden="true"><button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">Закрыть <span>✕</span></button><img class="lightbox__img" id="lightboxImg" alt="" /><span class="lightbox__hint">ESC — закрыть</span></div>
+<div class="transition" id="transition" aria-hidden="true"><div class="transition__inner"><span class="transition__brand">УСАНОВ</span><span class="transition__line"><i></i></span></div></div>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>

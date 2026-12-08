@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>B2B-маркетинг: метрики и бенчмарки</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --ink:#1a1a1a; --ink-2:#4a4a4a; --ink-3:#8a8a8a;
+  --line:#ececec; --bg:#ffffff; --bg-soft:#f7f7f7;
+  --accent:#1F3A5F; --accent-soft:#eef3f9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{
+  font-family:'Montserrat',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:14.5px;line-height:1.65;font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:840px;margin:64px auto;padding:0 28px}
+h1{font-size:29px;font-weight:700;letter-spacing:-0.02em;margin:0 0 14px}
+.lead{color:var(--ink-2);font-size:15px;line-height:1.55;margin:0 0 40px}
+h2{font-size:18px;font-weight:600;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:14.5px;font-weight:600;margin:24px 0 8px;color:var(--ink-2)}
+p{margin:10px 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid #c9d4e3}
+a:hover{border-bottom-color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+th{text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink);font-weight:600;font-size:12.5px}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.num{font-family:'JetBrains Mono','SF Mono',Consolas,monospace;font-weight:500;white-space:nowrap;font-size:12.5px}
+.formula{
+  background:var(--bg-soft);border-left:3px solid var(--accent);
+  padding:12px 16px;margin:12px 0;
+  font-family:'JetBrains Mono','SF Mono',Consolas,monospace;
+  font-size:12.5px;line-height:1.7;
+}
+.formula .lbl{color:var(--ink-3);font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:0.05em;text-transform:uppercase;font-weight:600}
+.box{
+  background:var(--accent-soft);border-radius:4px;
+  padding:16px 20px;margin:14px 0;
+}
+.box strong{color:var(--accent);font-weight:600}
+.box h4{margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--accent)}
+.box p{margin:6px 0;font-size:13.5px}
+.conclusion{
+  background:var(--accent-soft);border-radius:4px;
+  padding:16px 20px;margin:14px 0;
+}
+.conclusion strong{color:var(--accent);font-weight:600}
+.callout{border-left:3px solid var(--ink);padding:6px 16px;margin:14px 0;color:var(--ink-2);font-size:13.5px}
+.callout.warn{border-left-color:#b8860b}
+.callout.warn b{color:#8a6508}
+.toc{background:var(--bg-soft);padding:16px 22px;border-radius:4px;font-size:13.5px}
+.toc a{border-bottom:none;color:var(--ink-2)}
+.toc a:hover{color:var(--accent)}
+.toc ol{margin:6px 0;padding-left:22px}
+.toc li{margin:3px 0}
+ul{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.note{color:var(--ink-3);font-size:12px;margin:6px 0}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:1px 7px;border-radius:3px;vertical-align:middle;margin-left:6px}
+.tag.src{background:#e6efe6;color:#2f5d34;border:1px solid #c3dcc5}
+.tag.bench{background:#fdecd8;color:#a15d00;border:1px solid #f0cb99}
+.tag.est{background:#fdf3d4;color:#8a6508;border:1px solid #ecd9a2}
+.tag.der{background:#e8eef6;color:#26436b;border:1px solid #c9d4e3}
+.tag.rec{background:#f3e8f6;color:#5d2f6d;border:1px solid #dcc3e0}
+
+/* Легенда тегов */
+.legend{background:var(--bg-soft);border-radius:4px;padding:18px 22px;margin:18px 0}
+.legend h4{margin:0 0 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-2);font-weight:600}
+.legend dl{margin:0}
+.legend dt{margin:14px 0 4px;font-weight:600;font-size:13.5px}
+.legend dt:first-child{margin-top:0}
+.legend dd{margin:0 0 4px;font-size:13px;color:var(--ink-2);line-height:1.6}
+.legend dd .how{display:block;margin-top:4px;color:var(--ink-3);font-size:12.5px}
+</style>
+<style id="site-skin">
+:root{--ink:#111014;--ink-2:#3b3942;--ink-3:#797680;--line:rgba(17,16,20,.13);--line-2:rgba(17,16,20,.07);--bg:#f7f6f2;--bg-soft:#fffefa;--accent:#4334ff;--accent-soft:#eae7ff}
+html{scroll-behavior:smooth;scroll-padding-top:170px;-webkit-text-size-adjust:100%}
+body{background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important;font-family:"Montserrat",system-ui,sans-serif!important;line-height:1.7!important}
+.wrap{max-width:980px!important;margin:0 auto!important;padding:172px 28px 70px!important}
+h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-.045em!important;font-weight:600!important;color:var(--ink)!important;margin-bottom:18px!important}
+h2{font-size:22px!important;line-height:1.25!important;letter-spacing:-.02em!important;color:var(--ink)!important;border-color:var(--line)!important;margin-top:42px!important}
+h3{color:var(--ink-soft)!important;font-size:15px!important}
+p,li,td,th{color:var(--ink-soft)}
+a{color:var(--accent)!important;border-bottom-color:rgba(67,52,255,.3)!important}
+a:hover{border-bottom-color:var(--accent)!important}
+table{font-size:13px!important}
+th{border-bottom:2px solid var(--ink)!important;color:var(--ink)!important}
+td{border-bottom:1px solid var(--line)!important}
+.formula,.toc,.conclusion{background:var(--bg-soft)!important}
+.conclusion strong{color:var(--accent)!important}
+.callout{border-left-color:var(--accent)!important}
+small,.src,.note{color:var(--ink-3)!important}
+.docnav{position:sticky;top:0;z-index:90;background:rgba(247,246,242,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.docnav__in{max-width:980px;margin:auto;padding:0 28px;height:54px;display:flex;align-items:center;gap:18px}
+.docnav__back{font-size:12px!important;color:var(--muted)!important;border:0!important;white-space:nowrap}
+.docnav__back:hover{color:var(--accent)!important}
+.docnav__title{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docnav__toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:980px;margin:auto;padding:0 28px 10px;scroll-behavior:smooth}
+.docnav__toc::-webkit-scrollbar{display:none}
+.docnav__toc a{font-size:10.5px;border:1px solid var(--line)!important;border-radius:999px;padding:5px 7px;white-space:nowrap;color:var(--ink-soft)!important;transition:background .3s,color .3s}
+.docnav__toc a:hover{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)!important}
+@media(min-width:861px){.docnav__toc{flex-wrap:wrap;row-gap:6px;padding-bottom:10px}}
+.docnav__bar{display:block;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.docnav.is-current a[data-hit]{background:var(--accent);color:#fff!important;border-color:var(--accent)!important}
+@media(max-width:860px){.wrap{padding:110px 18px 50px!important}.docnav__in,.docnav__toc{padding-left:18px;padding-right:18px}.docnav__title{font-size:12px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.docnav__bar');
+  var nav=document.querySelector('.docnav');
+  var hits=Array.prototype.slice.call(document.querySelectorAll('[data-hit]'));
+  function update(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+    var best=null;
+    hits.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<180)best=a;});
+    if(nav){hits.forEach(function(a){a.classList.remove('is-current')});if(best)best.classList.add('is-current')}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+});
+</script>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+</head>
+<body>
+<header class="docnav"><div class="docnav__in"><a class="docnav__back" href="index.html">← Карта проекта</a><span class="docnav__title">B2B-маркетинг: метрики и бенчмарки</span></div><nav class="docnav__toc" aria-label="Оглавление документа"><a href="#summary-top" data-hit>Ключевые цифры</a><a href="#tags" data-hit>Как читать теги</a><a href="#cpl" data-hit>CPL</a><a href="#qual" data-hit>Стоимость квала</a><a href="#funnel" data-hit>Воронка B2B</a><a href="#cr" data-hit>CR: две шкалы</a><a href="#cac" data-hit>CAC</a><a href="#mult" data-hit>Мультипликатор CAC/CPL</a><a href="#cycle" data-hit>Цикл сделки</a><a href="#market" data-hit>Контекст рынка</a><a href="#conclusions" data-hit>Выводы</a><a href="#limits" data-hit>Ограничения</a><a href="#sources" data-hit>Источники</a></nav><i class="docnav__bar"></i></header>
+
+<div class="wrap">
+
+<h1>B2B-маркетинг: метрики и бенчмарки</h1>
+<p class="lead">Референс по B2B-экономике. Каждая метрика строится из предыдущей. Источники объединены там, где это возможно, для снижения погрешности. Для каждой метрики указано: откуда данные, как считаем, почему именно такое среднее.</p>
+
+<div class="toc">
+<strong>Содержание</strong>
+<ol>
+<li><a href="#summary-top">Ключевые цифры</a></li>
+<li><a href="#tags">Как читать теги</a></li>
+<li><a href="#cpl">CPL</a></li>
+<li><a href="#qual">Стоимость квала</a></li>
+<li><a href="#funnel">Воронка B2B</a></li>
+<li><a href="#cr">CR: две шкалы</a></li>
+<li><a href="#cac">CAC</a></li>
+<li><a href="#mult">Мультипликатор CAC/CPL</a></li>
+<li><a href="#cycle">Цикл сделки</a></li>
+<li><a href="#market">Контекст рынка</a></li>
+<li><a href="#conclusions">Выводы</a></li>
+<li><a href="#limits">Ограничения</a></li>
+<li><a href="#sources">Источники</a></li>
+</ol>
+</div>
+
+<h2 id="summary-top">Ключевые цифры</h2>
+
+<table>
+<thead><tr><th>Метрика</th><th class="num">Пессим.</th><th class="num">Оптим.</th><th class="num">Среднее</th></tr></thead>
+<tbody>
+<tr><td>CPL</td><td class="num">3 611 ₽</td><td class="num">3 211 ₽</td><td class="num">3 411 ₽</td></tr>
+<tr><td>Стоимость квала</td><td class="num">15 000 ₽</td><td class="num">10 000 ₽</td><td class="num">12 500 ₽</td></tr>
+<tr><td>CR лид → сделка</td><td class="num">4,58 %</td><td class="num">20 %</td><td class="num">12,29 %</td></tr>
+<tr><td>CR квал → сделка</td><td class="num">6,54 %</td><td class="num">25 %</td><td class="num">15,77 %</td></tr>
+<tr><td>CAC (от лида)</td><td class="num">78 843 ₽</td><td class="num">16 055 ₽</td><td class="num">27 754 ₽</td></tr>
+<tr><td>CAC (от квала)</td><td class="num">229 357 ₽</td><td class="num">40 000 ₽</td><td class="num">79 264 ₽</td></tr>
+<tr><td>Мультипликатор CAC/CPL</td><td class="num">21,8</td><td class="num">5,0</td><td class="num">8,1</td></tr>
+<tr><td>Цикл сделки</td><td class="num">9 мес.</td><td class="num">6 мес.</td><td class="num">7,5 мес.</td></tr>
+</tbody>
+</table>
+
+<p class="note">Ниже — как каждая строка получена и почему среднее именно такое.</p>
+
+<h2 id="tags">Как читать теги</h2>
+
+<p>В сводных таблицах и в разделе «Ограничения» каждая цифра помечена тегом, который показывает <b>степень достоверности</b> источника. Тег отвечает на вопрос: это измеренная величина, чужой бенчмарк, пересчёт или оценка автора.</p>
+
+<div class="legend">
+<h4>Определения</h4>
+<dl>
+
+<dt><span class="tag src">замер</span></dt>
+<dd>Прямое измерение на реальных данных. Цифра взята из источника как есть — без пересчёта, без домножения, без деления. Самая высокая достоверность: это то, что кто-то реально посчитал по своей выборке или на своём проекте.
+<span class="how">Как получен: например, CR квал → сделка 6,54 % — прямое значение из кейса СайтКрафт (7 продаж из 107 квалов). Автор кейса его измерил, мы просто цитируем.</span>
+</dd>
+
+<dt><span class="tag bench">бенчмарк</span></dt>
+<dd>Норма или диапазон, который источник заявляет как ориентир по рынку. Не замер конкретного проекта, а агрегированная рамка: «средняя конверсия — 5–10 %, хорошая — 10–15 %, отличная — выше 20 %».
+<span class="how">Как получен: источник (Neuron) сам собирает и обобщает данные по рынку, мы берём его рамку как границы пессимистичного/оптимистичного сценария. Достоверность ниже, чем у замера, потому что выборка и методология нам не видны.</span>
+<span class="how">Сюда же относятся данные с пометкой <span class="tag bench">через Glabix</span> — это цифры из чужих опросов и исследований, которые мы берём не из первоисточника, а из обзорной статьи Glabix, где они пересказаны и обобщены. Уровень достоверности — бенчмарк.</span>
+</dd>
+
+<dt><span class="tag der">производная</span></dt>
+<dd>Цифра, полученная <b>пересчётом</b> из других цифр. Прямого замера этой величины нет, но есть два (или больше) известных значения, между которыми есть математическая связь.
+<span class="how">Как получен: например, CR лид → сделка 4,58 % — это не замер, а произведение: 6,54 % (замер CR квал→сделка) × 0,70 (бенчмарк CR лид→квал из Neuron). Формула известна, но итог зависит от точности обоих множителей.</span>
+</dd>
+
+<dt><span class="tag rec">реконструкция</span></dt>
+<dd>Обратный пересчёт: мы знаем итоговую конверсию и конверсию одного из этапов, а второй этап вычисляем делением. Прямого замера этого этапа нет.
+<span class="how">Как получен: например, CR квал → сделка 25 % — это не замер, а реконструкция: 20 % (бенчмарк CR лид→сделка, верхняя граница Neuron) ÷ 80 % (бенчмарк CR лид→квал, верхняя граница Neuron). Формула: <code>CR квал→сделка = CR лид→сделка ÷ CR лид→квал</code>.</span>
+</dd>
+
+<dt><span class="tag est">оценка</span></dt>
+<dd>Авторское допущение там, где данных недостаточно. Источник даёт только часть диапазона или формулировку, которую нельзя взять буквально, и мы осознанно выбираем консервативное значение.
+<span class="how">Как получен: например, оптимистичная граница CR лид → сделка 20 % — Neuron пишет «выше 20 % — отличная», то есть 20 % это <b>нижняя</b> граница отличной зоны, а не потолок. Мы берём 20 % как оптимистичную границу осознанно, чтобы не завышать верхний сценарий. Это оценка, а не измерение.</span>
+</dd>
+
+</dl>
+</div>
+
+<p class="note"><b>Как читать сочетания тегов.</b> Если в таблице рядом стоят два тега (например, <span class="tag src">замер</span> / <span class="tag rec">реконструкция</span>), это значит: пессимистичная граница — замер, оптимистичная — реконструкция (или наоборот). Смотрите, какой именно тег относится к какой границе — в разделе метрики это расписано.</p>
+
+<h2 id="cpl">CPL</h2>
+
+<div class="box">
+<h4>Откуда</h4>
+<p>Callibri 2025, исследование по 674 871 обращению за год. Динамика CPL — по графику за 6 месяцев 2025 года (январь–июнь): 3 363 / 3 508 / 3 611 / 3 325 / 3 211 / 3 506 ₽.</p>
+</div>
+
+<div class="box">
+<h4>Как считаем</h4>
+<p>Минимум за период — май (3 211 ₽), максимум — март (3 611 ₽). Пессимистично — верхняя граница (дороже), оптимистично — нижняя (дешевле).</p>
+</div>
+
+<div class="box">
+<h4>Почему такое среднее</h4>
+<p>Среднее арифметическое между минимумом и максимумом. Оба значения — реальные замеры. Сезонные колебания внутри периода сглажены, но обе крайние точки остаются в рассмотрении.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Расчёт</span><br>
+Пессимистично (март): <b>3 611 ₽</b><br>
+Оптимистично (май): <b>3 211 ₽</b><br>
+<span class="lbl">Среднее = (3 611 + 3 211) / 2 = 3 411 ₽</span><br>
+<br>
+<span class="lbl">Сезонная амплитуда</span><br>
+(3 611 − 3 211) / 3 211 = <b>12,46 %</b>
+</div>
+
+<p class="note">Прогноз роста CPL год к году в этом документе не рассчитывается: в источнике только 6 месяцев 2025, сравнивать год к году не с чем. Прогноз — задача отдельного документа с инфляцией и данными 2024 года.</p>
+
+<p class="note"><b>О базе расчёта.</b> 674 871 — это <b>годовой</b> объём обращений, по нему считаются доли каналов и источников (раздел «Контекст рынка»). График CPL — только за <b>январь–июнь</b>. Обе цифры корректны, но относятся к разным периодам; смешивать их в одном расчёте нельзя.</p>
+
+<h2 id="qual">Стоимость квала</h2>
+
+<div class="box">
+<h4>Откуда</h4>
+<p>Callibri 2025 указывает диапазон 10 000–15 000 ₽ и множитель 3–5× от обычного обращения.</p>
+</div>
+
+<div class="box">
+<h4>Как считаем</h4>
+<p>Диапазон Callibri — прямое указание. Проверяем двумя способами:</p>
+<ul>
+<li>Через CPL: средний квал / средний CPL = 12 500 / 3 411 = 3,66× — попадает в диапазон Callibri 3–5×.</li>
+<li>Через фактический замер кейса СайтКрафт: средняя стоимость квала в кейсе — <b>14 811 ₽</b>. Это близко к верхней границе Callibri (15 000 ₽) и выше нашего среднего 12 500 ₽.</li>
+</ul>
+</div>
+
+<div class="box">
+<h4>Почему такое среднее</h4>
+<p>Среднее арифметическое между нижней и верхней границей Callibri. Обе перекрёстные проверки подтверждают: значение внутри заявленного множителя.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Расчёт</span><br>
+Пессимистично: <b>15 000 ₽</b><br>
+Оптимистично: <b>10 000 ₽</b><br>
+<span class="lbl">Среднее = 12 500 ₽</span><br>
+<span class="lbl">Проверка 1: 12 500 / 3 411 = 3,66×</span><br>
+<span class="lbl">Проверка 2 (кейс СайтКрафт): 14 811 ₽ — внутри диапазона Callibri</span>
+</div>
+
+<h2 id="funnel">Воронка B2B</h2>
+
+<div class="box">
+<h4>Откуда</h4>
+<p>Neuron Group «Анализ продаж»: бенчмарки конверсии между соседними этапами воронки B2B за 2025–2026.</p>
+</div>
+
+<div class="box">
+<h4>Как считаем</h4>
+<p>Пять переходов между этапами. Для каждого источник даёт норму в виде диапазона. Пессимистично — нижняя граница нормы, оптимистично — верхняя.</p>
+</div>
+
+<div class="box">
+<h4>Почему такое среднее</h4>
+<p>Для каждого перехода — среднее арифметическое между нижней и верхней границей нормы источника. Итоговая строка таблицы — <b>произведение средних</b> по этапам, а не среднее между крайними произведениями (см. примечание под таблицей).</p>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Переход</th>
+<th class="num">Пессим.</th>
+<th class="num">Оптим.</th>
+<th class="num">Среднее</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Лид → Квалификация</td><td class="num">60 %</td><td class="num">80 %</td><td class="num">70 %</td></tr>
+<tr><td>Квалификация → Звонок</td><td class="num">50 %</td><td class="num">70 %</td><td class="num">60 %</td></tr>
+<tr><td>Звонок → КП</td><td class="num">30 %</td><td class="num">50 %</td><td class="num">40 %</td></tr>
+<tr><td>КП → Переговоры</td><td class="num">40 %</td><td class="num">60 %</td><td class="num">50 %</td></tr>
+<tr><td>Переговоры → Сделка</td><td class="num">15 %</td><td class="num">30 %</td><td class="num">22,5 %</td></tr>
+<tr><td><b>Итого (произведение)</b></td><td class="num"><b>0,54 %</b></td><td class="num"><b>5,04 %</b></td><td class="num"><b>1,89 %</b></td></tr>
+</tbody>
+</table>
+
+<p><strong>Узкое место — переход «переговоры → сделка»:</strong> теряется 70–85 % потенциальных клиентов. Экономика B2B держится на квалификации и работе с возражениями, а не на объёме привлечения.</p>
+
+<p class="note"><b>Как читать строку «Итого».</b> Пессимистичная граница (0,54 %) — произведение нижних границ всех пяти этапов. Оптимистичная (5,04 %) — произведение верхних границ. Среднее (1,89 %) — <b>произведение средних</b> по этапам, а не арифметическое среднее между 0,54 % и 5,04 % (оно дало бы 2,79 %). Произведение средних — консистентная оценка «типичной» воронки, но она ниже арифметического среднего крайних точек, потому что воронка мультипликативна.</p>
+
+<p class="note">Строка «Итого» — <b>не</b> равна headline-CR из Neuron (12,29 %), потому что произведение этапов даёт «идеальную» воронку без пересечений аудиторий и возвратов; headline-CR объединяет два источника и даёт более широкий диапазон. В расчёте CAC (раздел «CAC от лида») используется headline-CR, а не произведение этапов.</p>
+
+<h2 id="cr">CR: две шкалы</h2>
+
+<p>Конверсия в сделку в B2B считается от двух баз: от обычного лида и от квалифицированного. Обе шкалы валидны и применяются в разных задачах.</p>
+
+<h3>Шкала А: CR лид → сделка</h3>
+
+<div class="box">
+<h4>Откуда</h4>
+<p>Два источника:</p>
+<ul>
+<li><b>Neuron «Анализ продаж»</b> — рамка итоговой конверсии B2B: 5–10 % средняя, 10–15 % хорошая, выше 20 % отличная.</li>
+<li><b>Кейс СайтКрафт (RatingRuneta case-16747)</b> — фактический замер: 107 квалов, 7 продаж, CR квал→оплата = 6,54 %. Через CR лид→квал (70 % из Neuron) получаем <b>производную</b> CR лид→сделка = 6,54 % × 0,70 = 4,58 %. Это не прямой замер, а пересчёт.</li>
+</ul>
+</div>
+
+<div class="box">
+<h4>Как считаем</h4>
+<p>Пессимистично — производная от фактического замера СайтКрафт (4,58 %). Оптимистично — граница Neuron «выше 20 %», взята консервативно как 20 %. Диапазон объединяет расчётный ориентир и производную от замера.</p>
+</div>
+
+<div class="box">
+<h4>Почему такое среднее</h4>
+<p>Среднее арифметическое между 4,58 % и 20 %. Объединение двух источников даёт диапазон, который лучше отражает реальный разброс, чем один Neuron.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Расчёт</span><br>
+Пессимистично (производная от СайтКрафт): <b>4,58 %</b> <span class="tag der">производная</span><br>
+Оптимистично (Neuron, нижняя граница «отличной» зоны): <b>20 %</b> <span class="tag est">оценка</span><br>
+<span class="lbl">Среднее = (4,58 + 20) / 2 = 12,29 %</span>
+</div>
+
+<p class="note">Совпадение нижней границы производной СайтКрафт (4,58 %) с нижней границей Neuron (5 %) — перекрёстное подтверждение двух независимых источников. Оба значения близки, но 4,58 % — не прямой замер, а <b>пересчёт</b> 6,54 % × 0,70. Верхняя граница взята как 20 %, хотя Neuron пишет «выше 20 % — отличная»: это осознанно консервативный выбор, чтобы не завышать оптимистичный сценарий.</p>
+
+<h3>Шкала Б: CR квал → сделка</h3>
+
+<div class="box">
+<h4>Откуда</h4>
+<p>Два источника:</p>
+<ul>
+<li><b>Кейс СайтКрафт</b> — прямой замер: 6,54 %.</li>
+<li><b>Neuron</b> — расчётная оценка. В источнике есть только CR лид→сделка (5–20 %) и CR лид→квал (60–80 %). Чтобы получить CR квал→сделка, делим одно на другое: пессимистично 5 % / 60 % = 8,33 %, оптимистично 20 % / 80 % = 25 %. Это не замер, а реконструкция из двух известных этапов воронки.</li>
+</ul>
+</div>
+
+<div class="box">
+<h4>Как считаем</h4>
+<p>Пессимистично — фактический замер СайтКрафт (6,54 %, ниже расчётного Neuron 8,33 %). Оптимистично — верхняя расчётная граница Neuron (25 %). Шкала Б применяется, когда в воронке есть отдельный этап квалификации.</p>
+</div>
+
+<div class="box">
+<h4>Почему такое среднее</h4>
+<p>Среднее между 6,54 % и 25 %. Объединяет фактический замер и расчётную верхнюю границу.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Расчёт</span><br>
+Пессимистично (СайтКрафт, замер): <b>6,54 %</b> <span class="tag src">замер</span><br>
+Оптимистично (Neuron, реконструкция 20 % / 80 %): <b>25 %</b> <span class="tag rec">реконструкция</span><br>
+<span class="lbl">Среднее = (6,54 + 25) / 2 = 15,77 %</span>
+</div>
+
+<h3>Сводная по CR</h3>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th class="num">Пессим.</th>
+<th class="num">Оптим.</th>
+<th class="num">Среднее</th>
+<th>Тип</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>CR лид → сделка</td><td class="num">4,58 %</td><td class="num">20 %</td><td class="num">12,29 %</td><td><span class="tag der">производная</span> / <span class="tag est">оценка</span></td></tr>
+<tr><td>CR квал → сделка</td><td class="num">6,54 %</td><td class="num">25 %</td><td class="num">15,77 %</td><td><span class="tag src">замер</span> / <span class="tag rec">реконструкция</span></td></tr>
+<tr><td>Переговоры → сделка</td><td class="num">15 %</td><td class="num">30 %</td><td class="num">22,5 %</td><td><span class="tag bench">бенчмарк</span></td></tr>
+</tbody>
+</table>
+
+<h2 id="cac">CAC</h2>
+
+<div class="box">
+<h4>Откуда</h4>
+<p>CAC не измеряется напрямую в открытых источниках. Он производный: считается из CPL и CR. Формула стандартная для B2B-маркетинга.</p>
+</div>
+
+<div class="box">
+<h4>Как считаем</h4>
+<p>Бюджет распределяется на все лиды, а сделка получается только из части. Формула: <code>CAC = CPL ÷ CR</code> или эквивалентно <code>CAC = Бюджет ÷ Количество сделок</code>.</p>
+</div>
+
+<div class="box">
+<h4>Почему такое среднее</h4>
+<p>Среднее CAC считается из средних CPL и CR: 3 411 / 0,1229 = 27 754 ₽. Обе компоненты взяты в своих средних, что корректнее усреднения крайних CAC.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Шкала А: CAC от лида</span><br>
+Пессимистично: 3 611 ÷ 0,0458 = <b>78 843 ₽</b><br>
+Оптимистично: 3 211 ÷ 0,20 = <b>16 055 ₽</b><br>
+Среднее: 3 411 ÷ 0,1229 = <b>27 754 ₽</b>
+</div>
+
+<div class="formula">
+<span class="lbl">Шкала Б: CAC от квала</span><br>
+Пессимистично: 15 000 ÷ 0,0654 = <b>229 357 ₽</b><br>
+Оптимистично: 10 000 ÷ 0,25 = <b>40 000 ₽</b><br>
+Среднее: 12 500 ÷ 0,1577 = <b>79 264 ₽</b>
+</div>
+
+<p class="note">Две шкалы дают разные CAC. Шкала А (от лида) применяется, когда бюджет считается на все обращения. Шкала Б (от квала) — когда есть отдельный учёт стоимости квала.</p>
+
+<h2 id="mult">Мультипликатор CAC/CPL</h2>
+
+<p>Мультипликатор — производная от CR, а не отдельная метрика. Он показывает, во сколько раз CAC выше CPL. Считается в этом разделе, потому что зависит от CR и CAC из предыдущих блоков.</p>
+
+<div class="box">
+<h4>Откуда</h4>
+<p>Три источника:</p>
+<ul>
+<li><b>Neuron</b> — через CR лид→сделка. Диапазон 4,58–20 % даёт мультипликатор 5,0–21,8.</li>
+<li><b>Кейс СайтКрафт (RatingRuneta case-16747)</b> — фактические цифры: CPL отправки формы ≈ 10 000 ₽, CAC (расчёт из бюджета и продаж) = 226 401 ₽, мультипликатор = 22,64.</li>
+<li><b>Формула</b> — из <code>CAC = CPL ÷ CR</code> следует <code>CAC ÷ CPL = 1 ÷ CR</code>.</li>
+</ul>
+</div>
+
+<div class="box">
+<h4>Как считаем</h4>
+<p>Мультипликатор = 1 ÷ CR. Для расчёта среднего берём средний CR (12,29 %) и получаем 8,1. Кейс СайтКрафт — отдельная проверка, он не участвует в расчёте среднего, но подтверждает пессимистичную границу.</p>
+</div>
+
+<div class="box">
+<h4>Почему такое среднее</h4>
+<p>Среднее мультипликатора = 1 ÷ средний CR = 1 ÷ 0,1229 = 8,1. Математически согласовано со средним CAC (27 754 ₽) и средним CPL (3 411 ₽): 27 754 ÷ 3 411 = 8,1.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Расчёт по границам</span><br>
+Пессимистично (CR 4,58 %): 1 ÷ 0,0458 = <b>21,8</b><br>
+Оптимистично (CR 20 %): 1 ÷ 0,20 = <b>5,0</b><br>
+<span class="lbl">Среднее (CR 12,29 %): 1 ÷ 0,1229 = 8,1</span>
+</div>
+
+<h3>Проверка через фактические цифры кейса (СайтКрафт)</h3>
+
+<table>
+<thead><tr><th>Параметр</th><th class="num">Значение</th></tr></thead>
+<tbody>
+<tr><td>Бюджет в Директе</td><td class="num">1 584 804 ₽</td></tr>
+<tr><td>Продажи</td><td class="num">7</td></tr>
+<tr><td>CAC (расчёт) = 1 584 804 / 7</td><td class="num">226 401 ₽</td></tr>
+<tr><td>CPL отправки формы</td><td class="num">≈ 10 000 ₽</td></tr>
+<tr><td>Мультипликатор (расчёт) = 226 401 / 10 000</td><td class="num">≈ 22,6</td></tr>
+</tbody>
+</table>
+
+<p><strong>Сравнение с расчётом.</strong> Мультипликатор кейса (22,6) <b>выше</b> пессимистичной границы расчёта (21,8), а не «между пессимистичной и верхней фактической». Это ожидаемо: СайтКрафт — сложный продукт с низким CR, поэтому его мультипликатор выше среднего и попадает в пессимистичную зону. Средний расчётный мультипликатор (8,1) — это рынок в целом, включая простые B2B-продукты с CR в 2–4 раза выше.</p>
+
+<h2 id="cycle">Цикл сделки</h2>
+
+<div class="box">
+<h4>Откуда</h4>
+<p>Glabix 2026: средний цикл B2B-сделки — 6–6,5 месяцев, для крупных контрактов — до 9 месяцев и больше.</p>
+<p class="note">Callibri 2025 цикл сделки не измеряет и в источнике не упоминает. В прежней версии документа здесь ошибочно стояло «Glabix / Callibri» — исправлено.</p>
+</div>
+
+<div class="box">
+<h4>Как считаем</h4>
+<p>Пессимистично — верхняя граница диапазона (9 мес., крупные контракты). Оптимистично — нижняя (6 мес., стандартные сделки).</p>
+</div>
+
+<div class="box">
+<h4>Почему такое среднее</h4>
+<p>Среднее арифметическое между 6 и 9 месяцами. Прямых замеров цикла в других источниках нет — это ограничение документа.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Расчёт</span><br>
+Пессимистично: <b>9 мес.</b><br>
+Оптимистично: <b>6 мес.</b><br>
+<span class="lbl">Среднее = 7,5 мес.</span>
+</div>
+
+<h2 id="market">Контекст рынка</h2>
+
+<p>Эти данные не участвуют в расчёте CAC и воронки, но дают понимание поведения рынка.</p>
+
+<h3>Как клиенты выходят на связь</h3>
+<table>
+<thead><tr><th>Канал</th><th class="num">Доля обращений</th></tr></thead>
+<tbody>
+<tr><td>Звонок</td><td class="num">43,9 %</td></tr>
+<tr><td>Email</td><td class="num">33,7 %</td></tr>
+<tr><td>WhatsApp</td><td class="num">8,5 %</td></tr>
+<tr><td>Заявка на сайте</td><td class="num">8,2 %</td></tr>
+<tr><td>Чат на сайте</td><td class="num">2,5 %</td></tr>
+<tr><td>Telegram</td><td class="num">1,5 %</td></tr>
+<tr><td>Виджеты конверсии</td><td class="num">1,0 %</td></tr>
+<tr><td>Обратный звонок</td><td class="num">0,3 %</td></tr>
+<tr><td>Авито</td><td class="num">0,2 %</td></tr>
+<tr><td>ВКонтакте</td><td class="num">0,1 %</td></tr>
+</tbody>
+</table>
+<p><strong>Вывод.</strong> Звонки и email вместе дают 77,6 % обращений. Мессенджеры — 10 %. Соцсети практически не используются как канал первого контакта. В B2B первый контакт остаётся телефонным и письменным.</p>
+
+<h3>Откуда приходят обращения</h3>
+<table>
+<thead><tr><th>Источник</th><th class="num">Доля от общего объёма (674 871)</th></tr></thead>
+<tbody>
+<tr><td>Платная реклама</td><td class="num">22,0 %</td></tr>
+<tr><td>SEO</td><td class="num">19,7 %</td></tr>
+<tr><td>Прямые заходы</td><td class="num">4,0 %</td></tr>
+<tr><td>Рефералы</td><td class="num">1,4 %</td></tr>
+<tr><td>Соцсети</td><td class="num">0,1 %</td></tr>
+<tr><td>Email</td><td class="num">0,1 %</td></tr>
+</tbody>
+</table>
+<p><strong>Вывод.</strong> SEO почти догнал платную рекламу — редкая ситуация для рынка. В B2B долгосрочные контентные инвестиции окупаются наравне с рекламным бюджетом.</p>
+
+<div class="callout warn">
+<b>Сноска о расхождении сумм.</b> Каналы обращений в сумме дают полный объём выборки — 674 871. Источники обращений в сумме дают только <b>319 651</b> — это меньше половины. Это не ошибка, а разные срезы: часть обращений в источнике не имеет атрибуции по источнику (прямые заходы без метки, обращения вне сайта и т. п.). Доли в таблице источников посчитаны от <b>общего</b> объёма 674 871, а не от атрибутированной части 319 651. Поэтому доли в двух таблицах нельзя складывать между собой — они считаются от разных баз.
+</div>
+
+<h3>Альтернативные площадки</h3>
+<table>
+<thead><tr><th>Площадка</th><th class="num">Обращений</th></tr></thead>
+<tbody>
+<tr><td>Авито</td><td class="num">48 000</td></tr>
+<tr><td>2ГИС</td><td class="num">47 136</td></tr>
+<tr><td>Яндекс.Карты</td><td class="num">34 739</td></tr>
+<tr><td>Zoon</td><td class="num">1 428</td></tr>
+<tr><td>Blizko.ru</td><td class="num">552</td></tr>
+</tbody>
+</table>
+<p><strong>Вывод.</strong> Агрегаторы и карты — отдельный канал, обычно не попадающий в SEO и Директ. По объёму сопоставим с каждым из топ-3 источников.</p>
+<p class="note">Zoon — площадка для поиска услуг (zoon.ru). В прежней версии документа здесь ошибочно стояло «Zoom» (сервис видеоконференций); исправлено.</p>
+
+<h3>Потери на обработке</h3>
+<table>
+<thead><tr><th>Метрика</th><th class="num">Значение</th></tr></thead>
+<tbody>
+<tr><td>Пропущенные звонки</td><td class="num">15–20 %</td></tr>
+<tr><td>Необработанные чаты и виджеты</td><td class="num">10–15 %</td></tr>
+<tr><td>Мобильный трафик</td><td class="num">30 %</td></tr>
+<tr><td>Пик обращений по часам</td><td class="num">09:00–14:00</td></tr>
+<tr><td>Пик по дням недели</td><td class="num">вторник–четверг</td></tr>
+</tbody>
+</table>
+<p><strong>Вывод.</strong> 25–35 % обращений теряются на этапе обработки, а не привлечения. Это прямой вычет из выручки, невидимый в отчётах по каналам.</p>
+
+<h3>Доверие и контент</h3>
+<p>Данные опросов: <b>NWComm 2025</b> (опрос B2B-компаний), <b>Edelman Trust Barometer</b> (международный опрос покупателей), <b>cossa.ru</b> — все три цитируются по статье <a href="https://glabix.com/articles/generaciya-sprosa-b2b-kvalificirovannyy-lid-10-000">Glabix 2026</a>.</p>
+
+<table>
+<thead><tr><th>Факт</th><th class="num">Значение</th><th>Источник</th></tr></thead>
+<tbody>
+<tr><td>B2B-покупателей считают доверие к бренду важнее цены или функциональности</td><td class="num">64 %</td><td>Edelman Trust Barometer <span class="tag bench">через Glabix</span></td></tr>
+<tr><td>Компаний используют контент-маркетинг как основной инструмент продвижения</td><td class="num">87 %</td><td>cossa.ru <span class="tag bench">через Glabix</span></td></tr>
+<tr><td>Компаний используют события как канал привлечения</td><td class="num">75,3 %</td><td>NWComm 2025 <span class="tag bench">через Glabix</span></td></tr>
+<tr><td>Компаний используют email-рассылки</td><td class="num">60,1 %</td><td>NWComm 2025 <span class="tag bench">через Glabix</span></td></tr>
+<tr><td>Компаний используют SEO</td><td class="num">59,1 %</td><td>NWComm 2025 <span class="tag bench">через Glabix</span></td></tr>
+<tr><td>Компаний используют контекстную рекламу</td><td class="num">55,6 %</td><td>NWComm 2025 <span class="tag bench">через Glabix</span></td></tr>
+</tbody>
+</table>
+<p><strong>Вывод.</strong> Большинство B2B-компаний работают одновременно с контентом, событиями, email, SEO и контекстом. Доверие к бренду весит больше цены для 64 % покупателей. В B2B решение зреет в контенте, а не покупается в моменте рекламного касания.</p>
+
+<h2 id="conclusions">Выводы</h2>
+
+<div class="conclusion">
+<p><strong>CPL.</strong> 3 211–3 611 ₽, среднее 3 411 ₽. Сезонная амплитуда внутри 6 месяцев — 12,46 %. Прогноз годового роста требует данных 2024 года, которых в источнике нет; рассчитывается в отдельном документе.</p>
+</div>
+
+<div class="conclusion">
+<p><strong>Квал.</strong> 10 000–15 000 ₽, среднее 12 500 ₽. В 3,1–4,2 раза дороже CPL, среднее соотношение — 3,66×. Перекрёстная проверка через кейс СайтКрафт: 14 811 ₽, внутри диапазона.</p>
+</div>
+
+<div class="conclusion">
+<p><strong>Воронка.</strong> Узкое место — «переговоры → сделка»: теряется 70–85 % потенциальных клиентов. Экономика B2B держится на квалификации, а не на привлечении.</p>
+</div>
+
+<div class="conclusion">
+<p><strong>CR лид → сделка.</strong> 4,58 % пессимистично (<b>производная</b> от замера СайтКрафт: 6,54 % × 0,70), 20 % оптимистично (<b>оценка</b> на базе Neuron), среднее 12,3 %. Совпадение нижних границ двух независимых источников подтверждает пессимистичную оценку.</p>
+</div>
+
+<div class="conclusion">
+<p><strong>CR квал → сделка.</strong> 6,54 % пессимистично (прямой замер СайтКрафт), 25 % оптимистично (<b>реконструкция</b> из Neuron), среднее 15,8 %. Применяется, когда в воронке есть отдельный этап квалификации.</p>
+</div>
+
+<div class="conclusion">
+<p><strong>CAC от лида.</strong> 16 055 ₽ (оптимистично), 78 843 ₽ (пессимистично), 27 754 ₽ (среднее).</p>
+</div>
+
+<div class="conclusion">
+<p><strong>CAC от квала.</strong> 40 000 ₽ (оптимистично), 229 357 ₽ (пессимистично), 79 264 ₽ (среднее).</p>
+</div>
+
+<div class="conclusion">
+<p><strong>Мультипликатор CAC/CPL.</strong> 5,0 (оптимистично) — 21,8 (пессимистично), среднее 8,1. Мультипликатор кейса СайтКрафт (22,6) выше пессимистичной границы и подтверждает, что для сложного B2B-продукта реальный CAC лежит в пессимистичной зоне.</p>
+</div>
+
+<div class="conclusion">
+<p><strong>Цикл сделки.</strong> 6–9 месяцев, среднее 7,5. Источник — Glabix: стандарт 6–6,5 мес., крупные контракты — до 9.</p>
+</div>
+
+<div class="conclusion">
+<p><strong>Факты рынка.</strong> Звонки (43,9 %) + email (33,7 %) = 77,6 % обращений. SEO почти догнал платную рекламу. Агрегаторы (Авито, 2ГИС, Карты, Zoon) — отдельный канал на 130 000+ обращений. Потери на обработке — 25–35 %.</p>
+</div>
+
+<h2 id="limits">Ограничения</h2>
+
+<ul>
+<li><b>Прогноз CPL год к году.</b> В источнике только 6 месяцев 2025. Сравнения год к году нет. Прогноз роста — задача отдельного документа.</li>
+<li><b>Цикл сделки.</b> Прямые замеры есть только в одном источнике (Glabix). Среднее 7,5 месяцев — оценка на основе диапазона.</li>
+<li><b>CAC.</b> Прямых замеров по B2B нет. Значения рассчитаны из CPL и CR. Кейс СайтКрафт подтверждает, что для сложных продуктов реальный CAC совпадает с верхней границей расчёта, если CPL выше среднерыночного. CAC в кейсе — <b>расчётный</b> (бюджет ÷ продажи), а не прямой замер.</li>
+<li><b>CR квал → сделка.</b> Пессимистичная граница — прямой замер СайтКрафт (6,54 %). Оптимистичная граница — реконструкция из двух этапов воронки Neuron (20 % / 80 %), а не прямой замер. <span class="tag rec">реконструкция</span></li>
+<li><b>CR лид → сделка, пессимистичная граница 4,58 %.</b> Это <b>не замер</b>, а производная: 6,54 % × 0,70 (CR лид→квал из Neuron). Прямой замер в источнике — только 6,54 %. <span class="tag der">производная</span></li>
+<li><b>CR лид → сделка, оптимистичная граница 20 %.</b> Neuron пишет «выше 20 % — отличная», то есть 20 % — это нижняя граница отличной зоны, а не строгий потолок. Взято консервативно. <span class="tag est">оценка</span></li>
+<li><b>Расхождение сумм в источнике Callibri.</b> Каналы обращений в сумме = 674 871 (полная выборка за год), источники обращений в сумме = 319 651 (только атрибутированная часть). Доли в таблице источников посчитаны от общего объёма 674 871, а не от атрибутированной части. Доли в двух таблицах считаются от разных баз и не складываются между собой.</li>
+<li><b>Помесячные данные CPL.</b> Шесть значений (январь–июнь) подтверждены графиком Callibri. Годовой динамики нет.</li>
+<li><b>Отраслевая специфика.</b> Данные Callibri и Neuron — усреднённые по B2B-рынку. Для конкретной ниши метрики могут отклоняться.</li>
+<li><b>Доверие и контент.</b> Данные получены из опросов (NWComm, Edelman, cossa.ru), а не из замеров поведения. Взяты не из первоисточников, а из обзорной статьи <a href="https://glabix.com/articles/generaciya-sprosa-b2b-kvalificirovannyy-lid-10-000">Glabix 2026</a>; уровень достоверности — бенчмарк. <span class="tag bench">через Glabix</span></li>
+<li><b>Кейс СайтКрафт.</b> Один кейс, одна ниша (онлайн-сервис / SaaS под NDA). Используется как проверочная точка, не как бенчмарк для всех B2B.</li>
+<li><b>B2B SaaS.</b> В Neuron есть отдельная рамка CR для B2B SaaS (2–5 % / 5–8 % / выше 10 %), более низкая, чем общая B2B-рамка (5–10 % / 10–15 % / выше 20 %). В этом документе используется только общая B2B-рамка; для SaaS-продуктов headline-CR 12,29 % может быть завышен.</li>
+</ul>
+
+<h2 id="sources">Источники</h2>
+
+<table>
+<thead><tr><th>Источник</th><th>Что берём</th></tr></thead>
+<tbody>
+<tr>
+<td><b>Callibri 2025</b><br><a href="https://callibri.ru/blog/obrabotka-lidov-na-b2b-rynke-v-2025-godu">callibri.ru</a></td>
+<td>CPL (6 помесячных значений), стоимость квала (10 000–15 000 ₽, множитель 3–5×), каналы обращений, источники обращений, альтернативные площадки (Авито, 2ГИС, Яндекс.Карты, Zoon, Blizko), поведение клиентов (пики по часам и дням, потери на обработке, мобильный трафик). Общий объём выборки — 674 871 обращение за год.</td>
+</tr>
+<tr>
+<td><b>Neuron Group «Анализ продаж»</b><br><a href="https://neuron-group.ru/articles/analiz-prodazh/">neuron-group.ru</a></td>
+<td>Воронка B2B по этапам (5 переходов), рамка CR лид→сделка 5–10 % / 10–15 % / выше 20 %; отдельно рамка для B2B SaaS 2–5 % / 5–8 % / выше 10 %.</td>
+</tr>
+<tr>
+<td><b>Кейс СайтКрафт, RatingRuneta case-16747</b><br><a href="https://ratingruneta.ru/cases/case-16747/">ratingruneta.ru</a></td>
+<td>Фактический замер: 1 584 804 ₽ расхода в Директе, 107 квалов, средняя стоимость квала 14 811 ₽, 7 продаж, CR квал→оплата 6,54 %, CAC 226 401 ₽ (расчёт из бюджета и продаж), CPL отправки формы ≈ 10 000 ₽, мультипликатор ≈ 22,6. Клиент под NDA — онлайн-сервис / SaaS.</td>
+</tr>
+<tr>
+<td><b>Glabix 2026</b><br><a href="https://glabix.com/articles/generaciya-sprosa-b2b-kvalificirovannyy-lid-10-000">glabix.com/articles/generaciya-sprosa-b2b-kvalificirovannyy-lid-10-000</a></td>
+<td>Цикл B2B-сделки: 6–6,5 мес., для крупных контрактов до 9 мес. и больше. Классификация лидогенерация vs генерация спроса. Внутри Glabix цитируются три внешних источника — вынесены отдельными строками ниже. Именно из этой статьи взяты все три блока с пометкой <span class="tag bench">через Glabix</span>.</td>
+</tr>
+<tr>
+<td><b>NWComm 2025</b> <span class="tag bench">через Glabix</span><br><a href="https://glabix.com/articles/generaciya-sprosa-b2b-kvalificirovannyy-lid-10-000">glabix.com</a></td>
+<td>События как канал привлечения 75,3 %, email-рассылки 60,1 %, SEO 59,1 %, контекстная реклама 55,6 %, ИИ-тренд 83,5 %. Данные приводятся в статье Glabix со ссылкой на исследование NWComm «Лидогенерация в России — 2025».</td>
+</tr>
+<tr>
+<td><b>Edelman Trust Barometer</b> <span class="tag bench">через Glabix</span><br><a href="https://glabix.com/articles/generaciya-sprosa-b2b-kvalificirovannyy-lid-10-000">glabix.com</a></td>
+<td>64 % B2B-покупателей считают доверие к бренду важнее цены или функциональности. Цифра приводится в статье Glabix; в первоисточнике Edelman это, вероятно, обобщение нескольких формулировок из разных выпусков, поэтому пометка «через Glabix» обязательна.</td>
+</tr>
+<tr>
+<td><b>cossa.ru</b> <span class="tag bench">через Glabix</span><br><a href="https://glabix.com/articles/generaciya-sprosa-b2b-kvalificirovannyy-lid-10-000">glabix.com</a></td>
+<td>87 % компаний используют контент-маркетинг как инструмент продвижения. Цифра приводится в статье Glabix со ссылкой на опрос Cossa (cossa.ru).</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+</body>
+</html>

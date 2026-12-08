@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>CJM: карты клиентского пути — EdTech-кейс</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css">
+<style id="site-skin">
+:root{--ink:#111014;--ink-2:#3b3942;--ink-3:#797680;--line:rgba(17,16,20,.13);--line-2:rgba(17,16,20,.07);--bg:#f7f6f2;--bg-soft:#fffefa;--accent:#4334ff;--accent-soft:#eae7ff}
+html{scroll-behavior:smooth;scroll-padding-top:170px;-webkit-text-size-adjust:100%}
+body{background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important;font-family:"Montserrat",system-ui,sans-serif!important;line-height:1.7!important}
+.wrap{max-width:980px!important;margin:0 auto!important;padding:172px 28px 70px!important}
+h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-.045em!important;font-weight:600!important;color:var(--ink)!important;margin-bottom:18px!important}
+h2{font-size:22px!important;line-height:1.25!important;letter-spacing:-.02em!important;color:var(--ink)!important;border-color:var(--line)!important;margin-top:42px!important}
+h3{color:var(--ink-soft)!important;font-size:15px!important}
+p,li,td,th{color:var(--ink-soft)}
+a{color:var(--accent)!important;border-bottom-color:rgba(67,52,255,.3)!important}
+a:hover{border-bottom-color:var(--accent)!important}
+table{font-size:13px!important}
+th{border-bottom:2px solid var(--ink)!important;color:var(--ink)!important}
+td{border-bottom:1px solid var(--line)!important}
+.formula,.toc,.conclusion{background:var(--bg-soft)!important}
+.conclusion strong{color:var(--accent)!important}
+.callout{border-left-color:var(--accent)!important}
+small,.src,.note{color:var(--ink-3)!important}
+.docnav{position:sticky;top:0;z-index:90;background:rgba(247,246,242,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.docnav__in{max-width:980px;margin:auto;padding:0 28px;height:54px;display:flex;align-items:center;gap:18px}
+.docnav__back{font-size:12px!important;color:var(--muted)!important;border:0!important;white-space:nowrap}
+.docnav__back:hover{color:var(--accent)!important}
+.docnav__title{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docnav__toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:980px;margin:auto;padding:0 28px 10px;scroll-behavior:smooth}
+.docnav__toc::-webkit-scrollbar{display:none}
+.docnav__toc a{font-size:10.5px;border:1px solid var(--line)!important;border-radius:999px;padding:5px 7px;white-space:nowrap;color:var(--ink-soft)!important;transition:background .3s,color .3s}
+.docnav__toc a:hover{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)!important}
+@media(min-width:861px){.docnav__toc{flex-wrap:wrap;row-gap:6px;padding-bottom:10px}}
+.docnav__bar{display:block;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.docnav.is-current a[data-hit]{background:var(--accent);color:#fff!important;border-color:var(--accent)!important}
+@media(max-width:860px){.wrap{padding:110px 18px 50px!important}.docnav__in,.docnav__toc{padding-left:18px;padding-right:18px}.docnav__title{font-size:12px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.docnav__bar');
+  var nav=document.querySelector('.docnav');
+  var hits=Array.prototype.slice.call(document.querySelectorAll('[data-hit]'));
+  function update(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+    var best=null;
+    hits.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<180)best=a;});
+    if(nav){hits.forEach(function(a){a.classList.remove('is-current')});if(best)best.classList.add('is-current')}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+});
+</script>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+</head>
+<body>
+<header class="docnav"><div class="docnav__in"><a class="docnav__back" href="index.html">← Карта проекта</a><span class="docnav__title">CJM: карты клиентского пути</span></div><nav class="docnav__toc" aria-label="Оглавление документа"><a href="#how" data-hit>Как читать матрицы</a><a href="#a11" data-hit>CJM A1.1 — первый продукт самостоятельно</a><a href="#a12" data-hit>CJM A1.2 — первый продукт с командой</a><a href="#a2" data-hit>CJM A2.1/A2.2 — следующий запуск или обновление</a><a href="#a3" data-hit>A3 — возможные отличия</a><a href="#contact" data-hit>Точки контакта</a><a href="#limits" data-hit>Ограничения</a></nav><i class="docnav__bar"></i></header>
+<div class="wrap">
+
+<div class="topnav">
+  <a href="index.html">Все документы</a>
+  <span class="sep">/</span>
+  <span class="current">CJM</span>
+</div>
+
+<h1>CJM: карты клиентского пути</h1>
+
+<p class="lead">Классические CJM-матрицы по этапам: действия, вопросы, эмоции, барьеры, точки контакта и возможности продукта. Это реконструкции возможного пути, а не наблюдённый маршрут каждого клиента; эмоции и мысли помечены как гипотезы.</p>
+
+<div class="toc">
+<strong>Содержание</strong>
+<ol>
+<li><a href="#how">Как читать матрицы</a></li>
+<li><a href="#a11">CJM A1.1 — первый продукт самостоятельно</a></li>
+<li><a href="#a12">CJM A1.2 — первый продукт с командой</a></li>
+<li><a href="#a2">CJM A2.1/A2.2 — следующий запуск</a></li>
+<li><a href="#a3">A3 — возможные отличия</a></li>
+<li><a href="#contact">Точки контакта</a></li>
+<li><a href="#limits">Ограничения</a></li>
+</ol>
+</div>
+
+<h2 id="how">Как читать матрицы</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Слой</th><th>Что показывает</th><th>Статус</th></tr></thead>
+<tbody>
+<tr><td><b>Действия</b></td><td>Что человек делает на этапе, по историям и интервью</td><td><span class="tag src">источник</span> <span class="tag int">интервью</span></td></tr>
+<tr><td><b>Вопросы и мысли</b></td><td>Что человек, вероятно, пытается понять</td><td><span class="tag rec">реконструкция</span></td></tr>
+<tr><td><b>Эмоции</b></td><td>Возможное эмоциональное состояние на этапе</td><td><span class="tag hyp">гипотеза</span></td></tr>
+<tr><td><b>Барьеры</b></td><td>Что мешает двигаться дальше</td><td><span class="tag rec">реконструкция</span></td></tr>
+<tr><td><b>Точки контакта</b></td><td>Где человек ищет информацию или помощь</td><td><span class="tag hyp">гипотеза поиска</span></td></tr>
+<tr><td><b>Возможности продукта</b></td><td>Где продукт мог бы быть уместен</td><td><span class="tag hyp">гипотеза</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout warn">
+<p><b>Важно.</b> Каналы, через которые автор продаёт курс ученикам, не совпадают с каналами, по которым он ищет помощь. Это разные задачи, площадки и круг людей.</p>
+</div>
+
+<h2 id="a11">CJM A1.1 — первый продукт самостоятельно</h2>
+
+<p>Эксперт с практикой готовит первый продукт и большую часть решений принимает сам; помощь знакомых и подрядчиков возможна. Формат заранее не задан. <span class="tag src">L1, L8, L9</span> <span class="tag int">интервью N</span></p>
+
+<div class="table-scroll wide">
+<table class="data-table cjm-table">
+<thead>
+<tr><th>Слой</th><th>1. Возникает идея</th><th>2. Аудитория и содержание</th><th>3. Выбор формата</th><th>4. Подготовка материалов</th><th>5. Поиск участников</th><th>6. Результат</th></tr>
+</thead>
+<tbody>
+<tr>
+<th>Действия</th>
+<td>Рассматривает новый формат работы или продукт на основе практики</td>
+<td>Структурирует знания, готовит программу, собирает интерес</td>
+<td>Сравнивает живые занятия, записи, текст и смешанный вариант</td>
+<td>Пишет, записывает, использует сервисы или проводит занятия</td>
+<td>Использует свою аудиторию, вебинары, рассылку, рекомендации, рекламу</td>
+<td>Проводит первый поток, анализирует продажи и обратную связь</td>
+</tr>
+<tr>
+<th>Вопросы и мысли</th>
+<td>«Получится ли у меня? Что вообще предлагать?»</td>
+<td>«Что включить и кому это нужно?»</td>
+<td>«Какой формат я реально потяну?»</td>
+<td>«Сколько времени это съест?»</td>
+<td>«Кто купит и почему мне доверяют?»</td>
+<td>«Стоило ли оно того?»</td>
+</tr>
+<tr>
+<th>Эмоции</th>
+<td>Интерес и неуверенность</td>
+<td>Вдохновение и перегруз</td>
+<td>Сомнение</td>
+<td>Усталость от переделок</td>
+<td>Тревога</td>
+<td>Разочарование или облегчение</td>
+</tr>
+<tr>
+<th>Барьеры</th>
+<td>Неясно, каким должен быть продукт</td>
+<td>Разрозненные знания, нет обратной связи</td>
+<td>Формат зависит от аудитории и ресурсов</td>
+<td>Переделки, техника, время</td>
+<td>Продажи и доверие</td>
+<td>Результат не совпал с ожиданиями</td>
+</tr>
+<tr>
+<th>Точки контакта</th>
+<td>Аудитория и знакомые</td>
+<td>Клиенты, коллеги, анкета предзаписи</td>
+<td>Советы и примеры других проектов</td>
+<td>Эксперименты, специалист, знакомые</td>
+<td>Знакомые, подрядчики, свои каналы</td>
+<td>Коллеги, команда, подрядчики</td>
+</tr>
+<tr>
+<th>Возможности продукта</th>
+<td>Помочь сформулировать задачу, не продавая производство</td>
+<td>Структурирование программы и обратная связь</td>
+<td>Развилка «запись или живой формат»; не предлагать запись по умолчанию</td>
+<td>Точечная помощь на конкретном этапе</td>
+<td>Помощь с оффером и первым набором</td>
+<td>Разбор результатов и следующего шага</td>
+</tr>
+<tr>
+<th>Основания</th>
+<td><span class="tag src">L1, L8</span></td>
+<td><span class="tag src">L8</span> <span class="tag int">интервью</span></td>
+<td><span class="tag src">L8, L9</span> <span class="tag int">интервью</span></td>
+<td><span class="tag src">L1, L9</span> <span class="tag int">интервью</span></td>
+<td><span class="tag src">L1, L8, L15</span></td>
+<td><span class="tag src">L1, L8, L15</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>Развилки</h3>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Путь</th><th>Последовательность</th><th>Пример</th><th>Что это значит для продукта</th></tr></thead>
+<tbody>
+<tr><td><b>Записанный продукт</b></td><td>Программа → техника или исполнитель → запись → монтаж → размещение</td><td><span class="tag src">L1, L9</span></td><td>Исходная система видеопроизводства попадает в задачу</td></tr>
+<tr><td><b>Живая программа</b></td><td>Программа → встречи и коммуникация → поиск участников → проведение</td><td><span class="tag int">план участницы</span></td><td>Запись может не быть приоритетом; продукт рискует не попасть в задачу</td></tr>
+<tr><td><b>Проверка интереса</b></td><td>Контент или аудитория → сбор интереса → предложение → первый поток</td><td><span class="tag src">L8</span></td><td>Продажи и доверие могут быть важнее производства</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Точки для продукта</h3>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Этап</th><th>Возможная точка</th><th>Условие</th></tr></thead>
+<tbody>
+<tr><td>3. Выбор формата</td><td>Помощь выбрать формат под ресурсы и аудиторию</td><td>Клиент ещё не решил, нужна ли запись</td></tr>
+<tr><td>4. Подготовка материалов</td><td>Способ записи, подготовка к съёмке, монтаж</td><td>Клиент действительно выбрал записанный формат</td></tr>
+<tr><td>4. Повторная работа</td><td>Разбор причин переделок и пересъёмок</td><td>Есть наблюдённые потери времени</td></tr>
+<tr><td>6. Результат</td><td>Подготовка следующей версии материалов</td><td>Клиент планирует следующий запуск</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="a12">CJM A1.2 — первый продукт с командой</h2>
+
+<p>Первый продукт готовят несколько участников: партнёрство, временная команда или сотрудничество со школой. <span class="tag src">L11, L12, L15, L18</span></p>
+
+<div class="table-scroll wide">
+<table class="data-table cjm-table">
+<thead>
+<tr><th>Слой</th><th>1. Формируется идея</th><th>2. Распределяются роли</th><th>3. Уточняется спрос</th><th>4. Готовится продукт</th><th>5. Проводится запуск</th><th>6. Что дальше</th></tr>
+</thead>
+<tbody>
+<tr>
+<th>Действия</th>
+<td>Несколько людей объединяются вокруг продукта</td>
+<td>Участники берут задачи по компетенциям</td>
+<td>Проводят интервью, вебинары или тестовые мероприятия</td>
+<td>Спикеры записывают материалы; команда делает программу, сайт, инфраструктуру</td>
+<td>Используют аудиторию, рекламу, вебинары, тематические группы</td>
+<td>Улучшают продукт, меняют процесс или партнёрство</td>
+</tr>
+<tr>
+<th>Вопросы и мысли</th>
+<td>«Совпадают ли наши цели и формат?»</td>
+<td>«Кто за что отвечает и кого не хватает?»</td>
+<td>«Какую программу предложить и как проверить?»</td>
+<td>«Успеем ли мы к сроку?»</td>
+<td>«Почему продажи ниже ожиданий?»</td>
+<td>«Что менять: продукт, процесс или состав?»</td>
+</tr>
+<tr>
+<th>Эмоции</th>
+<td>Воодушевление</td>
+<td>Напряжение из-за ролей</td>
+<td>Осторожный интерес</td>
+<td>Спешка и зависимость от других</td>
+<td>Тревога</td>
+<td>Усталость и необходимость решения</td>
+</tr>
+<tr>
+<th>Барьеры</th>
+<td>Нужно согласовать цель и формат</td>
+<td>Не хватает опыта или человека на этап</td>
+<td>Неясно, какую программу предложить</td>
+<td>Сроки, координация, повторные записи</td>
+<td>Продажи ниже ожидаемых</td>
+<td>Участники по-разному оценивают причины</td>
+</tr>
+<tr>
+<th>Точки контакта</th>
+<td>Личные контакты и партнёры</td>
+<td>Знакомые, продюсер, школа-партнёр</td>
+<td>Аудитория, клиенты, сотрудники</td>
+<td>Оператор, продюсер, преподаватели</td>
+<td>Аудитория партнёра, сообщества, рекламные специалисты</td>
+<td>Партнёры, команда, специалисты</td>
+</tr>
+<tr>
+<th>Возможности продукта</th>
+<td>Помочь зафиксировать роли и ожидания</td>
+<td>Закрыть конкретную компетенцию, не весь процесс</td>
+<td>Помочь с проверкой интереса до производства</td>
+<td>Согласовать требования к материалам и сроки</td>
+<td>Не смешивать продажи с производством</td>
+<td>Разбор результата и следующего цикла</td>
+</tr>
+<tr>
+<th>Основания</th>
+<td><span class="tag src">L12, L15, L18</span></td>
+<td><span class="tag src">L11, L12, L18</span></td>
+<td><span class="tag src">L11, L12</span></td>
+<td><span class="tag src">L11, L12, L18</span></td>
+<td><span class="tag src">L11, L15, L18</span></td>
+<td><span class="tag src">L11, L18</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>Развилки</h3>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Развилка</th><th>Что может произойти</th><th>Основание</th></tr></thead>
+<tbody>
+<tr><td>Проверка до производства</td><td>Платный вебинар предшествует полному курсу</td><td><span class="tag src">L12</span></td></tr>
+<tr><td>Форма команды</td><td>Временная команда или команда внутри другой организации</td><td><span class="tag src">L18</span></td></tr>
+<tr><td>Партнёрство</td><td>Может измениться или завершиться; работа возвращается к самостоятельной</td><td><span class="tag src">L18</span></td></tr>
+<tr><td>Число спикеров</td><td>Большое число спикеров не означает большой постоянный штат</td><td><span class="tag src">L11</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="a2">CJM A2.1/A2.2 — следующий запуск или обновление</h2>
+
+<div class="callout warn">
+<p><b>Статус карты.</b> Более гипотетична, чем карты первого запуска: цикл реконструирован по отдельным продолжениям историй и профессиональному опыту, а не прослежен у одного клиента. <span class="tag rec">реконструкция</span></p>
+</div>
+
+<div class="table-scroll wide">
+<table class="data-table cjm-table">
+<thead>
+<tr><th>Слой</th><th>1. Оценка опыта</th><th>2. Следующий шаг</th><th>3. Кто выполняет</th><th>4. Подготовка</th><th>5. Продвижение</th><th>6. Сопровождение</th><th>7. Что дальше</th></tr>
+</thead>
+<tbody>
+<tr>
+<th>Действия</th>
+<td><b>A2.1:</b> анализирует продажи, отзывы, нагрузку<br><b>A2.2:</b> обсуждает результат с партнёрами</td>
+<td><b>A2.1:</b> повторяет, обновляет, делает новый продукт или откладывает<br><b>A2.2:</b> решает с учётом команды и ресурсов</td>
+<td><b>A2.1:</b> делает сам или ищет точечную помощь<br><b>A2.2:</b> распределяет внутри команды или среди подрядчиков</td>
+<td><b>A2.1:</b> готовит, записывает, монтирует или отдаёт часть<br><b>A2.2:</b> согласует материалы преподавателей и исполнителей</td>
+<td><b>A2.1:</b> использует доступную аудиторию или ищет помощь<br><b>A2.2:</b> задействует команду и подрядчиков</td>
+<td><b>A2.1:</b> отвечает и проверяет работы сам<br><b>A2.2:</b> распределяет сопровождение</td>
+<td><b>A2.1:</b> повторяет, меняет продукт или формат<br><b>A2.2:</b> меняет состав команды и партнёрств</td>
+</tr>
+<tr>
+<th>Вопросы и мысли</th>
+<td>«Что сработало и что нет?»</td>
+<td>«Тянуть ли ещё один запуск?»</td>
+<td>«Что можно отдать и кому?»</td>
+<td>«Успею ли и хватит ли ресурсов?»</td>
+<td>«Хватит ли продаж?»</td>
+<td>«Хватает ли времени на учеников?»</td>
+<td>«Масштабировать или остановить?»</td>
+</tr>
+<tr>
+<th>Эмоции</th>
+<td>Усталость или осторожный оптимизм</td>
+<td>Сомнение</td>
+<td>Тревога о контроле</td>
+<td>Перегруз</td>
+<td>Тревога</td>
+<td>Ответственность</td>
+<td>Усталость и надежда</td>
+</tr>
+<tr>
+<th>Барьеры</th>
+<td>Причины результата неочевидны</td>
+<td>Не хватает ресурсов или ясности</td>
+<td>Сложно выбрать подрядчика</td>
+<td>Переделки и сроки</td>
+<td>Доверие и каналы</td>
+<td>Нагрузка</td>
+<td>Нет критериев решения</td>
+</tr>
+<tr>
+<th>Точки контакта</th>
+<td>Свои записи, команда</td>
+<td>Команда, партнёры</td>
+<td>Знакомые, подрядчики</td>
+<td>Подрядчики, преподаватели</td>
+<td>Свои каналы, партнёры</td>
+<td>Команда</td>
+<td>Команда, партнёры</td>
+</tr>
+<tr>
+<th>Возможности продукта</th>
+<td>Диагностика цикла и потерь</td>
+<td>Помощь выбрать фокус следующего запуска</td>
+<td>Рамка делегирования и требований</td>
+<td>Организация производства</td>
+<td>Не смешивать с производством</td>
+<td>Сопровождение как отдельный этап</td>
+<td>Критерии следующего цикла</td>
+</tr>
+<tr>
+<th>Основания</th>
+<td><span class="tag src">L1, L18</span> <span class="tag rec">реконструкция</span></td>
+<td><span class="tag src">L1, L8, L18</span></td>
+<td><span class="tag src">B41, B57</span></td>
+<td><span class="tag src">B34, B39, B61</span></td>
+<td><span class="tag src">L1, L18</span></td>
+<td><span class="tag src">B70, B73</span> <span class="tag hyp">гипотеза</span></td>
+<td><span class="tag src">L1, L18</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>Развилки</h3>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Развилка</th><th>Что это значит</th><th>Основание</th></tr></thead>
+<tbody>
+<tr><td>Продажа до готовности материалов</td><td>Запуск может начаться раньше завершения всех материалов</td><td><span class="tag src">B93, L12</span></td></tr>
+<tr><td>Без полной переработки</td><td>Следующий запуск может повторять курс почти без изменений</td><td><span class="tag rec">реконструкция</span></td></tr>
+<tr><td>Возврат к самостоятельности</td><td>Автор может уйти из партнёрства обратно в соло-модель</td><td><span class="tag src">L18</span></td></tr>
+<tr><td>Переход к A3</td><td>Не обязателен; рост команды не является целью</td><td><span class="tag hyp">гипотеза</span></td></tr>
+<tr><td>Поиск помощи</td><td>Может происходить на любом этапе, не только перед производством</td><td><span class="tag hyp">гипотеза</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Точки для продукта</h3>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Сегмент</th><th>Возможная точка</th><th>Что проверить</th></tr></thead>
+<tbody>
+<tr><td>A2.1</td><td>Подготовка следующего продукта; после трудоёмкой записи; выбор между собой и подрядчиком</td><td>Считает ли автор это проблемой и готов ли платить</td></tr>
+<tr><td>A2.2</td><td>Распределение задач; запись нескольких спикеров; задержки; обновление процесса</td><td>Кто покупает и кто принимает решение</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="a3">A3 — возможные отличия</h2>
+
+<p>Отдельная CJM для A3 не строится: это граница основной аудитории. Учитываем отличия, чтобы не переносить данные крупных проектов на соло-авторов.</p>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Отличие</th><th>Значение для продукта</th></tr></thead>
+<tbody>
+<tr><td>Больше ролей</td><td>Человек, который видит проблему, может не принимать решение о покупке</td></tr>
+<tr><td>Несколько направлений</td><td>Задачи могут распределяться между командами</td></tr>
+<tr><td>Собственная инфраструктура</td><td>Решение сравнивается с уже существующим процессом</td></tr>
+<tr><td>Действующие стандарты</td><td>Внешний продукт должен учитывать правила и роли</td></tr>
+<tr><td>Больше участников</td><td>Внедрение требует согласования и обучения нескольких людей</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="contact">Точки контакта</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Архетип</th><th>Где искать собеседников</th><th>Где предлагать продукт</th><th>Статус</th></tr></thead>
+<tbody>
+<tr><td class="code">A1.1</td><td>Личные контакты, сообщества экспертов, авторы постов о первом продукте</td><td>Выбор формата, структура программы, первый набор</td><td><span class="tag hyp">гипотеза поиска</span></td></tr>
+<tr><td class="code">A1.2</td><td>Знакомые команды, авторы первых запусков, продюсеры</td><td>Распределение ролей, конкретный этап производства</td><td><span class="tag hyp">гипотеза поиска</span></td></tr>
+<tr><td class="code">A2.1</td><td>Авторы опубликованных курсов, сообщества, рекомендации</td><td>Подготовка следующего запуска, переделки, делегирование</td><td><span class="tag hyp">гипотеза поиска</span></td></tr>
+<tr><td class="code">A2.2</td><td>Небольшие школы, руководители, методисты, продюсеры</td><td>Согласование задач, запись спикеров, обновление процесса</td><td><span class="tag hyp">гипотеза поиска</span></td></tr>
+<tr><td class="code">A3</td><td>Открытые кейсы, профессиональные контакты</td><td>Не приоритет</td><td><span class="tag hyp">неприоритетно</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="note">Примеры из историй не показывают частоту каналов и не доказывают, что по ним можно масштабируемо продавать.</p>
+
+<h2 id="limits">Ограничения</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Ограничение</th><th>Следствие</th></tr></thead>
+<tbody>
+<tr><td>Часть этапов — реконструкция</td><td>Последовательности собраны из нескольких историй, а не наблюдались у одного человека целиком</td></tr>
+<tr><td>Интервью N — план, а не запуск</td><td>Участница описывала намерения; собственная программа не была проведена</td></tr>
+<tr><td>Эмоции и мысли — гипотезы</td><td>Их нельзя использовать как доказательство без проверки в интервью</td></tr>
+<tr><td>Частота каналов не доказана</td><td>Примеры показывают существование каналов, а не их масштаб</td></tr>
+<tr><td>A2.1/A2.2 более гипотетичны</td><td>Цикл следующих запусков реконструирован, а не прослежен</td></tr>
+<tr><td>Цена 120 000 ₽</td><td>Готовность платить за исходную концепцию не подтверждена</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="footer-nav">
+  <a href="03-job-stories.html">← Job Stories</a>
+  <a href="05-roadmap.html">Roadmap дальнейшей проверки →</a>
+</div>
+
+</div>
+</body>
+</html>

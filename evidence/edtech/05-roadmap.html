@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Roadmap дальнейшей проверки — EdTech-кейс</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css">
+<style id="site-skin">
+:root{--ink:#111014;--ink-2:#3b3942;--ink-3:#797680;--line:rgba(17,16,20,.13);--line-2:rgba(17,16,20,.07);--bg:#f7f6f2;--bg-soft:#fffefa;--accent:#4334ff;--accent-soft:#eae7ff}
+html{scroll-behavior:smooth;scroll-padding-top:170px;-webkit-text-size-adjust:100%}
+body{background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important;font-family:"Montserrat",system-ui,sans-serif!important;line-height:1.7!important}
+.wrap{max-width:980px!important;margin:0 auto!important;padding:172px 28px 70px!important}
+h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-.045em!important;font-weight:600!important;color:var(--ink)!important;margin-bottom:18px!important}
+h2{font-size:22px!important;line-height:1.25!important;letter-spacing:-.02em!important;color:var(--ink)!important;border-color:var(--line)!important;margin-top:42px!important}
+h3{color:var(--ink-soft)!important;font-size:15px!important}
+p,li,td,th{color:var(--ink-soft)}
+a{color:var(--accent)!important;border-bottom-color:rgba(67,52,255,.3)!important}
+a:hover{border-bottom-color:var(--accent)!important}
+table{font-size:13px!important}
+th{border-bottom:2px solid var(--ink)!important;color:var(--ink)!important}
+td{border-bottom:1px solid var(--line)!important}
+.formula,.toc,.conclusion{background:var(--bg-soft)!important}
+.conclusion strong{color:var(--accent)!important}
+.callout{border-left-color:var(--accent)!important}
+small,.src,.note{color:var(--ink-3)!important}
+.docnav{position:sticky;top:0;z-index:90;background:rgba(247,246,242,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.docnav__in{max-width:980px;margin:auto;padding:0 28px;height:54px;display:flex;align-items:center;gap:18px}
+.docnav__back{font-size:12px!important;color:var(--muted)!important;border:0!important;white-space:nowrap}
+.docnav__back:hover{color:var(--accent)!important}
+.docnav__title{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docnav__toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:980px;margin:auto;padding:0 28px 10px;scroll-behavior:smooth}
+.docnav__toc::-webkit-scrollbar{display:none}
+.docnav__toc a{font-size:10.5px;border:1px solid var(--line)!important;border-radius:999px;padding:5px 7px;white-space:nowrap;color:var(--ink-soft)!important;transition:background .3s,color .3s}
+.docnav__toc a:hover{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)!important}
+@media(min-width:861px){.docnav__toc{flex-wrap:wrap;row-gap:6px;padding-bottom:10px}}
+.docnav__bar{display:block;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.docnav.is-current a[data-hit]{background:var(--accent);color:#fff!important;border-color:var(--accent)!important}
+@media(max-width:860px){.wrap{padding:110px 18px 50px!important}.docnav__in,.docnav__toc{padding-left:18px;padding-right:18px}.docnav__title{font-size:12px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.docnav__bar');
+  var nav=document.querySelector('.docnav');
+  var hits=Array.prototype.slice.call(document.querySelectorAll('[data-hit]'));
+  function update(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+    var best=null;
+    hits.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<180)best=a;});
+    if(nav){hits.forEach(function(a){a.classList.remove('is-current')});if(best)best.classList.add('is-current')}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+});
+</script>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+</head>
+<body>
+<header class="docnav"><div class="docnav__in"><a class="docnav__back" href="index.html">← Карта проекта</a><span class="docnav__title">Roadmap дальнейшей проверки</span></div><nav class="docnav__toc" aria-label="Оглавление документа"><a href="#now" data-hit>Где мы сейчас</a><a href="#logic" data-hit>Логика roadmap</a><a href="#stages" data-hit>Сводная таблица этапов</a><a href="#timeline" data-hit>Таймлайн</a><a href="#gates" data-hit>Контрольные точки</a><a href="#stop" data-hit>Условия остановки</a><a href="#notnow" data-hit>Что не делаем сейчас</a><a href="#limits" data-hit>Ограничения</a></nav><i class="docnav__bar"></i></header>
+<div class="wrap">
+
+<div class="topnav">
+  <a href="index.html">Все документы</a>
+  <span class="sep">/</span>
+  <span class="current">Roadmap</span>
+</div>
+
+<h1>Roadmap дальнейшей проверки</h1>
+
+<p class="lead">План исследования, а не обещание запуска. Сводная таблица этапов, контрольные точки, критерии остановки и перечень того, что не делается до подтверждения задачи.</p>
+
+<div class="toc">
+<strong>Содержание</strong>
+<ol>
+<li><a href="#now">Где мы сейчас</a></li>
+<li><a href="#logic">Логика roadmap</a></li>
+<li><a href="#stages">Сводная таблица этапов</a></li>
+<li><a href="#timeline">Таймлайн</a></li>
+<li><a href="#gates">Контрольные точки</a></li>
+<li><a href="#stop">Условия остановки</a></li>
+<li><a href="#notnow">Что не делаем сейчас</a></li>
+<li><a href="#limits">Ограничения</a></li>
+</ol>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">4</div><div class="l">этапа проверки</div></div>
+  <div class="kpi"><div class="v">0</div><div class="l">платных пилотов на текущий момент</div></div>
+  <div class="kpi"><div class="v">120 000 ₽</div><div class="l">цена исходной концепции, не подтверждённая спросом</div></div>
+</div>
+
+<h2 id="now">Где мы сейчас</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Что есть</th><th>Статус</th><th>Что из этого следует</th></tr></thead>
+<tbody>
+<tr><td>Исходная гипотеза о системе производства контента</td><td>Не закрыта и не подтверждена</td><td>Нельзя переходить к полной разработке без дополнительных проверок</td></tr>
+<tr><td>Отдельные истории из открытых источников</td><td>Есть подтверждения затрат времени и организации</td><td>Не доказывают приоритет проблемы и готовность платить</td></tr>
+<tr><td>Профессиональная оценка автора</td><td>Экспертное наблюдение</td><td>Может сужать взгляд на задачу клиента</td></tr>
+<tr><td>Сценарная финансовая модель</td><td>Относится к исходной концепции</td><td>Не является прогнозом для изменённого продукта</td></tr>
+<tr><td>Одно интервью</td><td>Ближайшие задачи не связаны с видеопроизводством</td><td>Нужны дополнительные разговоры с приоритетными группами</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="logic">Логика roadmap</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Принцип</th><th>Как применяется</th></tr></thead>
+<tbody>
+<tr><td>Сначала задача, потом решение</td><td>Проверяем реальную последовательность действий, а не привлекательность идеи</td></tr>
+<tr><td>Контрольная точка между этапами</td><td>Следующий этап начинается, только если предыдущий дал достаточный сигнал</td></tr>
+<tr><td>Сигнал — действие</td><td>Выделенное время, следующий шаг, обсуждение условий, оплата или предоплата</td></tr>
+<tr><td>Отказ разбирается по причине</td><td>Проблема не важна, формат не подходит, нет бюджета, нет доверия, неподходящий момент</td></tr>
+<tr><td>Критерии фиксируются до теста</td><td>Иначе любой результат можно объяснить в пользу продукта</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="stages">Сводная таблица этапов</h2>
+
+<div class="table-scroll wide">
+<table class="data-table">
+<thead>
+<tr>
+<th>№</th>
+<th>Этап</th>
+<th>Ориентир</th>
+<th>Цель</th>
+<th>Что делаем</th>
+<th>Вопросы</th>
+<th>Результат</th>
+<th>Критерий перехода</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td><td><b>Интервью</b></td><td>недели 0–3</td>
+<td>Увидеть повторяющуюся задачу и реальные альтернативы</td>
+<td>Разговоры с опытным автором, работающим сам, и автором или небольшой школой с командой; восстановление последнего реального проекта</td>
+<td>Что создавали, что было сложно, как решали, кого привлекали, за что платили, кто принимал решение, что сделали бы иначе</td>
+<td>Список задач, таблица альтернатив, уточнённые сегменты и истории</td>
+<td>Задача повторяется у нескольких респондентов и у неё есть наблюдаемый обходной путь</td>
+</tr>
+<tr>
+<td>2</td><td><b>Конкретное предложение</b></td><td>недели 3–5</td>
+<td>Проверить готовность сделать шаг, а не реакцию «интересно»</td>
+<td>Ограниченный оффер под найденную задачу; прозрачные условия, формат и цена; просьба о следующем шаге</td>
+<td>Готовы ли выделить время, обсудить условия, перейти к разбору, оплатить на понятных условиях</td>
+<td>Таблица реакций с причиной отказа; уточнённая формулировка оффера</td>
+<td>Несколько респондентов выбирают предложение или дают конкретный следующий шаг</td>
+</tr>
+<tr>
+<td>3</td><td><b>Небольшой пилот</b></td><td>недели 5–8</td>
+<td>Проверить помощь в деле и измерить трудозатраты</td>
+<td>Короткий вебинар, разбор или ограниченное сопровождение</td>
+<td>Кому интересна тема, какую задачу хотят решить, помогает ли формат, сколько времени требует оказание помощи</td>
+<td>Заметки по участникам, список задач, фактические трудозатраты исполнителя</td>
+<td>Участники применили результат, а не только проявили интерес; трудозатраты измерены</td>
+</tr>
+<tr>
+<td>4</td><td><b>Пересборка</b></td><td>недели 8–12</td>
+<td>Собрать продукт и модель под проверенную задачу</td>
+<td>Уточнить сегмент, состав помощи, компетенции и трудозатраты; пересчитать экономику</td>
+<td>Какую цену выбирают, сходится ли экономика при реальных затратах, что осталось непроверенным</td>
+<td>Новый оффер, обновлённая модель, список открытых вопросов</td>
+<td>Экономика сходится на проверенной цене и реальных трудозатратах</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<p class="note">Ориентиры по неделям — гипотеза планирования. Длительность зависит от доступа к респондентам; следующий этап не начинается автоматически по календарю. <span class="tag hyp">гипотеза</span></p>
+
+<h2 id="timeline">Таймлайн</h2>
+
+<div class="bars">
+  <div class="bar-row"><div class="label">1. Интервью</div><div class="track"><div class="bar" style="width:25%"><span>недели 0–3</span></div></div></div>
+  <div class="bar-row"><div class="label">2. Оффер</div><div class="track"><div class="bar" style="width:18%;margin-left:25%"><span>3–5</span></div></div></div>
+  <div class="bar-row"><div class="label">3. Пилот</div><div class="track"><div class="bar" style="width:25%;margin-left:43%"><span>5–8</span></div></div></div>
+  <div class="bar-row"><div class="label">4. Пересборка</div><div class="track"><div class="bar" style="width:32%;margin-left:68%"><span>8–12</span></div></div></div>
+</div>
+
+<h2 id="gates">Контрольные точки</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Точка</th><th>Что должно быть верно, чтобы идти дальше</th><th>Если нет</th></tr></thead>
+<tbody>
+<tr><td><b>После интервью</b></td><td>Задача повторяется; альтернативы названы самим респондентом</td><td>Уточнить сегмент или сменить тему разговора</td></tr>
+<tr><td><b>После оффера</b></td><td>Есть действия: время, следующий шаг, обсуждение условий, оплата</td><td>Разобрать отказ по причине и переписать предложение</td></tr>
+<tr><td><b>После пилота</b></td><td>Участники получили и применили результат; трудозатраты известны</td><td>Не расширять формат; вернуться к задаче</td></tr>
+<tr><td><b>После пересборки</b></td><td>Экономика сходится при реалистичных трудозатратах и цене</td><td>Пересмотреть состав помощи или остановить направление</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="stop">Условия остановки</h2>
+
+<p>Критерии фиксируются до конкретного теста, исходя из доступного времени, бюджета и цели проверки.</p>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Условие</th><th>Что делать</th></tr></thead>
+<tbody>
+<tr><td>Проблема регулярно уступает другим задачам клиента по важности</td><td>Пересмотреть задачу или сегмент</td></tr>
+<tr><td>Люди используют альтернативы и не видят причины их менять</td><td>Не запускать оффер; искать другую задачу</td></tr>
+<tr><td>Конкретное предложение не выбирают на названных условиях</td><td>Разобрать причину отказа и изменить формат помощи</td></tr>
+<tr><td>Стоимость оказания не даёт приемлемой экономики даже при интересе</td><td>Остановить направление или сузить состав помощи</td></tr>
+<tr><td>Результат лежит вне компетенций и ресурсов команды</td><td>Остановить направление</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="notnow">Что не делаем сейчас</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Не делаем</th><th>Почему</th></tr></thead>
+<tbody>
+<tr><td>Не переходим к полной разработке</td><td>Не проверены приоритет задачи, альтернативы и готовность платить</td></tr>
+<tr><td>Не пишем полный курс</td><td>Пилот проверяет задачу и формат помощи, а не объём контента</td></tr>
+<tr><td>Не строим масштабную воронку</td><td>Каналы поиска помощи у авторов не подтверждены как масштабируемые</td></tr>
+<tr><td>Не фиксируем цену 120 000 ₽ как итоговую</td><td>Это цена исходной концепции; готовность платить не подтверждена</td></tr>
+<tr><td>Не считаем старую модель прогнозом нового продукта</td><td>Изменятся состав помощи, трудозатраты, сроки и параметры модели</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="limits">Ограничения</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Ограничение</th><th>Следствие</th></tr></thead>
+<tbody>
+<tr><td>Сроки и бюджет не установлены</td><td>Недели в таймлайне — ориентир, а не обязательства</td></tr>
+<tr><td>Доступ к респондентам не подтверждён</td><td>Интервью со школой может не состояться; её контекст останется неизвестным</td></tr>
+<tr><td>План меняется после каждого этапа</td><td>Новые данные важнее сохранённой последовательности</td></tr>
+<tr><td>Нет продаж и пилотов</td><td>Все оценки эффективности и экономики остаются сценарными</td></tr>
+<tr><td>Артефакты не переписаны автоматически</td><td>Сегменты, истории и CJM нужно сверять с новыми данными</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="footer-nav">
+  <a href="04-cjm.html">← CJM</a>
+  <a href="index.html">Все документы →</a>
+</div>
+
+</div>
+</body>
+</html>

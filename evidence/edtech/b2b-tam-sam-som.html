@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>B2B TAM / SAM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --ink:#1a1a1a; --ink-2:#4a4a4a; --ink-3:#8a8a8a;
+  --line:#ececec; --line-2:#d8d8d8;
+  --bg:#ffffff; --bg-soft:#f7f7f7; --accent:#1F3A5F; --accent-soft:#eef3f9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{
+  font-family:'Montserrat',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:14.5px;line-height:1.65;font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:840px;margin:64px auto;padding:0 28px}
+h1{font-family:'Montserrat',sans-serif;font-size:29px;font-weight:700;letter-spacing:-0.02em;margin:0 0 14px}
+.lead{color:var(--ink-2);font-size:15px;line-height:1.55;margin:0 0 40px;font-weight:400}
+h2{font-family:'Montserrat',sans-serif;font-size:18px;font-weight:600;letter-spacing:-0.005em;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-family:'Montserrat',sans-serif;font-size:14.5px;font-weight:600;margin:26px 0 10px;color:var(--ink-2)}
+p{margin:10px 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid #c9d4e3;transition:border-color .15s;word-break:break-all}
+a:hover{border-bottom-color:var(--accent)}
+small{color:var(--ink-3);font-size:12px}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px}
+th{
+  text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink);
+  font-weight:600;font-size:12.5px;letter-spacing:0.02em;
+  font-family:'Montserrat',sans-serif;
+}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.num{
+  font-family:'JetBrains Mono','SF Mono',Consolas,monospace;
+  font-weight:500;white-space:nowrap;font-size:12.5px;
+}
+.formula{
+  background:var(--bg-soft);border-left:3px solid var(--accent);
+  padding:12px 16px;margin:14px 0;
+  font-family:'JetBrains Mono','SF Mono',Consolas,monospace;
+  font-size:12.5px;line-height:1.7;
+}
+.formula .lbl{
+  color:var(--ink-3);font-family:'Montserrat',sans-serif;
+  font-size:11.5px;letter-spacing:0.05em;text-transform:uppercase;
+  font-weight:600;
+}
+.conclusion{
+  background:var(--accent-soft);border-radius:4px;
+  padding:16px 20px;margin:18px 0;
+}
+.conclusion strong{color:var(--accent);font-weight:600}
+.callout{
+  border-left:3px solid var(--ink);padding:6px 16px;margin:16px 0;
+  color:var(--ink-2);font-size:13.5px;
+}
+.toc{background:var(--bg-soft);padding:16px 22px;border-radius:4px;font-size:13.5px}
+.toc a{border-bottom:none;color:var(--ink-2)}
+.toc a:hover{color:var(--accent)}
+.toc ol{margin:6px 0;padding-left:22px}
+.toc li{margin:3px 0}
+.src{color:var(--ink-3);font-size:12.5px;margin-top:8px}
+.src a{color:var(--accent);font-size:12.5px}
+ul{margin:10px 0;padding-left:22px}
+li{margin:4px 0}
+.note{color:var(--ink-3);font-size:12px;margin:6px 0}
+</style>
+<style id="site-skin">
+:root{--ink:#111014;--ink-2:#3b3942;--ink-3:#797680;--line:rgba(17,16,20,.13);--line-2:rgba(17,16,20,.07);--bg:#f7f6f2;--bg-soft:#fffefa;--accent:#4334ff;--accent-soft:#eae7ff}
+html{scroll-behavior:smooth;scroll-padding-top:170px;-webkit-text-size-adjust:100%}
+body{background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important;font-family:"Montserrat",system-ui,sans-serif!important;line-height:1.7!important}
+.wrap{max-width:980px!important;margin:0 auto!important;padding:172px 28px 70px!important}
+h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-.045em!important;font-weight:600!important;color:var(--ink)!important;margin-bottom:18px!important}
+h2{font-size:22px!important;line-height:1.25!important;letter-spacing:-.02em!important;color:var(--ink)!important;border-color:var(--line)!important;margin-top:42px!important}
+h3{color:var(--ink-soft)!important;font-size:15px!important}
+p,li,td,th{color:var(--ink-soft)}
+a{color:var(--accent)!important;border-bottom-color:rgba(67,52,255,.3)!important}
+a:hover{border-bottom-color:var(--accent)!important}
+table{font-size:13px!important}
+th{border-bottom:2px solid var(--ink)!important;color:var(--ink)!important}
+td{border-bottom:1px solid var(--line)!important}
+.formula,.toc,.conclusion{background:var(--bg-soft)!important}
+.conclusion strong{color:var(--accent)!important}
+.callout{border-left-color:var(--accent)!important}
+small,.src,.note{color:var(--ink-3)!important}
+.docnav{position:sticky;top:0;z-index:90;background:rgba(247,246,242,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.docnav__in{max-width:980px;margin:auto;padding:0 28px;height:54px;display:flex;align-items:center;gap:18px}
+.docnav__back{font-size:12px!important;color:var(--muted)!important;border:0!important;white-space:nowrap}
+.docnav__back:hover{color:var(--accent)!important}
+.docnav__title{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docnav__toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:980px;margin:auto;padding:0 28px 10px;scroll-behavior:smooth}
+.docnav__toc::-webkit-scrollbar{display:none}
+.docnav__toc a{font-size:10.5px;border:1px solid var(--line)!important;border-radius:999px;padding:5px 7px;white-space:nowrap;color:var(--ink-soft)!important;transition:background .3s,color .3s}
+.docnav__toc a:hover{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)!important}
+@media(min-width:861px){.docnav__toc{flex-wrap:wrap;row-gap:6px;padding-bottom:10px}}
+.docnav__bar{display:block;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.docnav.is-current a[data-hit]{background:var(--accent);color:#fff!important;border-color:var(--accent)!important}
+@media(max-width:860px){.wrap{padding:110px 18px 50px!important}.docnav__in,.docnav__toc{padding-left:18px;padding-right:18px}.docnav__title{font-size:12px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.docnav__bar');
+  var nav=document.querySelector('.docnav');
+  var hits=Array.prototype.slice.call(document.querySelectorAll('[data-hit]'));
+  function update(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+    var best=null;
+    hits.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<180)best=a;});
+    if(nav){hits.forEach(function(a){a.classList.remove('is-current')});if(best)best.classList.add('is-current')}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+});
+</script>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+</head>
+<body>
+<header class="docnav"><div class="docnav__in"><a class="docnav__back" href="index.html">← Карта проекта</a><span class="docnav__title">B2B TAM / SAM</span></div><nav class="docnav__toc" aria-label="Оглавление документа"><a href="#tam" data-hit>1. TAM</a><a href="#intermediate" data-hit>2. Промежуточные данные</a><a href="#sam" data-hit>3. SAM B2B</a></nav><i class="docnav__bar"></i></header>
+
+<div class="wrap">
+
+<h1>B2B TAM / SAM</h1>
+<p class="lead">Оценка рынка онлайн-образования в России и сегментация авторов и школ по доходу для B2B-направления.</p>
+
+<div class="toc">
+<strong>Содержание</strong>
+<ol>
+<li><a href="#tam">TAM</a></li>
+<li><a href="#intermediate">Промежуточные данные</a></li>
+<li><a href="#sam">SAM B2B</a></li>
+</ol>
+</div>
+
+<h2 id="tam">1. TAM</h2>
+<p>Total Addressable Market — общий объём рынка онлайн-образования в России.</p>
+
+<table>
+<thead><tr><th>Показатель</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th></tr></thead>
+<tbody>
+<tr><td>Объём рынка, млрд ₽</td><td class="num">521</td><td class="num">592</td><td class="num">699</td></tr>
+</tbody>
+</table>
+
+<div class="src">Источник: <a href="https://ict.moscow/analytics/obzor-trendov-edtech-2025-goda/">ict.moscow — Обзор трендов EdTech 2025</a></div>
+
+<h2 id="intermediate">2. Промежуточные данные</h2>
+<p>Авторы и школы на платформе GetCourse — база для оценки целевых сегментов. На платформе сосредоточено порядка 70 % рынка авторов, поэтому данные экстраполируются на весь рынок.</p>
+
+<table>
+<thead><tr><th>Показатель</th><th class="num">2025</th></tr></thead>
+<tbody>
+<tr><td>Авторы/школы на GetCourse</td><td class="num">19 000</td></tr>
+<tr><td>Экстраполяция на рынок</td><td class="num">≈ 27 143</td></tr>
+<tr><td>Выручка авторов на GetCourse, млрд ₽</td><td class="num">158</td></tr>
+<tr><td>Экстраполяция выручки, млрд ₽</td><td class="num">≈ 226</td></tr>
+</tbody>
+</table>
+
+<div class="formula">
+<span class="lbl">Количество авторов на рынке</span><br>
+19 000 ÷ 0,7 = 27 143
+</div>
+
+<div class="formula">
+<span class="lbl">Выручка авторов на рынке</span><br>
+158 ÷ 0,7 = 226 млрд ₽
+</div>
+
+<div class="src">Источник: <a href="https://www.forbes.ru/education/554787-spros-na-kursy-po-iskusstvennomu-intellektu-v-2025-godu-vyros-pochti-vdvoe">Forbes — Спрос на курсы по ИИ в 2025 вырос почти вдвое</a></div>
+
+<h2 id="sam">3. SAM B2B</h2>
+<p>Serviceable Available Market — авторы и школы с доходом более 1 млн ₽/мес. Сегмент с бюджетом на оптимизацию производства лекций и на сопровождение.</p>
+
+<table>
+<thead><tr><th>Показатель</th><th class="num">2025</th></tr></thead>
+<tbody>
+<tr><td>Авторы с доходом &gt; 1 млн ₽/мес на GetCourse</td><td class="num">5 390</td></tr>
+<tr><td>Экстраполяция на рынок</td><td class="num">≈ 7 700</td></tr>
+</tbody>
+</table>
+
+<div class="formula">
+<span class="lbl">Авторы с доходом &gt; 1 млн ₽/мес</span><br>
+5 390 ÷ 0,7 = 7 700
+</div>
+
+<div class="src">Источник: <a href="https://getcourse.ru/magazine/kak_menyaetsya_rynok_online_obrazovaniya">GetCourse — Как меняется рынок онлайн-образования</a></div>
+
+</div>
+
+</body>
+</html>

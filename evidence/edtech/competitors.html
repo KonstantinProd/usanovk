@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Конкуренты: 3 слоя</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --ink:#1a1a1a; --ink-2:#4a4a4a; --ink-3:#8a8a8a;
+  --line:#ececec; --bg:#ffffff; --bg-soft:#f7f7f7;
+  --accent:#1F3A5F; --accent-soft:#eef3f9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{font-family:'Montserrat',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:14.5px;line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
+.wrap{max-width:840px;margin:64px auto;padding:0 28px}
+h1{font-size:29px;font-weight:700;letter-spacing:-0.02em;margin:0 0 14px}
+.lead{color:var(--ink-2);font-size:15px;line-height:1.55;margin:0 0 32px}
+h2{font-size:18px;font-weight:600;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:14.5px;font-weight:600;margin:26px 0 10px;color:var(--ink-2)}
+h3.own{color:var(--accent);border-left:3px solid var(--accent);padding-left:10px}
+p{margin:10px 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid #c9d4e3;word-break:break-all}
+a:hover{border-bottom-color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:12.5px}
+th{text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink);
+  font-weight:600;font-size:12px;letter-spacing:0.02em}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.price{font-family:'JetBrains Mono',monospace;font-weight:500;white-space:nowrap;font-size:12px}
+.conclusion{background:var(--accent-soft);border-radius:4px;padding:16px 20px;margin:18px 0}
+.conclusion strong{color:var(--accent);font-weight:600}
+.callout{border-left:3px solid var(--ink);padding:6px 16px;margin:16px 0;color:var(--ink-2);font-size:13.5px}
+.diagram{margin:16px 0 24px}
+.diagram svg{display:block;width:100%;height:auto}
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:16px 0}
+.swot > div{background:var(--bg-soft);padding:12px 14px;border-radius:4px}
+.swot h4{margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:0.02em}
+.swot ul{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2)}
+.swot.own > div{background:var(--accent-soft)}
+.note{color:var(--ink-3);font-size:12px;margin:6px 0}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:3px;
+  background:var(--accent-soft);color:var(--accent);font-weight:600;margin-right:6px}
+.tag-neutral{display:inline-block;font-size:11px;padding:2px 8px;border-radius:3px;
+  background:#f0f0f0;color:#666;font-weight:600;margin-right:6px}
+.tag-warn{display:inline-block;font-size:11px;padding:2px 8px;border-radius:3px;
+  background:#fdf6f6;color:#b87a7a;font-weight:600;margin-right:6px}
+.st-fact,.st-hypo,.st-check{display:inline-block;font-size:9.5px;padding:1px 5px;border-radius:2px;
+  font-weight:600;margin-right:5px;vertical-align:middle;letter-spacing:0.02em;text-transform:uppercase}
+.st-fact{background:#e8f4ec;color:#2d6e3f}
+.st-hypo{background:#f0f0f0;color:#777}
+.st-check{background:#fdf6f6;color:#a86060}
+.checklist{background:#fff8e8;border-left:3px solid #c9a227;padding:12px 16px;margin:16px 0;font-size:12.5px}
+.checklist h4{margin:0 0 6px;font-size:11px;font-weight:600;color:#8a6d1a;letter-spacing:0.04em;text-transform:uppercase}
+.checklist ol{margin:0;padding-left:18px;color:var(--ink-2)}
+.checklist li{margin-bottom:4px}
+@media (max-width:640px){ .swot{grid-template-columns:1fr} }
+</style>
+<style id="site-skin">
+:root{--ink:#111014;--ink-2:#3b3942;--ink-3:#797680;--line:rgba(17,16,20,.13);--line-2:rgba(17,16,20,.07);--bg:#f7f6f2;--bg-soft:#fffefa;--accent:#4334ff;--accent-soft:#eae7ff}
+html{scroll-behavior:smooth;scroll-padding-top:170px;-webkit-text-size-adjust:100%}
+body{background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important;font-family:"Montserrat",system-ui,sans-serif!important;line-height:1.7!important}
+.wrap{max-width:980px!important;margin:0 auto!important;padding:172px 28px 70px!important}
+h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-.045em!important;font-weight:600!important;color:var(--ink)!important;margin-bottom:18px!important}
+h2{font-size:22px!important;line-height:1.25!important;letter-spacing:-.02em!important;color:var(--ink)!important;border-color:var(--line)!important;margin-top:42px!important}
+h3{color:var(--ink-soft)!important;font-size:15px!important}
+p,li,td,th{color:var(--ink-soft)}
+a{color:var(--accent)!important;border-bottom-color:rgba(67,52,255,.3)!important}
+a:hover{border-bottom-color:var(--accent)!important}
+table{font-size:13px!important}
+th{border-bottom:2px solid var(--ink)!important;color:var(--ink)!important}
+td{border-bottom:1px solid var(--line)!important}
+.formula,.toc,.conclusion{background:var(--bg-soft)!important}
+.conclusion strong{color:var(--accent)!important}
+.callout{border-left-color:var(--accent)!important}
+small,.src,.note{color:var(--ink-3)!important}
+.docnav{position:sticky;top:0;z-index:90;background:rgba(247,246,242,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.docnav__in{max-width:980px;margin:auto;padding:0 28px;height:54px;display:flex;align-items:center;gap:18px}
+.docnav__back{font-size:12px!important;color:var(--muted)!important;border:0!important;white-space:nowrap}
+.docnav__back:hover{color:var(--accent)!important}
+.docnav__title{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docnav__toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:980px;margin:auto;padding:0 28px 10px;scroll-behavior:smooth}
+.docnav__toc::-webkit-scrollbar{display:none}
+.docnav__toc a{font-size:10.5px;border:1px solid var(--line)!important;border-radius:999px;padding:5px 7px;white-space:nowrap;color:var(--ink-soft)!important;transition:background .3s,color .3s}
+.docnav__toc a:hover{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)!important}
+@media(min-width:861px){.docnav__toc{flex-wrap:wrap;row-gap:6px;padding-bottom:10px}}
+.docnav__bar{display:block;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.docnav.is-current a[data-hit]{background:var(--accent);color:#fff!important;border-color:var(--accent)!important}
+@media(max-width:860px){.wrap{padding:110px 18px 50px!important}.docnav__in,.docnav__toc{padding-left:18px;padding-right:18px}.docnav__title{font-size:12px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.docnav__bar');
+  var nav=document.querySelector('.docnav');
+  var hits=Array.prototype.slice.call(document.querySelectorAll('[data-hit]'));
+  function update(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+    var best=null;
+    hits.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<180)best=a;});
+    if(nav){hits.forEach(function(a){a.classList.remove('is-current')});if(best)best.classList.add('is-current')}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+});
+</script>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+</head>
+<body>
+<header class="docnav"><div class="docnav__in"><a class="docnav__back" href="index.html">← Карта проекта</a><span class="docnav__title">Конкуренты: 3 слоя</span></div><nav class="docnav__toc" aria-label="Оглавление документа"><a href="#sec-1" data-hit>Наши продукты</a><a href="#sec-2" data-hit>1. Прямые</a><a href="#sec-3" data-hit>2. Косвенные: профессии, конструкторы, софт и смежные системы</a><a href="#sec-4" data-hit>3. Заменители</a><a href="#sec-5" data-hit>4. Инфраструктура рынка не конкуренты</a><a href="#sec-6" data-hit>5. Позиционная карта</a><a href="#sec-7" data-hit>6. Общие угрозы рынка</a><a href="#sec-8" data-hit>7. SWOT конкурентов</a><a href="#sec-9" data-hit>8. SWOT наших продуктов</a><a href="#sec-10" data-hit>9. Вывод</a></nav><i class="docnav__bar"></i></header>
+
+<div class="wrap">
+
+<h1>Конкуренты: 3 слоя</h1>
+<p class="lead">Прямые, косвенные и заменители под два продукта: курс (4 500 + 15 000 ₽) и система снижения издержек (120 000 ₽). Плюс инфраструктура рынка, SWOT — конкурентов и наших — и общие угрозы рынка. <strong>Оба продукта — на стадии discovery:</strong> не разработаны, гипотезы не проверены. Это учебный кейс: документ фиксирует, что мы знаем, чего не знаем и что предстоит проверить.</p>
+
+<h2 id="sec-1">Наши продукты</h2>
+<p>У нас два продукта, и у каждого — свой конкурентный ландшафт. Оба пока не созданы — это гипотезы, а не факты.</p>
+<ul>
+<li><strong>Продукт 1 — курс.</strong> Даёт знания и стек для дешёвого производства лекций: OBS + Premiere Pro / CapCut + шаблоны + ИИ-инструменты + обучение работе с ними. Методологии в нём нет — <strong>осознанно</strong>, из-за ценового позиционирования: на этом уровне она нерациональна. Цена: трипваер 4 500 ₽ + Стандарт 15 000 ₽.</li>
+<li><strong>Продукт 2 — система.</strong> Упорядочивает информацию из курса (Продукт 1) в методологию и даёт её системно, с метриками и KPI экономии. Цена: 120 000 ₽. <strong>После первых интервью:</strong> есть сигнал, что продукт в чистом виде может быть не нужен — рынок может выбрать студию. Это отражено в SWOT.</li>
+</ul>
+<p><strong>Прямые конкуренты для Продукта 1</strong> — те, кто учит делать курсы (профессия, навык, стек). <strong>Для Продукта 2</strong> — те, кто снижает издержки производства. Таких игроков в чистом виде мы не нашли. Отдельно выделяем <strong>потенциально прямого</strong> конкурента — Millionsschool: продаёт систему за верхний чек, но с фокусом на управление бизнесом, а не на производство контента. Проверка 10 факультетов подтвердила: производства контента там нет. Он конкурирует за тот же бюджет, но решает другую задачу. Если добавит блок производства — станет прямым.</p>
+<p>Косвенные — курсы на профессию (методист, продюсер), конструкторы и софт, а также смежные системы за сопоставимый бюджет. Заменители — фрилансеры, ИИ, продакшн-студии. Отдельно — <strong>инфраструктура рынка</strong>: LMS и платформы, которые не конкурируют, а работают после производства.</p>
+
+<h2 id="sec-2">1. Прямые</h2>
+<p>Учат конкретному навыку производства контента. Конкурируют с <span class="tag">Продукт 1</span> напрямую и частично с <span class="tag">Продукт 2</span> — если речь идёт о системном обучении.</p>
+
+<table>
+<thead><tr><th>Игрок</th><th>Что предлагает</th><th>Цена</th><th>Чем отличается</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="https://www.ispringacademy.ru/">iSpring Academy</a></td>
+<td>Курсы «Разработчик электронных курсов»: базовый, дизайн, PRO. 20 видеоуроков, практика в iSpring Suite</td>
+<td class="price">24 970 · 139 970 · 149 970 ₽</td>
+<td>Профессиональное обучение с сертификатом. Погружение в iSpring Suite, а не в стек своими руками. Двойное позиционирование: «научим или трудоустроим».</td>
+</tr>
+<tr>
+<td><a href="https://methodlogic.ru/">Methodlogic (Алёна Шпак)</a></td>
+<td>Две авторские программы: «Методология» (8 модулей) и «Архитектура наставничества»</td>
+<td class="price">13 500 · 19 500 · 65 000 · 95 000 ₽<br>19 500 · 39 500 · 85 000 · 195 000 ₽</td>
+<td>7 лет в методологии, 100+ проектов в 30 нишах, 80% доходимость. Фокус на упаковке метода и наставничестве.</td>
+</tr>
+<tr>
+<td><a href="https://taplink.cc/asamova_for_tutors18">AsamovaSchool</a></td>
+<td>Курсы для репетиторов: «Как создать и запустить онлайн-курс», «Практикум репетитор-блогер» и др.</td>
+<td class="price">14 990 – 199 990 ₽</td>
+<td>Ниша репетиторов. Программа про создание продукта и запуск, не про удешевление съёмки.</td>
+</tr>
+<tr>
+<td><a href="https://fichaschool.online/">FichaSchool</a></td>
+<td>Бесплатный вебинар «Разберись как устроен рынок онлайн-школ»</td>
+<td class="price">бесплатно</td>
+<td>Входной продукт, цена основной программы не раскрыта.</td>
+</tr>
+<tr>
+<td><a href="https://video-hero.skillspace.ru/">Skillspace</a></td>
+<td>Курс «Видеомонтаж и трансляции для онлайн-экспертов»: OBS Studio с нуля, запись экрана, веб-камеры, трансляции. 11 коротких видеоуроков</td>
+<td class="price">70 000 ₽ / 52 500 ₽ (скидка 25%)</td>
+<td>Прямой конкурент Продукта 1: учит OBS + монтаж + трансляции. Платформа Skillspace, не личная страница — нет доверия. Наш продукт шире: Premiere/CapCut + шаблоны + ИИ.</td>
+</tr>
+<tr>
+<td><a href="https://www.udemy.com/course/build-professional-recording-studio/">Udemy — Build your professional video recording studio under 300 USD</a></td>
+<td>Курс про сборку домашней студии за $300: камера, микрофон, свет, запись лекций</td>
+<td class="price">≈ $65 (5 890 ₽) на Udemy<br>4,5★, 281 студент</td>
+<td>Международный прямой конкурент. Учит собрать студию за $300, но не даёт систему.</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="sec-3">2. Косвенные: профессии, конструкторы, софт и смежные системы</h2>
+<p>Помогают <strong>получить профессию</strong> (методист, продюсер), <strong>собрать</strong> курс инструментом или дают <strong>систему за сопоставимый бюджет</strong>, но с другим фокусом. Прямо не учат дешёвому производству контента, но конкурируют за бюджет и время автора.</p>
+<p>В конце таблицы — <strong>Millionsschool</strong>: <span class="tag-warn">потенциально прямой</span>. Продаёт систему за верхний чек (189–359 тыс. ₽), но учит управлению детским образовательным бизнесом, а не производству контента. Проверка 10 факультетов подтвердила: производства контента там нет. Конкурирует за тот же кошелёк автора/владельца школы. Станет прямым, если добавит блок производства.</p>
+
+<table>
+<thead><tr><th>Игрок</th><th>Что предлагает</th><th>Цена</th><th>Чем отличается</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="https://moscow.mba/">Moscow MBA</a></td>
+<td>Курс «Методист онлайн-курсов», 3 месяца, 40 видеоматериалов. Проектирование структуры, работа с экспертами, геймификация, метрики, ИИ-модули</td>
+<td class="price">3 327 ₽/мес · 59 889 ₽</td>
+<td>Диплом, государственная лицензия. Учит профессии методиста — как проектировать обучение, а не как удешевить производство.</td>
+</tr>
+<tr>
+<td><a href="https://skillbox.ru/course/profession-producer-online-courses/">Skillbox</a></td>
+<td>«Продюсер онлайн-курсов с нуля до PRO», 6 месяцев, 435 видео. Управление проектами, финмодель, найм, запуск школы</td>
+<td class="price">5 377 ₽/мес × 24 = 129 048 ₽</td>
+<td>Профессия продюсера + трудоустройство. Длинная рассрочка, упор на запуск и управление школой, а не на съёмочный стек.</td>
+</tr>
+<tr>
+<td><a href="https://www.ispring.ru/">iSpring Suite</a></td>
+<td>Конструктор курсов, тестов и тренажёров. Работает на базе PowerPoint</td>
+<td class="price">Suite 47 000 ₽ / год<br>Suite Max 67 000 ₽ / год<br>Cloud 18 900 ₽ / год</td>
+<td>Готовый инструмент сборки. Не учит сценарию и съёмке, только помогает упаковать.</td>
+</tr>
+<tr>
+<td><a href="https://courseditor.ru/">CourseEditor</a></td>
+<td>Конструктор курсов-лонгридов с выгрузкой в SCORM</td>
+<td class="price">есть бесплатный тариф<br>8 900 · 12 900 · 80 000 ₽</td>
+<td>Работает с корпорациями: Сбер, Авито, Северсталь. Не учит методологии.</td>
+</tr>
+<tr>
+<td><a href="https://startcourse.ai/">StartCourse</a></td>
+<td>ИИ-платформа для онлайн-школ: собирает школу «под ключ» с ИИ-помощником</td>
+<td class="price">1 990 · 4 990 · 9 900 · 14 900 ₽<br>Enterprise — по запросу</td>
+<td>ИИ пишет черновики уроков и проверяет задания. Ближайший к «системе под ключ» продукт в косвенном слое.</td>
+</tr>
+<tr>
+<td><a href="https://millionsschool.ru/">Millionsschool — «Миллион на школе 2.0»</a> <span class="tag-warn">потенциально прямой</span></td>
+<td>Годовая программа: 10 факультетов, 300+ уроков, 200+ шаблонов. Управление, маркетинг, продажи, команда, автоматизация, юр. и фин. безопасность. Личный трекер, чат с экспертами, ИИ для снижения расходов, Platinum для автоматизации. <strong>Производства контента в программе нет</strong> — проверено по 10 факультетам</td>
+<td class="price">от 18 900 ₽/мес<br>189 000 · 259 000 · 359 000 ₽</td>
+<td><strong>Смежная система за верхний чек.</strong> Учит бизнесу, а не производству контента. Ниша — детский образовательный бизнес. Конкурирует за тот же бюджет, но решает другую задачу. Станет прямым, если добавит блок производства.</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="sec-4">3. Заменители</h2>
+<p>Не учат и не продают софт. Дают разовую помощь или обходной путь.</p>
+
+<table>
+<thead><tr><th>Категория</th><th>Примеры</th><th>Цена</th><th>Почему выбирают</th></tr></thead>
+<tbody>
+<tr>
+<td>YouTube-гайды</td>
+<td>@EduMakers, @iliza_trotsyuk, @neuroscribe, @autoweboffice, @alyona_ksl, @asamovaschool, Yelena Sizikova, Skidanovpro, Павел Болвинов</td>
+<td class="price">0 ₽</td>
+<td>Кажется «справлюсь сам». Одно видео вместо системы.</td>
+</tr>
+<tr>
+<td>ИИ-ассистенты</td>
+<td><a href="https://neuroscribe.ru/">Neuroscribe</a> — генерация текстов, транскрибация, шаблоны</td>
+<td class="price">490 · 890 · 1 890 · 2 990 ₽ / мес<br>есть бесплатный тариф</td>
+<td>Быстро, дёшево, закрывает часть задач — тексты и черновики.</td>
+</tr>
+<tr>
+<td>ИИ-аватары</td>
+<td>
+<a href="https://www.synthesia.io/">Synthesia</a> — AI-аватар, генерация видео из текста<br>
+<a href="https://www.heygen.com/">HeyGen</a> — реалистичные аватары, мультиязык<br>
+<a href="https://www.colossyan.com/">Colossyan</a> — 6-минутное видео за 30 минут<br>
+<a href="https://pictory.ai/">Pictory</a> — превращает текст / вебинары в видео
+</td>
+<td class="price">$19–$30 / мес</td>
+<td>Не нужно снимать спикера. Быстро, дёшево. Теряется личный контакт, нет методологии.</td>
+</tr>
+<tr>
+<td>Фрилансеры (Kwork, Avito)</td>
+<td>
+<strong>Kwork:</strong><br>
+<a href="https://kwork.ru/editing-media/51676518/montazh-lektsiy-kursov">Монтаж лекций, курсов</a> — 1 000 ₽/час<br>
+<a href="https://kwork.ru/training-consulting/47059825/razrabotka-kontenta-i-metodologii-kursa-pod-klyuch">Разработка контента и методологии курса под ключ</a> — от 2 000 ₽ (до 20 страниц)<br>
+<a href="https://kwork.ru/training-consulting/54992710/razrabotayu-strukturu-onlayn-kursa-moduli-uroki-praktika">Структура онлайн-курса</a> — 30 000 ₽<br>
+<a href="https://kwork.ru/training-consulting/37180951/konsultatsiya-dlya-prodyuserov-naydu-gde-vy-teryaete-pribyl-v-zapuske">Консультация продюсера</a> — 7 000 ₽/час<br>
+<a href="https://kwork.ru/training-consulting/35966230/razrabotayu-strategiyu-zapuska-onlayn-produkta-pod-klyuch">Стратегия запуска под ключ</a> — 185 000 ₽<br>
+<strong>Avito:</strong><br>
+Продюсер онлайн-курсов — 237 объявлений<br>
+Онлайн-курс под ключ — от 10 000 ₽<br>
+Методолог/продюсер под ключ — 7 000 ₽<br>
+Технический специалист GetCourse — от 3 000 ₽
+</td>
+<td class="price">1 000 ₽/час – 20 000 ₽<br>Стратегия — 185 000 ₽</td>
+<td>Разовая помощь без обучения. Каждый раз — новый подрядчик, результат непостоянен. Нужен контроль и координация нескольких подрядчиков.</td>
+</tr>
+<tr>
+<td>Видеопродакшн-студии</td>
+<td>
+<a href="https://novi-kov.ru/kursi/">Novikov Production</a> (39 600 / 59 300 / от 73 200 ₽)<br>
+<a href="https://media-dialog.ru/">Media Dialog</a> (от 100 000 ₽ / смена)<br>
+<a href="https://mysleslovo.ru/">Мыслеслово</a> (30 000–35 000 ₽ / день + монтаж от 10 000 ₽)<br>
+<a href="https://jalinga.ru/record_videocourse">Jalinga</a> (5 400–6 900 ₽ / час)<br>
+<a href="https://fabulaproduction.ru/studiya-dlya-onlajn-kursov-i-videourokov/">Fabula Production</a> (от 3 990 ₽ / час)<br>
+<a href="https://фотовидеостудия.рф/video-uslugi/obuchayushchee-video/videosemka-kursov">Студии Алексея Чеснокова</a> (3 500–14 500 ₽)<br>
+<a href="https://pavilion.tvoiekino.ru/studiya-dlya-zapisi-kursov">ТвоёКино</a> (от 14 000 ₽ / 2 часа аренды, съёмка с оператором 4 000–5 000 ₽/час)<br>
+<a href="https://video-doska.ru/">Video Doska</a> (от 3 300 ₽ / час, студия под ключ — от 2 399 000 ₽)<br>
+<a href="https://studiocreator.ru/courserecord">StudioCreator</a> (съёмка видеокурсов, суфлёр)
+</td>
+<td class="price">3 300 – 200 000 ₽</td>
+<td>Делают за клиента, без обучения. Дорого. Нанимают, когда «не хочу разбираться». Не решают вопрос дистрибуции и маркетинга курса.</td>
+</tr>
+</tbody>
+</table>
+<p>Все студии дают готовый продукт, но не дают клиенту систему. Через год клиент снова идёт к ним за тем же.</p>
+
+<h2 id="sec-5">4. Инфраструктура рынка <span class="tag-neutral">не конкуренты</span></h2>
+<p>Это LMS и платформы для размещения курсов. Работают <strong>после</strong> того, как курс произведён: личный кабинет, приём платежей, аналитика. С нашей системой не конкурируют — дополняют.</p>
+
+<table>
+<thead><tr><th>Игрок</th><th>Что предлагает</th><th>Цена</th><th>Роль на рынке</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="https://getcourse.ru/">GetCourse</a></td>
+<td>Платформа для онлайн-школ</td>
+<td class="price">от 12 199 ₽ / мес</td>
+<td>Куда положить готовый курс. Не про производство контента.</td>
+</tr>
+<tr>
+<td><a href="https://www.ispring.ru/lms">iSpring LMS</a></td>
+<td>Корпоративная платформа обучения</td>
+<td class="price">158 000 – 273 000 ₽ / год</td>
+<td>Для корпоративных академий. Не для нашего целевого клиента.</td>
+</tr>
+<tr>
+<td><a href="https://autoweboffice.ru/">Autoweboffice</a></td>
+<td>Платформа для экспертов: курсы, воронки, чат-боты, вебинары</td>
+<td class="price">1 500 · 2 700 · 5 300 · 11 200 · 18 700 ₽ / мес</td>
+<td>Дешёвая LMS для соло-экспертов. Дополняет производство.</td>
+</tr>
+<tr>
+<td><a href="https://www.schoolmaker.ru/">SchoolMaker</a></td>
+<td>Хостинг и продажа курсов, сообщество, сертификаты, ИИ-функции</td>
+<td class="price">бесплатный тариф<br>от $29 / мес</td>
+<td>Дешёвая альтернатива Kajabi. Не учит производству.</td>
+</tr>
+<tr>
+<td><a href="https://www.teachable.com/">Teachable</a></td>
+<td>LMS: хостинг курса, лендинги, оплата, email-рассылки</td>
+<td class="price">$29–$139 / мес (год)<br>$39–$189 / мес (мес)</td>
+<td>Дешёвый вход, но на Starter 7,5% комиссия с продажи. Не учит производству.</td>
+</tr>
+<tr>
+<td><a href="https://kajabi.com/">Kajabi</a></td>
+<td>LMS + воронки + email + сообщество + лендинги</td>
+<td class="price">$143–$399 / мес (год)<br>$179–$499 / мес (мес)</td>
+<td>Дорого на старте. Хорош для растущих школ, но не даёт методологии съёмки.</td>
+</tr>
+<tr>
+<td><a href="https://klasio.com/">Klasio</a></td>
+<td>LMS: курсы, мобильное приложение, аналитика</td>
+<td class="price">бесплатный тариф<br>lifetime-сделки: $59 / $149 / $249 (разово)</td>
+<td>Дешёвая альтернатива Teachable и Kajabi. Не учит производству.</td>
+</tr>
+<tr>
+<td><a href="https://mts-link.ru/">MTS Link</a></td>
+<td>Платформа для вебинаров, онлайн-мероприятий и обучения</td>
+<td class="price">по запросу</td>
+<td>Куда положить готовый вебинар. Не про производство.</td>
+</tr>
+<tr>
+<td><a href="https://kwiga.com/">Kwiga</a></td>
+<td>LMS + CRM + воронки для онлайн-школ, вебинары, автовебинары</td>
+<td class="price">по тарифам, есть демо</td>
+<td>Дешёвая альтернатива GetCourse для экспертов. Не учит производству.</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="sec-6">5. Позиционная карта</h2>
+<p>Ось X — цена. Ось Y — что получает клиент: от простого контента и софта (низ) до готового результата (верх).</p>
+
+<div class="diagram">
+
+<svg viewBox="0 0 1020 620" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="Позиционная карта конкурентов: цена и глубина">
+  <style>
+    .axis{stroke:#1A1A1A;stroke-width:1;fill:none}
+    .grid{stroke:#ECECEC;stroke-width:1;fill:none}
+    .lbl{font-family:'Montserrat',sans-serif;font-size:11.5px;fill:#4A4A4A}
+    .lbl-b{font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:600;fill:#1A1A1A}
+    .lbl-s{font-family:'Montserrat',sans-serif;font-size:10.5px;fill:#8A8A8A}
+    .lbl-y{font-family:'Montserrat',sans-serif;font-size:11.5px;fill:#4A4A4A}
+    .lbl-y-b{font-family:'Montserrat',sans-serif;font-size:11.5px;fill:#4A4A4A;font-weight:600}
+    .dot-course{fill:#F7F7F7;stroke:#4A4A4A;stroke-width:1.2}
+    .dot-soft{fill:#EEF3F9;stroke:#1F3A5F;stroke-width:1.2}
+    .dot-freel{fill:#FDF6F6;stroke:#B87A7A;stroke-width:1.2}
+    .dot-video{fill:#F5EEE0;stroke:#8A6A3A;stroke-width:1.2}
+    .dot-ai{fill:#EAF5EE;stroke:#3A7A4A;stroke-width:1.2}
+    .dot-us{fill:#1F3A5F;stroke:#1F3A5F;stroke-width:1}
+    .t-us{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;fill:#1F3A5F}
+  </style>
+
+  <g>
+    <line class="grid" x1="160" y1="40" x2="160" y2="540"/>
+    <line class="grid" x1="260" y1="40" x2="260" y2="540"/>
+    <line class="grid" x1="360" y1="40" x2="360" y2="540"/>
+    <line class="grid" x1="460" y1="40" x2="460" y2="540"/>
+    <line class="grid" x1="560" y1="40" x2="560" y2="540"/>
+    <line class="grid" x1="660" y1="40" x2="660" y2="540"/>
+    <line class="grid" x1="760" y1="40" x2="760" y2="540"/>
+    <line class="grid" x1="860" y1="40" x2="860" y2="540"/>
+  </g>
+
+  <line class="axis" x1="120" y1="540" x2="960" y2="540"/>
+  <line class="axis" x1="120" y1="40"  x2="120" y2="540"/>
+
+  <text class="lbl-b" x="120" y="568" text-anchor="middle">0 ₽</text>
+  <text class="lbl"   x="210" y="568" text-anchor="middle">5 тыс.</text>
+  <text class="lbl"   x="320" y="568" text-anchor="middle">20 тыс.</text>
+  <text class="lbl"   x="470" y="568" text-anchor="middle">60 тыс.</text>
+  <text class="lbl"   x="620" y="568" text-anchor="middle">100 тыс.</text>
+  <text class="lbl"   x="800" y="568" text-anchor="middle">200 тыс.</text>
+
+  <text class="lbl-y-b" x="108" y="60"  text-anchor="end">Готовое</text>
+  <text class="lbl-y"   x="108" y="76"  text-anchor="end">решение</text>
+
+  <text class="lbl-y-b" x="108" y="272" text-anchor="end">Обучение</text>
+  <text class="lbl-y"   x="108" y="288" text-anchor="end">+ система</text>
+
+  <text class="lbl-y-b" x="108" y="506" text-anchor="end">Софт</text>
+  <text class="lbl-y"   x="108" y="522" text-anchor="end">и контент</text>
+
+  <text class="lbl-b" x="540" y="600" text-anchor="middle">Цена →</text>
+
+  <!-- Прямые курсы -->
+  <circle class="dot-course" cx="240" cy="310" r="7"/>
+  <text class="lbl" x="252" y="307">Methodlogic · 13,5–195к</text>
+
+  <circle class="dot-course" cx="260" cy="370" r="7"/>
+  <text class="lbl" x="272" y="367">AsamovaSchool · 15–200к</text>
+
+  <circle class="dot-course" cx="340" cy="230" r="7"/>
+  <text class="lbl" x="352" y="227">iSpring Academy · 25–150к</text>
+
+  <circle class="dot-course" cx="200" cy="290" r="7"/>
+  <text class="lbl" x="212" y="287">Skillspace (OBS) · 52,5к</text>
+
+  <circle class="dot-course" cx="160" cy="330" r="7"/>
+  <text class="lbl" x="172" y="327">Udemy · &lt;$300</text>
+
+  <!-- Косвенные: профессии -->
+  <circle class="dot-soft" cx="460" cy="280" r="7"/>
+  <text class="lbl" x="472" y="277">Moscow MBA · 60к</text>
+
+  <circle class="dot-soft" cx="620" cy="240" r="7"/>
+  <text class="lbl" x="632" y="237">Skillbox · 129к</text>
+
+  <!-- Косвенные: софт -->
+  <circle class="dot-soft" cx="190" cy="490" r="7"/>
+  <text class="lbl" x="202" y="487">StartCourse · 2–15к</text>
+
+  <circle class="dot-soft" cx="300" cy="510" r="7"/>
+  <text class="lbl" x="312" y="507">CourseEditor · 8,9–80к</text>
+
+  <circle class="dot-soft" cx="530" cy="350" r="7"/>
+  <text class="lbl" x="542" y="347">iSpring Suite · 47–67к/год</text>
+
+  <!-- Косвенные: Millionsschool (потенциально прямой) -->
+  <circle class="dot-soft" cx="880" cy="120" r="7"/>
+  <text class="lbl" x="868" y="117" text-anchor="end">Millionsschool · 189–359к</text>
+  <text class="lbl-s" x="868" y="104" text-anchor="end">потенц. прямой</text>
+
+  <!-- Заменители -->
+  <circle class="dot-freel" cx="140" cy="495" r="7"/>
+  <text class="lbl" x="152" y="492">YouTube · 0 ₽</text>
+
+  <circle class="dot-freel" cx="180" cy="460" r="7"/>
+  <text class="lbl" x="192" y="457">Neuroscribe · 0,5–3к</text>
+
+  <circle class="dot-freel" cx="230" cy="530" r="7"/>
+  <text class="lbl" x="242" y="527">Kwork · 0,5–20к</text>
+
+  <circle class="dot-freel" cx="270" cy="475" r="7"/>
+  <text class="lbl" x="282" y="472">Avito · 1–10к</text>
+
+  <!-- ИИ-аватары -->
+  <circle class="dot-ai" cx="200" cy="530" r="7"/>
+  <text class="lbl" x="212" y="527">Synthesia · $30/мес</text>
+
+  <circle class="dot-ai" cx="260" cy="515" r="7"/>
+  <text class="lbl" x="272" y="512">HeyGen · $29/мес</text>
+
+  <circle class="dot-ai" cx="150" cy="525" r="7"/>
+  <text class="lbl" x="162" y="522">Colossyan · $27/мес</text>
+
+  <!-- Видеопродакшн -->
+  <circle class="dot-video" cx="410" cy="100" r="7"/>
+  <text class="lbl" x="422" y="97">Мыслеслово · 30–35к</text>
+
+  <circle class="dot-video" cx="460" cy="140" r="7"/>
+  <text class="lbl" x="472" y="137">Novikov · 40–100к</text>
+
+  <circle class="dot-video" cx="510" cy="60" r="7"/>
+  <text class="lbl" x="522" y="57">Jalinga · 5,4–6,9к/час</text>
+
+  <circle class="dot-video" cx="720" cy="80" r="7"/>
+  <text class="lbl" x="732" y="77">Media Dialog · от 100к/смена</text>
+
+  <circle class="dot-video" cx="380" cy="180" r="7"/>
+  <text class="lbl" x="392" y="177">Fabula · 4–20к/час</text>
+
+  <circle class="dot-video" cx="490" cy="180" r="7"/>
+  <text class="lbl" x="502" y="177">Чесноков · 5–15к</text>
+
+  <circle class="dot-video" cx="340" cy="120" r="7"/>
+  <text class="lbl" x="352" y="117">ТвоёКино · 14к/2ч</text>
+
+  <circle class="dot-video" cx="300" cy="150" r="7"/>
+  <text class="lbl" x="312" y="147">Video Doska · 3,3к/час</text>
+
+  <!-- Мы -->
+  <circle class="dot-us" cx="660" cy="210" r="10"/>
+  <text class="t-us" x="645" y="207" text-anchor="end">Мы · система 120 000 ₽</text>
+  <text class="lbl-s" x="645" y="224" text-anchor="end">Продукт 1 — 4 500 / 15 000 ₽</text>
+
+  <circle class="dot-us" cx="290" cy="265" r="8" opacity="0.55"/>
+  <text class="lbl-s" x="302" y="262">Мы · Продукт 1</text>
+
+</svg>
+
+</div>
+
+<div class="conclusion">
+<strong>Что видно на карте.</strong> Прямые конкуренты (курсы) держат цену 15–200 тыс. ₽ и глубину «обучение + профессия/навык». Косвенные (Moscow MBA, Skillbox) — 60–129 тыс. ₽, учат <em>профессии</em>. Конструкторы — 2–80 тыс. ₽, «инструмент без методологии». Millionsschool — 189–359 тыс. ₽ в верхнем правом углу, но с фокусом на управление: <span class="tag-warn">потенциально прямой</span>. Заменители — от 0 ₽ (YouTube) до 200 тыс. (студии), без системы. <strong>Гипотеза:</strong> свободная зона — средний чек 120 тыс. ₽ при высокой глубине: система, которая упорядочивает стек + шаблоны + ИИ-инструменты в методологию и отбивается экономией. Это <span class="tag">Продукт 2</span>. Список конкурентов неполный — зону надо проверить.
+</div>
+
+<h2 id="sec-7">6. Общие угрозы рынка</h2>
+<p>Эти угрозы действуют на всех игроков и на оба наших продукта. Дальше в SWOT конкурентов и продуктов они не дублируются, а подразумеваются.</p>
+<div class="callout">
+<strong>Бесплатный контент.</strong> YouTube, Telegram-каналы и открытые гайды укрепляют якорь «это должно быть бесплатно». Любой платный продукт ниже 20к конкурирует не с другим продуктом, а с привычкой «посмотреть видео».<br><br>
+<strong>Рост CAC в EdTech.</strong> Стоимость привлечения растёт быстрее, чем средний чек. Для Продукта 1 это уже факт: CAC не проходит при AOV 9 750 ₽ (см. SWOT). Для остальных — тренд, который надо проверить.<br><br>
+<strong>ИИ-автоматизация.</strong> Synthesia, HeyGen, Colossyan и Pictory удешевляют «снять лекцию» до $20–30/мес. Часть ценности навыка съёмки и монтажа обесценивается.<br><br>
+<strong>Разочарование в формате «курс».</strong> После волны инфопродуктов 2020–2023 доверие к формату падает. Авторы спрашивают «чему меня научат за эти деньги», а не «сколько стоит».
+</div>
+
+<h2 id="sec-8">7. SWOT конкурентов</h2>
+
+<h3>iSpring Academy — прямой конкурент Продукта 1</h3>
+<div class="swot">
+  <div><h4>S</h4><ul>
+    <li>Бренд iSpring и сертификация</li>
+    <li>Свои инструменты (iSpring Suite) в обучении</li>
+    <li>Двойное позиционирование: «научим или трудоустроим»</li>
+  </ul></div>
+  <div><h4>W</h4><ul>
+    <li>Фокус на профессиях для рынка труда, а не на соло-авторах</li>
+    <li>Фокус на софте iSpring, а не на свободном стеке</li>
+    <li>Не учит упаковке и продаже готового продукта</li>
+    <li>Навязывает свою систему — нет выбора</li>
+  </ul></div>
+  <div><h4>O</h4><ul>
+    <li>Рост корпоративного обучения</li>
+    <li>Спрос на сертифицированных разработчиков</li>
+  </ul></div>
+  <div><h4>T</h4><ul>
+    <li>Бесплатные гайды и авторские курсы дешевле</li>
+    <li>ИИ-решения сокращают потребность в ручной сборке</li>
+    <li>Наставники с личным подходом (Methodlogic)</li>
+  </ul></div>
+</div>
+
+<h3>Methodlogic — прямой конкурент Продукта 1</h3>
+<div class="swot">
+  <div><h4>S</h4><ul>
+    <li>Личный подход и доверие (7 лет, 80% доходимость)</li>
+    <li>Обратная связь и проверка заданий</li>
+    <li>100+ проектов в 30 нишах</li>
+  </ul></div>
+  <div><h4>W</h4><ul>
+    <li>Нет команды тренеров — тяжело масштабировать личный подход</li>
+    <li>Не обслужит большой поток учеников</li>
+    <li>Дорого для нижнего сегмента</li>
+  </ul></div>
+  <div><h4>O</h4><ul>
+    <li>Тренд на доверие и личный подход</li>
+    <li>Рост запроса на наставничество</li>
+  </ul></div>
+  <div><h4>T</h4><ul>
+    <li>Бесплатные гайды</li>
+    <li>Микро и большие школы с масштабом и кейсами</li>
+  </ul></div>
+</div>
+
+<h3>AsamovaSchool — прямой конкурент Продукта 1</h3>
+<div class="swot">
+  <div><h4>S</h4><ul>
+    <li>Личный подход и доверие</li>
+    <li>Ниша репетиторов — понятная аудитория</li>
+  </ul></div>
+  <div><h4>W</h4><ul>
+    <li>Лендинг из 2000-х — визуально отталкивает</li>
+    <li>Нет масштаба и команды</li>
+    <li>Слабая упаковка продукта</li>
+  </ul></div>
+  <div><h4>O</h4><ul>
+    <li>Тренд на создание репетиторами своих курсов</li>
+  </ul></div>
+  <div><h4>T</h4><ul>
+    <li>Бесплатные гайды</li>
+    <li>Микро и большие школы с масштабом и кейсами</li>
+  </ul></div>
+</div>
+
+<h3>Skillspace (курс «Видеомонтаж») — прямой конкурент Продукта 1</h3>
+<div class="swot">
+  <div><h4>S</h4><ul>
+    <li>Отдельный курс по бюджетному производству в OBS</li>
+    <li>Сингл-продукт — понятно, чему научат</li>
+  </ul></div>
+  <div><h4>W</h4><ul>
+    <li>Не система производства</li>
+    <li>Не личная страница — нет доверия</li>
+    <li>Не обещают личное сопровождение</li>
+    <li>Только OBS — уже стека, чем у нас</li>
+  </ul></div>
+  <div><h4>O</h4><ul>
+    <li>Рост DIY-спроса на бюджетное производство</li>
+  </ul></div>
+  <div><h4>T</h4><ul>
+    <li>Продукты-системы (наша ниша)</li>
+    <li>Бесплатные гайды</li>
+  </ul></div>
+</div>
+
+<h3>Millionsschool — <span class="tag-warn">потенциально прямой</span> конкурент Продукта 2</h3>
+<div class="swot">
+  <div><h4>S</h4><ul>
+    <li>10 лет в детском образовательном бизнесе, 35 филиалов</li>
+    <li>800+ учеников ежемесячно, 200+ млн оборота</li>
+    <li>10 факультетов, 300+ уроков, 200+ шаблонов, личный трекер</li>
+    <li>Гос. свидетельство и возврат подоходного налога</li>
+  </ul></div>
+  <div><h4>W</h4><ul>
+    <li><strong>Нет обучения производству контента</strong> — проверено по 10 факультетам</li>
+    <li>Универсальная программа — большой охват, но низкая доходимость</li>
+    <li>Цена 189–359 тыс. ₽ — верхний сегмент</li>
+    <li>Ниша — детский образовательный бизнес, а не онлайн-курсы</li>
+  </ul></div>
+  <div><h4>O</h4><ul>
+    <li>Растущий рынок образования</li>
+    <li>Рассрочка 3 / 6 / 10 месяцев снижает порог входа</li>
+    <li>Масштабирование на другие ниши</li>
+  </ul></div>
+  <div><h4>T</h4><ul>
+    <li>Наш Продукт 2 за 120к — тот же формат, но фокус на производстве</li>
+    <li>Наставники с личным подходом (Methodlogic)</li>
+    <li>ИИ-инструменты снижают потребность в ручном управлении</li>
+  </ul></div>
+</div>
+
+<h3>Видеопродакшн — заменитель Продукта 2</h3>
+<div class="swot">
+  <div><h4>S</h4><ul>
+    <li>Своя студия, оборудование, опыт 7+ лет</li>
+    <li>Делают «под ключ»</li>
+    <li>Доверие через кейсы</li>
+  </ul></div>
+  <div><h4>W</h4><ul>
+    <li>Дорогие смены: 30 000 – 100 000 ₽</li>
+    <li>Клиент остаётся зависим</li>
+    <li>Не решают вопрос дистрибуции и маркетинга курса</li>
+  </ul></div>
+  <div><h4>O</h4><ul>
+    <li>Автору не нужно разбираться в производстве</li>
+    <li>Большие бюджеты у корпораций</li>
+  </ul></div>
+  <div><h4>T</h4><ul>
+    <li>Курсы, где авторов учат делать производство самостоятельно</li>
+    <li>ИИ-аватары и домашние студии</li>
+  </ul></div>
+</div>
+
+<h3>Фрилансеры (Kwork, Avito) — заменитель</h3>
+<div class="swot">
+  <div><h4>S</h4><ul>
+    <li>Дешевле, чем студии</li>
+    <li>Быстрый поиск исполнителя</li>
+  </ul></div>
+  <div><h4>W</h4><ul>
+    <li>Нужен контроль извне</li>
+    <li>Нужно нанимать нескольких подрядчиков и координировать их</li>
+    <li>Результат непостоянен</li>
+  </ul></div>
+  <div><h4>O</h4><ul>
+    <li>При грамотном продюсировании можно собрать команду</li>
+  </ul></div>
+  <div><h4>T</h4><ul>
+    <li>Студии, которые снимут за вас</li>
+    <li>Курсы по производству курсов</li>
+  </ul></div>
+</div>
+
+<h3>ИИ-аватары (Synthesia, HeyGen, Colossyan) — новый заменитель съёмки</h3>
+<div class="swot">
+  <div><h4>S</h4><ul>
+    <li>Не нужен спикер, свет, студия</li>
+    <li>Видео за 30 минут, мультиязык</li>
+    <li>Дёшево: $19–$30 / мес</li>
+  </ul></div>
+  <div><h4>W</h4><ul>
+    <li>Результат не гарантирован</li>
+    <li>Потеря личного контакта и доверия</li>
+    <li>Шаблонная подача, нет методологии</li>
+  </ul></div>
+  <div><h4>O</h4><ul>
+    <li>Рост DIY-спроса у авторов</li>
+    <li>Корпоративные регламенты и мультиязык</li>
+  </ul></div>
+  <div><h4>T</h4><ul>
+    <li>Студии и наставники, которые гарантируют результат</li>
+    <li>Рост доверия к «живому» контенту</li>
+  </ul></div>
+</div>
+
+<h2 id="sec-9">8. SWOT наших продуктов</h2>
+
+<p class="note">Оба продукта — на стадии discovery. SWOT ниже — это карта гипотез, а не описание фактов. Каждый пункт помечен статусом: <span class="st-fact">факт</span> — подтверждено, <span class="st-hypo">гипотеза</span> — требует валидации, <span class="st-check">проверить</span> — есть сигнал, но нужно уточнить. Этот документ — наметки плана для учебного кейса: что именно проверять дальше.</p>
+
+<h3 class="own">Продукт 1 — курс (4 500 + 15 000 ₽)</h3>
+<div class="swot own">
+  <div><h4>S</h4><ul>
+    <li><span class="st-fact">факт</span> Основатель — 7 лет режиссёром монтажа в продакшне видеокурсов; знает pre / production / post-production изнутри</li>
+    <li><span class="st-fact">факт</span> Стек шире, чем у Skillspace: OBS + Premiere Pro / CapCut + шаблоны + ИИ-инструменты + обучение работе с ними</li>
+    <li><span class="st-fact">факт</span> Отсутствие методологии — осознанное решение из-за ценового позиционирования. Фокус на быстрый вход, а не на «полную профессию»</li>
+    <li><span class="st-fact">факт</span> Низкий CAPEX на запуск: первый курс можно собрать самому</li>
+    <li><span class="st-hypo">гипотеза</span> Сингл-курс понятнее, чем большая программа: клиент сразу видит, чему научится</li>
+  </ul></div>
+  <div><h4>W</h4><ul>
+    <li><span class="st-fact">факт</span> Discovery — продукта нет, платящих учеников нет</li>
+    <li><span class="st-fact">факт</span> Юнит-экономика отрицательная: CAC не проходит при AOV 9 750 ₽ (расчёт)</li>
+    <li><span class="st-fact">факт</span> Нет кейсов, портфолио, аудитории, бренда</li>
+    <li><span class="st-fact">факт</span> Нет бюджета на маркетинг</li>
+    <li><span class="st-fact">факт</span> Зависимость от одного человека (основателя)</li>
+    <li><span class="st-check">проверить</span> Целевая аудитория не сужена: «все, у кого проблема с производством» — слишком широко для нижнего ценового сегмента</li>
+    <li><span class="st-check">проверить</span> Отсутствие методологии ограничивает глубину и удерживает в нижнем сегменте — насколько это критично для клиента</li>
+  </ul></div>
+  <div><h4>O</h4><ul>
+    <li><span class="st-hypo">гипотеза</span> Рост DIY-спроса: авторы хотят сами, дешевле, не зависят от студий</li>
+    <li><span class="st-hypo">гипотеза</span> Фрагментированный рынок — есть место нишевым игрокам с узким фокусом</li>
+    <li><span class="st-hypo">гипотеза</span> Каналы: посевы в соцсетях + тёплая аудитория через свои каналы (не проверено)</li>
+    <li><span class="st-hypo">гипотеза</span> Низкий порог входа (трипваер 4 500 ₽) для привлечения трафика</li>
+    <li><span class="st-hypo">гипотеза</span> ИИ-инструменты удешевляют производство — можно учить большему за те же деньги, усиливая отличие от Skillspace</li>
+  </ul></div>
+  <div><h4>T</h4><ul>
+    <li><span class="st-hypo">гипотеза</span> ИИ-аватары (Synthesia, HeyGen, Colossyan) обесценивают навык съёмки — клиент может не учиться, а сгенерировать за $30/мес</li>
+    <li><span class="st-hypo">гипотеза</span> Крупные игроки (iSpring, Skillbox) могут ввести дешёвые короткие продукты ниже 20к — размывают нижнюю зону</li>
+    <li><span class="st-hypo">гипотеза</span> Бесплатные YouTube и Telegram-гайды укрепляют якорь «должно быть бесплатно»</li>
+    <li><span class="st-check">проверить</span> CAC в EdTech продолжает расти — разрыв с AOV увеличивается. Насколько это рыночный тренд, а не разовая проблема</li>
+    <li><span class="st-check">проверить</span> Изменения алгоритмов соцплатформ бьют по органическим посевам — критично ли это для выбранного канала</li>
+  </ul></div>
+</div>
+
+<div class="checklist">
+<h4>Что проверять в первую очередь</h4>
+<ol>
+<li>CAC на реальном трафике (посевы + тёплая аудитория) — проходит ли юнит-экономика хоть на каком-то канале.</li>
+<li>Воспринимается ли стек (OBS + Premiere/CapCut + шаблоны + ИИ) как отличие от Skillspace — на 5–10 интервью с целевой аудиторией.</li>
+<li>Готов ли клиент платить 15к за курс без методологии — или ждёт «полную профессию».</li>
+<li>Сузить целевую аудиторию: кто конкретно «не понимает, как снять/смонтировать» — и у кого есть деньги на курс.</li>
+</ol>
+</div>
+
+<h3 class="own">Продукт 2 — система снижения издержек (120 000 ₽)</h3>
+<div class="swot own">
+  <div><h4>S</h4><ul>
+    <li><span class="st-fact">факт</span> Основатель с 7-летним опытом режиссёра монтажа в продакшне видеокурсов</li>
+    <li><span class="st-hypo">гипотеза</span> Системный подход от препродакшна до постпродакшна — заменяет студию</li>
+    <li><span class="st-hypo">гипотеза</span> Предполагаемый набор модулей уже структурирован</li>
+    <li><span class="st-hypo">гипотеза</span> Ценностное предложение: дешевле и проще сделать самому + можно научить команду для масштабирования (сигнал из интервью)</li>
+    <li><span class="st-hypo">гипотеза</span> Свободная ценовая зона 120 000 ₽ при высокой глубине (по неполному списку конкурентов — надо проверить)</li>
+    <li><span class="st-fact">факт</span> Осознанный фокус: учим производству, не бизнесу. Не размываемся на маркетинг и продажи</li>
+  </ul></div>
+  <div><h4>W</h4><ul>
+    <li><span class="st-fact">факт</span> Discovery — продукта нет</li>
+    <li><span class="st-fact">факт</span> «Отбивается за счёт экономии» — гипотеза без цифр. Нет расчёта ROI для клиента</li>
+    <li><span class="st-fact">факт</span> Метрики KPI экономии не проработаны</li>
+    <li><span class="st-fact">факт</span> Нет кейсов, портфолио, аудитории, бюджета</li>
+    <li><span class="st-fact">факт</span> После первых интервью — продукт в чистом виде может быть не нужен рынку. Это сигнал против продуктовой гипотезы</li>
+    <li><span class="st-fact">факт</span> Нет бизнес-подходов — не учим продавать и дистрибутировать курс, только производить</li>
+    <li><span class="st-fact">факт</span> Зависимость от одного человека (основателя)</li>
+  </ul></div>
+  <div><h4>O</h4><ul>
+    <li><span class="st-hypo">гипотеза</span> Ценовая зона 120 000 ₽ при высокой глубине пустует — но надо проверить, не потому ли, что там нет спроса</li>
+    <li><span class="st-check">проверить</span> Есть сигнал от первых интервью: боль существует — но данных пока мало</li>
+    <li><span class="st-hypo">гипотеза</span> Рост DIY-спроса и тренд на автономию — авторы не хотят зависеть от студий</li>
+    <li><span class="st-hypo">гипотеза</span> ИИ-инструменты удешевляют производство — усиливают позицию «сделай сам»</li>
+    <li><span class="st-hypo">гипотеза</span> Микро-школы хотят экономить на производстве — сегмент, который не обслуживают студии по цене</li>
+  </ul></div>
+  <div><h4>T</h4><ul>
+    <li><span class="st-fact">факт</span> <strong>Главная угроза (по интервью):</strong> рынок может не хотеть «систему» — проще пойти в студию и не разбираться</li>
+    <li><span class="st-hypo">гипотеза</span> Millionsschool может добавить блок производства — у них есть бренд, база, методологи. Дешёвый для них ход, опасный для нас</li>
+    <li><span class="st-hypo">гипотеза</span> Студии демпингуют — «сделаем за 60–80к» бьёт по логике «отбей 120к экономией»</li>
+    <li><span class="st-hypo">гипотеза</span> ИИ генерирует курс из PDF за час — обесценивает методологию производства</li>
+    <li><span class="st-hypo">гипотеза</span> Копирование методологии после первых кейсов — низкий порог входа</li>
+    <li><span class="st-hypo">гипотеза</span> Тренд на аутсорс вместо обучения — клиенты предпочитают «купить готовое»</li>
+  </ul></div>
+</div>
+
+<div class="checklist">
+<h4>Что проверять в первую очередь</h4>
+<ol>
+<li>Главный вопрос: нужен ли продукт в чистом виде — или рынок хочет «сделайте за меня». Продолжить интервью.</li>
+<li>Посчитать ROI для клиента на цифрах: сколько сейчас тратит на производство, сколько сэкономит, за какой срок отобьёт 120к.</li>
+<li>Проверить, есть ли ещё игроки в зоне 120к, которых нет в списке — чтобы понять, пустует зона или там нет спроса.</li>
+<li>Проверить, действительно ли стек + методология + шаблоны + ИИ заменяют студию для микро-школы — на 3–5 интервью.</li>
+</ol>
+</div>
+
+<h2 id="sec-10">9. Вывод</h2>
+
+<div class="conclusion">
+<strong>Продукт 1 (курс 4 500 + 15 000 ₽)</strong> — discovery. Конкурирует с курсами iSpring Academy (25 000 ₽), Methodlogic (13 500 ₽), AsamovaSchool (14 990 ₽), Skillspace (52 500 ₽), Udemy (~5 890 ₽). Ключевое отличие: наш продукт не про профессию методиста или продюсера, а про <strong>конкретный стек + приёмы + ИИ-инструменты</strong> (OBS + Premiere/CapCut + шаблоны + ИИ) для производства лекций без методологии. Ценовая зона — нижняя часть рынка. Главные риски: юнит-экономика уже отрицательная (CAC не проходит), ИИ-аватары и демпинг крупных игроков. Что проверять: CAC на реальном трафике, дифференциацию от Skillspace, готовность платить 15к без методологии.
+</div>
+
+<div class="conclusion">
+<strong>Продукт 2 (система 120 000 ₽)</strong> — discovery. После первых интервью есть сигнал: продукт в чистом виде может быть не нужен — рынок может выбрать студию. Это главная угроза. Конкурирует:
+<ul>
+<li>с курсами верхнего сегмента, которые учат <em>профессии</em> (Moscow MBA 60к, Skillbox 129к, Skillspace 52,5к) — это <strong>косвенная</strong> конкуренция за время и бюджет автора;</li>
+<li>с <strong>Millionsschool (189 000 – 359 000 ₽)</strong> — <span class="tag-warn">потенциально прямой</span> конкурент: продаёт систему за верхний чек, но с фокусом на управление детским образовательным бизнесом. Проверка 10 факультетов подтвердила: производства контента там нет. Конкурирует за тот же бюджет, но решает другую задачу. Станет прямым, если добавит блок производства;</li>
+<li>с видеопродакшном (Мыслеслово 30к/смена, Novikov 40–100к, Media Dialog от 100к, ТвоёКино 14к/2ч) — но те делают за клиента;</li>
+<li>с конструкторами (iSpring Suite 47к, CourseEditor 80к, StartCourse 15к) — но те не учат методологии;</li>
+<li>с ИИ-аватарами (Synthesia $30/мес, HeyGen $29/мес, Colossyan $27/мес) — но те не дают систему и личный контакт.</li>
+</ul>
+Прямых конкурентов, которые продают <strong>систему снижения издержек производства</strong>, мы не нашли. Millionsschool — ближайший по формату, но с другим фокусом. Гипотеза: никто не продаёт за 120к продукт, который упорядочивает стек + шаблоны + ИИ-инструменты в методологию и отбивается за счёт экономии. Что проверять: нужен ли продукт в чистом виде, ROI на цифрах, полноту списка конкурентов в зоне 120к.
+</div>
+
+<div class="conclusion">
+<strong>Свободная зона — гипотеза.</strong> Средний чек при высокой глубине. Продукт 2 претендует на неё: клиент платит 120 тыс. и экономит от 100 тыс./мес. на производстве курсов. Прямые конкуренты Продукта 1 остаются в своём сегменте: профессия (60–200к) или разовый навык (5–50к). Millionsschool занимает верхний правый угол (189–359к) с фокусом на управление и остаётся <span class="tag-warn">потенциально прямым</span>. Мы в промежуточной зоне, которая до нас пустовала — но это надо проверить: список конкурентов неполный, и пустота может означать отсутствие спроса, а не свободную нишу.
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Сегментация аудитории — EdTech-кейс</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css">
+<style id="site-skin">
+:root{--ink:#111014;--ink-2:#3b3942;--ink-3:#797680;--line:rgba(17,16,20,.13);--line-2:rgba(17,16,20,.07);--bg:#f7f6f2;--bg-soft:#fffefa;--accent:#4334ff;--accent-soft:#eae7ff}
+html{scroll-behavior:smooth;scroll-padding-top:170px;-webkit-text-size-adjust:100%}
+body{background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important;font-family:"Montserrat",system-ui,sans-serif!important;line-height:1.7!important}
+.wrap{max-width:980px!important;margin:0 auto!important;padding:172px 28px 70px!important}
+h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-.045em!important;font-weight:600!important;color:var(--ink)!important;margin-bottom:18px!important}
+h2{font-size:22px!important;line-height:1.25!important;letter-spacing:-.02em!important;color:var(--ink)!important;border-color:var(--line)!important;margin-top:42px!important}
+h3{color:var(--ink-soft)!important;font-size:15px!important}
+p,li,td,th{color:var(--ink-soft)}
+a{color:var(--accent)!important;border-bottom-color:rgba(67,52,255,.3)!important}
+a:hover{border-bottom-color:var(--accent)!important}
+table{font-size:13px!important}
+th{border-bottom:2px solid var(--ink)!important;color:var(--ink)!important}
+td{border-bottom:1px solid var(--line)!important}
+.formula,.toc,.conclusion{background:var(--bg-soft)!important}
+.conclusion strong{color:var(--accent)!important}
+.callout{border-left-color:var(--accent)!important}
+small,.src,.note{color:var(--ink-3)!important}
+.docnav{position:sticky;top:0;z-index:90;background:rgba(247,246,242,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.docnav__in{max-width:980px;margin:auto;padding:0 28px;height:54px;display:flex;align-items:center;gap:18px}
+.docnav__back{font-size:12px!important;color:var(--muted)!important;border:0!important;white-space:nowrap}
+.docnav__back:hover{color:var(--accent)!important}
+.docnav__title{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docnav__toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:980px;margin:auto;padding:0 28px 10px;scroll-behavior:smooth}
+.docnav__toc::-webkit-scrollbar{display:none}
+.docnav__toc a{font-size:10.5px;border:1px solid var(--line)!important;border-radius:999px;padding:5px 7px;white-space:nowrap;color:var(--ink-soft)!important;transition:background .3s,color .3s}
+.docnav__toc a:hover{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)!important}
+@media(min-width:861px){.docnav__toc{flex-wrap:wrap;row-gap:6px;padding-bottom:10px}}
+.docnav__bar{display:block;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.docnav.is-current a[data-hit]{background:var(--accent);color:#fff!important;border-color:var(--accent)!important}
+@media(max-width:860px){.wrap{padding:110px 18px 50px!important}.docnav__in,.docnav__toc{padding-left:18px;padding-right:18px}.docnav__title{font-size:12px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.docnav__bar');
+  var nav=document.querySelector('.docnav');
+  var hits=Array.prototype.slice.call(document.querySelectorAll('[data-hit]'));
+  function update(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+    var best=null;
+    hits.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<180)best=a;});
+    if(nav){hits.forEach(function(a){a.classList.remove('is-current')});if(best)best.classList.add('is-current')}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+});
+</script>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+</head>
+<body>
+<header class="docnav"><div class="docnav__in"><a class="docnav__back" href="index.html">← Карта проекта</a><span class="docnav__title">Сегментация аудитории</span></div><nav class="docnav__toc" aria-label="Оглавление документа"><a href="#method" data-hit>Признаки сегментации</a><a href="#map" data-hit>Сводная таблица сегментов</a><a href="#priority" data-hit>Приоритизация</a><a href="#variants" data-hit>Три варианта сегментации</a><a href="#compare" data-hit>Сравнение вариантов</a><a href="#recommendation" data-hit>Рабочая рекомендация</a><a href="#limits" data-hit>Ограничения</a></nav><i class="docnav__bar"></i></header>
+<div class="wrap">
+
+<div class="topnav">
+  <a href="index.html">Все документы</a>
+  <span class="sep">/</span>
+  <span class="current">Сегментация</span>
+</div>
+
+<h1>Сегментация аудитории</h1>
+
+<p class="lead">Рабочая карта аудитории проекта: признаки деления, сводная таблица сегментов, приоритеты и три альтернативные модели для отбора. Все ячейки — гипотезы этапа discovery, а не результаты проверенного спроса.</p>
+
+<div class="toc">
+<strong>Содержание</strong>
+<ol>
+<li><a href="#method">Признаки сегментации</a></li>
+<li><a href="#map">Сводная таблица сегментов</a></li>
+<li><a href="#priority">Приоритизация</a></li>
+<li><a href="#variants">Три варианта сегментации</a></li>
+<li><a href="#compare">Сравнение вариантов</a></li>
+<li><a href="#recommendation">Рабочая рекомендация</a></li>
+<li><a href="#limits">Ограничения</a></li>
+</ol>
+</div>
+
+<h2 id="method">Признаки сегментации</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Признак</th><th>Значения</th><th>Зачем разделяем</th><th>Ограничение</th></tr></thead>
+<tbody>
+<tr><td><b>Опыт создания продукта</b></td><td>Первый продукт / уже был запуск</td><td>Меняет набор задач: запуск с нуля против улучшения следующего цикла</td><td>Опыт не гарантирует прибыли, регулярных продаж или другого покупателя</td></tr>
+<tr><td><b>Организация работы</b></td><td>Преимущественно сам / с партнёром и командой</td><td>Меняет распределение ролей, ответственности и решение о покупке</td><td>Один человек может переходить между моделями в разных проектах</td></tr>
+<tr><td><b>Масштаб операции</b></td><td>Автор или небольшая школа / более крупная школа</td><td>Отделяет основную аудиторию от границы продукта</td><td>Граница «крупной школы» пока не определена данными</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Предполагается, что признаки влияют на приоритетные задачи, обходные пути и процесс покупки. Это рабочая гипотеза, которая проверяется в интервью. <span class="tag hyp">гипотеза</span></p>
+
+<h2 id="map">Сводная таблица сегментов</h2>
+
+<p>Основная таблица кейса: сегмент, контекст, задача, боли, текущие альтернативы, триггеры, критерии выбора, каналы поиска и приоритет.</p>
+
+<div class="table-scroll wide">
+<table class="data-table">
+<thead>
+<tr>
+<th>Код</th>
+<th>Сегмент</th>
+<th>Кто и контекст</th>
+<th>Ключевая задача (JTBD)</th>
+<th>Что делает сейчас</th>
+<th>Критерии выбора</th>
+<th>Приоритет</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="code">A1.1</td>
+<td>Первый продукт, преимущественно сам</td>
+<td>Эксперт с практикой; продукт ещё не запущен; формат не задан заранее</td>
+<td>Собрать экспертизу в понятную программу, выбрать формат, найти первых участников</td>
+<td>Самоподготовка; советы знакомых; сервисы; живой формат без курса; разовая консультация</td>
+<td>Понятный результат; доверие; обратная связь; объём участия; бюджет</td>
+<td class="prio">Изучать отдельно</td>
+</tr>
+<tr>
+<td class="code">A1.2</td>
+<td>Первый продукт с партнёром или командой</td>
+<td>Партнёры, временная команда или сотрудничество со школой; роли распределены частично</td>
+<td>Разделить обязанности, получить недостающую компетенцию, провести первый запуск</td>
+<td>Роли по компетенциям; оператор или продюсер; платный вебинар до курса</td>
+<td>Ясный объём чужой работы; встраивание в роли; помощь под конкретный этап</td>
+<td class="prio">Сравнительный</td>
+</tr>
+<tr>
+<td class="code">A2.1</td>
+<td>Опытный автор, работает сам</td>
+<td>Есть хотя бы один запуск; основная работа и решения остаются у автора; прибыль неизвестна</td>
+<td>Улучшить следующий запуск; выпускать материалы без чрезмерной личной нагрузки; решить, что делегировать</td>
+<td>Привычные инструменты; знакомые; разовые услуги; смена формата; работа по-старому</td>
+<td>Экономия полного времени; применение на ближайшем курсе; сравнение с подрядчиком</td>
+<td class="prio">Основное направление</td>
+</tr>
+<tr>
+<td class="code">A2.2</td>
+<td>Опытный автор или небольшая школа с командой</td>
+<td>Есть запуск; партнёры, преподаватели, помощники, подрядчики; покупатель неизвестен</td>
+<td>Улучшить продукт; распределить задачи; получить материалы к сроку; сохранить качество</td>
+<td>Внутреннее распределение; точечные подрядчики; договорённости и шаблоны; переорганизация</td>
+<td>Разделение ответственности; встраивание в процесс; польза нескольким участникам; сроки</td>
+<td class="prio">Основное направление</td>
+</tr>
+<tr>
+<td class="code">A3</td>
+<td>Более крупная школа</td>
+<td>Большой объём материалов, несколько ролей и направлений, свои стандарты и инфраструктура</td>
+<td>Поддерживать и развивать выпуск материалов при высокой сложности процессов</td>
+<td>Своя съёмочная площадка; специалисты; инструкции; внутренние и внешние исполнители</td>
+<td>Соответствие внутренним процессам; масштаб; согласование участников</td>
+<td class="prio">Граница, не ЦА</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>Боли и триггеры</h3>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Код</th><th>Сегмент</th><th>Боли и барьеры</th><th>Триггеры</th></tr></thead>
+<tbody>
+<tr><td class="code">A1.1</td><td>Первый продукт, сам</td><td>Структура продукта; продажи и доверие; запись и переделки; выбор, что отдать</td><td>Прежний формат недоступен; интерес аудитории; подготовка сложнее ожиданий</td></tr>
+<tr><td class="code">A1.2</td><td>Первый продукт, команда</td><td>Ответственность; задержки; поиск покупателей после производства; зависимость от договорённостей</td><td>Нехватка компетенций; затянутый запуск; появление партнёра</td></tr>
+<tr><td class="code">A2.1</td><td>Опыт, сам</td><td>Сценарий и подготовка; повторные записи; технические задачи мешают основной практике</td><td>Новый запуск; обновление курса; повторные исправления</td></tr>
+<tr><td class="code">A2.2</td><td>Опыт, команда</td><td>Согласование действий; зависимость от спикеров; повторные записи; контроль исполнителей; что менять после неудачи</td><td>Плохой результат прошлого запуска; новый курс; нехватка людей; задержки</td></tr>
+<tr><td class="code">A3</td><td>Крупная школа</td><td>Координация ролей; решающий может не быть покупателем; внутренние правила</td><td>Рост объёма; новые направления</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Где искать</h3>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Код</th><th>Где искать собеседников</th><th>Статус</th></tr></thead>
+<tbody>
+<tr><td class="code">A1.1</td><td>Личные контакты; сообщества экспертов; авторы постов о первом продукте</td><td><span class="tag hyp">гипотеза поиска</span></td></tr>
+<tr><td class="code">A1.2</td><td>Знакомые команды; продюсеры; авторы первых запусков</td><td><span class="tag hyp">гипотеза поиска</span></td></tr>
+<tr><td class="code">A2.1</td><td>Авторы опубликованных курсов; профессиональные сообщества; рекомендации</td><td><span class="tag hyp">гипотеза поиска</span></td></tr>
+<tr><td class="code">A2.2</td><td>Небольшие школы; руководители проектов; методисты; продюсеры</td><td><span class="tag hyp">гипотеза поиска</span></td></tr>
+<tr><td class="code">A3</td><td>Открытые кейсы; профессиональные контакты</td><td><span class="tag hyp">неприоритетно</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="note">Столбцы «Боли», «Критерии» и «Где искать» — рабочие гипотезы; наблюдения из историй и интервью кодируются в других документах набора как <span class="tag src">источник</span> и <span class="tag int">интервью</span>.</p>
+
+<h2 id="priority">Приоритизация</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Сегмент</th><th>Приоритет</th><th>Почему</th><th>Что проверить в первую очередь</th></tr></thead>
+<tbody>
+<tr><td class="code">A2.1</td><td class="prio">Основное направление</td><td>Близок идее помощи с самостоятельным производством и организацией работы</td><td>Важна ли экономия времени и есть ли готовность платить</td></tr>
+<tr><td class="code">A2.2</td><td class="prio">Основное направление</td><td>Близок идее организации процесса и распределения работы</td><td>Кто принимает решение и платит за помощь</td></tr>
+<tr><td class="code">A1.1</td><td class="prio">Изучать отдельно</td><td>Задача первого запуска может быть шире видеопроизводства</td><td>Программа, первые участники или всё-таки запись</td></tr>
+<tr><td class="code">A1.2</td><td class="prio">Сравнительный</td><td>Первый запуск может идти командой, а не в одиночку</td><td>Отличаются ли задачи команды от A2.2</td></tr>
+<tr><td class="code">A3</td><td class="prio">Низкий</td><td>Используется для разграничения границ продукта</td><td>Не проверяется на текущем этапе</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="variants">Три варианта сегментации</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Вариант</th><th>Принцип деления</th><th>Состав</th><th>Что даёт</th><th>Риск</th><th>Когда применять</th></tr></thead>
+<tbody>
+<tr>
+<td class="code">A</td>
+<td>Опыт создания продукта × организация работы</td>
+<td>A1.1, A1.2, A2.1, A2.2 + A3 как граница</td>
+<td>Компактная карта всей аудитории; общий язык документов и набора респондентов</td>
+<td>Признаки могут не совпадать с реальной задачей; границы A1.1 и A2.1 размыты</td>
+<td>Как основной каркас исследования</td>
+</tr>
+<tr>
+<td class="code">B</td>
+<td>Ситуации внутри первого продукта</td>
+<td>A1.1a — записанные материалы; A1.1b — живая программа</td>
+<td>Сохраняет находку интервью; не предлагает видеопроизводство тем, кто его не выбирал</td>
+<td>Одно интервью не доказывает устойчивость различия; ситуация может стать скрытым сегментом</td>
+<td>В интервью и CJM для A1.1</td>
+</tr>
+<tr>
+<td class="code">C</td>
+<td>Стадия задачи клиента</td>
+<td>Первый продукт / следующий запуск / масштаб школы</td>
+<td>Приближает сегментацию к Job Stories и roadmap; помогает выбрать первую проверку</td>
+<td>Сводная гипотеза, не описанная в исходных материалах как готовая модель</td>
+<td>Как линза приоритизации, не вместо каркаса</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="compare">Сравнение вариантов</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Критерий</th><th>A — опыт × организация</th><th>B — ситуации A1.1</th><th>C — стадия задачи</th></tr></thead>
+<tbody>
+<tr><td><b>Различимость задач</b></td><td>Средняя, признаки косвенные</td><td>Высокая внутри A1.1, но узкая</td><td>Высокая: задача задаёт границу</td></tr>
+<tr><td><b>Риск раздувания</b></td><td>Низкий: четыре ячейки и граница</td><td>Средний: ситуация может стать сегментом</td><td>Средний: этапы легко дробятся</td></tr>
+<tr><td><b>Опора на данные</b></td><td>Реконструкция по историям</td><td>Одно интервью</td><td>Сводная гипотеза</td></tr>
+<tr><td><b>Пригодность к проверке</b></td><td>Высокая: понятно, кого искать</td><td>Средняя: нужно сначала различить формат</td><td>Высокая: вопросы о последнем проекте</td></tr>
+<tr><td><b>Первый вопрос проверки</b></td><td>Отличаются ли задачи A2.1 и A2.2</td><td>Меняет ли живой формат задачу</td><td>Какая стадия даёт повторяющуюся боль</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="recommendation">Рабочая рекомендация</h2>
+
+<div class="conclusion">
+<p><strong>Держать A как каркас, B — как под-трек внутри A1.1, C — как линзу для roadmap.</strong> Матрица остаётся структурой документов и набора респондентов. Вариант B уточняет A1.1: в интервью нужно отдельно спрашивать про формат, иначе можно проверять гипотезу видеопроизводства на человеке, который её не выбирал. Вариант C помогает приоритизировать проверки по задаче, а не по статусу.</p>
+</div>
+
+<h2 id="limits">Ограничения</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Ограничение</th><th>Что это меняет</th></tr></thead>
+<tbody>
+<tr><td>Признаки не доказали, что группам нужны разные продукты</td><td>Матрица — описание аудитории, не обоснование отдельных офферов</td></tr>
+<tr><td>Размер спроса и готовность платить не проверены</td><td>Приоритеты в таблице — рабочий выбор, не результат исследования</td></tr>
+<tr><td>Одно интервью</td><td>Контекст участницы не переносится на всех экспертов</td></tr>
+<tr><td>Переходы между группами возможны</td><td>Сегмент — снимок на момент разговора, не постоянная характеристика</td></tr>
+<tr><td>A3 — граница, а не цель</td><td>Отдельный оффер и CJM для крупной школы не разрабатываются</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="footer-nav">
+  <a href="index.html">← Все документы</a>
+  <a href="02-archetypes.html">Архетипы и прото-персоны →</a>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>B2Pro-маркетинг: метрики и бенчмарки</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{--ink:#1a1a1a;--ink-2:#4a4a4a;--ink-3:#8a8a8a;--line:#ececec;--bg:#ffffff;--bg-soft:#f7f7f7;--accent:#1F3A5F;--accent-soft:#eef3f9}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{font-family:'Montserrat',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14.5px;line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
+.wrap{max-width:840px;margin:64px auto;padding:0 28px}
+h1{font-size:29px;font-weight:700;letter-spacing:-0.02em;margin:0 0 14px}
+.lead{color:var(--ink-2);font-size:15px;line-height:1.55;margin:0 0 40px}
+h2{font-size:18px;font-weight:600;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:14.5px;font-weight:600;margin:24px 0 8px;color:var(--ink-2)}
+h4{font-size:13.5px;font-weight:600;margin:18px 0 6px;color:var(--ink-2)}
+p{margin:10px 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid #c9d4e3}
+a:hover{border-bottom-color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+th{text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink);font-weight:600;font-size:12.5px}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.num{font-family:'JetBrains Mono','SF Mono',Consolas,monospace;font-weight:500;white-space:nowrap;font-size:12.5px}
+.formula{background:var(--bg-soft);border-left:3px solid var(--accent);padding:12px 16px;margin:12px 0;font-family:'JetBrains Mono','SF Mono',Consolas,monospace;font-size:12.5px;line-height:1.7}
+.formula .lbl{color:var(--ink-3);font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:0.05em;text-transform:uppercase;font-weight:600}
+.box{background:var(--accent-soft);border-radius:4px;padding:16px 20px;margin:14px 0}
+.box strong{color:var(--accent);font-weight:600}
+.box h4{margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--accent)}
+.box p{margin:6px 0;font-size:13.5px}
+.conclusion{background:var(--accent-soft);border-radius:4px;padding:16px 20px;margin:14px 0}
+.conclusion strong{color:var(--accent);font-weight:600}
+.callout{border-left:3px solid var(--ink);padding:6px 16px;margin:14px 0;color:var(--ink-2);font-size:13.5px}
+.callout.warn{border-left-color:#b8860b}
+.callout.warn b{color:#8a6508}
+.toc{background:var(--bg-soft);padding:16px 22px;border-radius:4px;font-size:13.5px}
+.toc a{border-bottom:none;color:var(--ink-2)}
+.toc a:hover{color:var(--accent)}
+.toc ol{margin:6px 0;padding-left:22px}
+.toc li{margin:3px 0}
+ul{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.note{color:var(--ink-3);font-size:12px;margin:6px 0}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:1px 7px;border-radius:3px;vertical-align:middle;margin-left:6px}
+.tag.src{background:#e6efe6;color:#2f5d34;border:1px solid #c3dcc5}
+.tag.bench{background:#fdecd8;color:#a15d00;border:1px solid #f0cb99}
+.tag.est{background:#fdf3d4;color:#8a6508;border:1px solid #ecd9a2}
+.tag.der{background:#e8eef6;color:#26436b;border:1px solid #c9d4e3}
+.tag.rec{background:#f3e8f6;color:#5d2f6d;border:1px solid #dcc3e0}
+
+/* Легенда тегов */
+.legend{background:var(--bg-soft);border-radius:4px;padding:18px 22px;margin:18px 0}
+.legend h4{margin:0 0 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-2);font-weight:600}
+.legend dl{margin:0}
+.legend dt{margin:14px 0 4px;font-weight:600;font-size:13.5px}
+.legend dt:first-child{margin-top:0}
+.legend dd{margin:0 0 4px;font-size:13px;color:var(--ink-2);line-height:1.6}
+.legend dd .how{display:block;margin-top:4px;color:var(--ink-3);font-size:12.5px}
+</style>
+<style id="site-skin">
+:root{--ink:#111014;--ink-2:#3b3942;--ink-3:#797680;--line:rgba(17,16,20,.13);--line-2:rgba(17,16,20,.07);--bg:#f7f6f2;--bg-soft:#fffefa;--accent:#4334ff;--accent-soft:#eae7ff}
+html{scroll-behavior:smooth;scroll-padding-top:170px;-webkit-text-size-adjust:100%}
+body{background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important;font-family:"Montserrat",system-ui,sans-serif!important;line-height:1.7!important}
+.wrap{max-width:980px!important;margin:0 auto!important;padding:172px 28px 70px!important}
+h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-.045em!important;font-weight:600!important;color:var(--ink)!important;margin-bottom:18px!important}
+h2{font-size:22px!important;line-height:1.25!important;letter-spacing:-.02em!important;color:var(--ink)!important;border-color:var(--line)!important;margin-top:42px!important}
+h3{color:var(--ink-soft)!important;font-size:15px!important}
+p,li,td,th{color:var(--ink-soft)}
+a{color:var(--accent)!important;border-bottom-color:rgba(67,52,255,.3)!important}
+a:hover{border-bottom-color:var(--accent)!important}
+table{font-size:13px!important}
+th{border-bottom:2px solid var(--ink)!important;color:var(--ink)!important}
+td{border-bottom:1px solid var(--line)!important}
+.formula,.toc,.conclusion{background:var(--bg-soft)!important}
+.conclusion strong{color:var(--accent)!important}
+.callout{border-left-color:var(--accent)!important}
+small,.src,.note{color:var(--ink-3)!important}
+.docnav{position:sticky;top:0;z-index:90;background:rgba(247,246,242,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.docnav__in{max-width:980px;margin:auto;padding:0 28px;height:54px;display:flex;align-items:center;gap:18px}
+.docnav__back{font-size:12px!important;color:var(--muted)!important;border:0!important;white-space:nowrap}
+.docnav__back:hover{color:var(--accent)!important}
+.docnav__title{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docnav__toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:980px;margin:auto;padding:0 28px 10px;scroll-behavior:smooth}
+.docnav__toc::-webkit-scrollbar{display:none}
+.docnav__toc a{font-size:10.5px;border:1px solid var(--line)!important;border-radius:999px;padding:5px 7px;white-space:nowrap;color:var(--ink-soft)!important;transition:background .3s,color .3s}
+.docnav__toc a:hover{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)!important}
+@media(min-width:861px){.docnav__toc{flex-wrap:wrap;row-gap:6px;padding-bottom:10px}}
+.docnav__bar{display:block;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.docnav.is-current a[data-hit]{background:var(--accent);color:#fff!important;border-color:var(--accent)!important}
+@media(max-width:860px){.wrap{padding:110px 18px 50px!important}.docnav__in,.docnav__toc{padding-left:18px;padding-right:18px}.docnav__title{font-size:12px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.docnav__bar');
+  var nav=document.querySelector('.docnav');
+  var hits=Array.prototype.slice.call(document.querySelectorAll('[data-hit]'));
+  function update(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+    var best=null;
+    hits.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<180)best=a;});
+    if(nav){hits.forEach(function(a){a.classList.remove('is-current')});if(best)best.classList.add('is-current')}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+});
+</script>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+</head>
+<body>
+<header class="docnav"><div class="docnav__in"><a class="docnav__back" href="index.html">← Карта проекта</a><span class="docnav__title">B2Pro-маркетинг: метрики и бенчмарки</span></div><nav class="docnav__toc" aria-label="Оглавление документа"><a href="#summary" data-hit>Ключевые цифры B2Pro</a><a href="#tags" data-hit>Как читать теги</a><a href="#bounds" data-hit>Откуда границы B2Pro</a><a href="#cpl-warm" data-hit>CPL тёплого трафика</a><a href="#cpl-cold" data-hit>CPL холодного трафика</a><a href="#cpl-dynamics" data-hit>Динамика CPL тёплого трафика (свои каналы)</a><a href="#churn" data-hit>Churn в EdTech</a><a href="#cr" data-hit>CR для B2Pro</a><a href="#cac" data-hit>CAC для B2Pro</a><a href="#mult" data-hit>Мультипликатор CAC/CPL</a><a href="#partners" data-hit>Партнёрки: CPS, не CPL</a><a href="#anti-case" data-hit>Анти-кейс: YouTube с нуля (Сидоров, 2024)</a><a href="#conclusions" data-hit>Выводы</a><a href="#limits" data-hit>Ограничения</a><a href="#sources" data-hit>Источники</a></nav><i class="docnav__bar"></i></header>
+
+<div class="wrap">
+
+<h1>B2Pro-маркетинг: метрики и бенчмарки</h1>
+
+<p class="lead">Промежуточная сводка по B2Pro-экономике. Каждая метрика строится из предыдущей. Источники объединены там, где это возможно, для снижения погрешности. Для каждой метрики указано: откуда данные, как считаем, почему именно такое среднее.</p>
+
+<div class="toc">
+<strong>Содержание</strong>
+<ol>
+<li><a href="#summary">Ключевые цифры B2Pro</a></li>
+<li><a href="#tags">Как читать теги</a></li>
+<li><a href="#bounds">Откуда границы B2Pro</a></li>
+<li><a href="#cpl-warm">CPL тёплого трафика</a></li>
+<li><a href="#cpl-cold">CPL холодного трафика</a></li>
+<li><a href="#cpl-dynamics">Динамика CPL тёплого</a></li>
+<li><a href="#churn">Churn в EdTech</a></li>
+<li><a href="#cr">CR для B2Pro</a></li>
+<li><a href="#cac">CAC для B2Pro</a></li>
+<li><a href="#mult">Мультипликатор</a></li>
+<li><a href="#partners">Партнёрки: CPS</a></li>
+<li><a href="#anti-case">Анти-кейс</a></li>
+<li><a href="#conclusions">Выводы</a></li>
+<li><a href="#limits">Ограничения</a></li>
+<li><a href="#sources">Источники</a></li>
+</ol>
+</div>
+
+<h2 id="summary">Ключевые цифры B2Pro</h2>
+
+<table>
+<thead><tr><th>Метрика</th><th class="num">Пессим.</th><th class="num">Средн.</th><th class="num">Оптим.</th><th>Тип</th></tr></thead>
+<tbody>
+<tr><td>CPL тёплый (свои, год 1)</td><td class="num">1 532 ₽</td><td class="num">1 266 ₽</td><td class="num">1 000 ₽</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>CPL тёплый (блогеры)</td><td class="num">927 ₽</td><td class="num">417 ₽</td><td class="num">280 ₽</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>CPL холодный (вебинар)</td><td class="num">500 ₽</td><td class="num">400 ₽</td><td class="num">300 ₽</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>CPL холодный (прямая продажа)</td><td class="num">4 000 ₽</td><td class="num">3 500 ₽</td><td class="num">3 000 ₽</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>CR тёплый (свои)</td><td class="num">15 %</td><td class="num">20 %</td><td class="num">25 %</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>CR тёплый (блогеры, blended 50/50)</td><td class="num">5 %</td><td class="num">6,5 %</td><td class="num">8 %</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>CR холодный (вебинар)</td><td class="num">2,4 %</td><td class="num">4,4 %</td><td class="num">6,5 %</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>CR холодный (прямая продажа)</td><td class="num">6,9 %</td><td class="num">18,5 %</td><td class="num">30 %</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>CAC тёплый (свои, год 1)</td><td class="num">10 213 ₽</td><td class="num">6 330 ₽</td><td class="num">4 000 ₽</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>CAC тёплый (блогеры)</td><td class="num">18 540 ₽</td><td class="num">6 415 ₽</td><td class="num">3 500 ₽</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>CAC холодный (вебинар)</td><td class="num">20 833 ₽</td><td class="num">9 091 ₽</td><td class="num">4 615 ₽</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>CAC холодный (прямая продажа)</td><td class="num">58 000 ₽</td><td class="num">18 900 ₽</td><td class="num">10 000 ₽</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>Мультипликатор тёплый (свои)</td><td class="num">6,7</td><td class="num">5,0</td><td class="num">4,0</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>Мультипликатор тёплый (блогеры)</td><td class="num">20,0</td><td class="num">15,4</td><td class="num">12,5</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>Мультипликатор холодный (вебинар)</td><td class="num">41,7</td><td class="num">22,7</td><td class="num">15,4</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>Churn в EdTech (monthly)</td><td class="num">7,8 %</td><td class="num">5,8 %</td><td class="num">3,8 %</td><td><span class="tag src">замер</span></td></tr>
+</tbody>
+</table>
+
+<p class="note">Тег <span class="tag est">оценка</span> означает, что число получено экспертной оценкой (в чистом виде или через цепочку производных), а не прямым замером; обоснование — в соответствующем разделе. Единственный чистый замер в таблице — churn в EdTech.</p>
+
+<h2 id="tags">Как читать теги</h2>
+
+<p>В сводных таблицах и в разделе «Ограничения» каждая цифра помечена тегом, который показывает <b>степень достоверности</b> источника. Тег отвечает на вопрос: это измеренная величина, чужой бенчмарк, пересчёт или оценка автора.</p>
+
+<div class="legend">
+<h4>Определения</h4>
+<dl>
+
+<dt><span class="tag src">замер</span></dt>
+<dd>Прямое измерение на реальных данных. Цифра взята из источника как есть — без пересчёта, без домножения, без деления. Самая высокая достоверность: это то, что кто-то реально посчитал по своей выборке или на своём проекте.
+<span class="how">Как получен: например, churn в EdTech 3,8 / 7,8 % — прямые значения из RetentionCheck и ChurnTools. Авторы этих отчётов измерили показатели по своим выборкам, мы просто цитируем.</span>
+</dd>
+
+<dt><span class="tag bench">бенчмарк</span></dt>
+<dd>Норма или диапазон, который источник заявляет как ориентир по рынку. Не замер конкретного проекта, а агрегированная рамка: «CPL микро-инфлюенсеров — 250–800 ₽, топ-блогеров — 800–2 500 ₽».
+<span class="how">Как получен: источник (Smirnov Marketing, Lead.Media) сам собирает и обобщает данные по рынку, мы берём его рамку как границы пессимистичного/оптимистичного сценария. Достоверность ниже, чем у замера, потому что выборка и методология нам не видны.</span>
+</dd>
+
+<dt><span class="tag der">производная</span></dt>
+<dd>Цифра, полученная <b>пересчётом</b> из других цифр. Прямого замера этой величины нет, но есть два (или больше) известных значения, между которыми есть математическая связь.
+<span class="how">Как получен: например, CAC = CPL ÷ CR. CPL и CR известны, CAC — производная. Или CPL блогеров = CPV ÷ CTR ÷ (клик → подписка). Итог зависит от точности обоих множителей.</span>
+</dd>
+
+<dt><span class="tag rec">реконструкция</span></dt>
+<dd>Обратный пересчёт: мы знаем итоговую конверсию и конверсию одного из этапов, а второй этап вычисляем делением. Прямого замера этого этапа нет.
+<span class="how">Как получен: например, CR прямой продажи B2Pro = headline-CR B2B × 1,5. Мы знаем headline-CR и знаем поправку, но сам CR B2Pro не измерялся напрямую.</span>
+</dd>
+
+<dt><span class="tag est">оценка</span></dt>
+<dd>Авторское допущение там, где данных недостаточно. Источник даёт только часть диапазона или формулировку, которую нельзя взять буквально, и мы осознанно выбираем консервативное значение.
+<span class="how">Как получен: например, CPL холодного вебинара 500 ₽ в пессимизме — Lead.Media даёт 150–400 ₽ для контекста, а мы осознанно завышаем верхнюю границу до 500 ₽, чтобы учесть широкий трафик (контекст + таргет + посевы). Это оценка, а не измерение.</span>
+</dd>
+
+</dl>
+</div>
+
+<div class="callout warn">
+<b>Как тег работает в цепочке (принцип слабейшего звена).</b> Если метрика получена пересчётом (производная) или обратным пересчётом (реконструкция), тег определяется <b>слабейшим звеном в цепочке</b>. Производная от двух замеров — <span class="tag der">производная</span>. Производная от замера и оценки — <span class="tag est">оценка</span>. Производная от двух оценок — <span class="tag est">оценка</span>. Это значит: если хотя бы один входной параметр — оценка, итоговая метрика тоже оценка, даже если формально она «производная».
+<br><br>
+<b>Почему это важно для B2Pro.</b> Почти все метрики в этом документе построены на цепочке экстраполяций: прямых замеров B2Pro нет, есть только замеры по B2B и B2C, к которым применены поправки. Поэтому в сводной таблице почти везде стоит <span class="tag est">оценка</span>, а не <span class="tag der">производная</span> — это честнее отражает достоверность. Единственный чистый замер — churn в EdTech, потому что там нет поправок и пересчётов.
+</div>
+
+<p class="note"><b>Как читать сочетания тегов.</b> Если в таблице рядом стоят два тега (например, <span class="tag bench">бенчмарк</span> / <span class="tag est">оценка</span>), это значит: пессимистичная граница — бенчмарк, оптимистичная — оценка (или наоборот). Смотрите, какой именно тег относится к какой границе — в разделе метрики это расписано.</p>
+
+<h2 id="bounds">Откуда границы B2Pro</h2>
+
+<div class="box">
+<h4>Логика</h4>
+<p><strong>B2B</strong> — пессимистичная граница: долгий цикл, несколько ЛПР, тендеры. CPL 3 411 ₽, CR 12,29 %, CAC 27 754 ₽ — headline-числа из документа b2b-metrics.</p>
+<p><strong>B2C</strong> — оптимистичная граница: быстрый цикл, один покупатель. CPL 850 ₽, CR 18,73 %, CAC 5 437 ₽ — все три значения являются <b>медианами по 8 кейсам</b> (см. b2c-metrics, раздел «Ключевые цифры»), поэтому связка CAC = CPL ÷ CR здесь не сходится арифметически — это разные распределения.</p>
+<p><strong>B2Pro</strong> — среднее с поправкой.</p>
+</div>
+
+<h2 id="cpl-warm">CPL тёплого трафика</h2>
+
+<div class="box">
+<h4>Что такое тёплый трафик</h4>
+<p>Два подканала: <b>свои каналы</b> (YouTube, SEO — CPL падает со временем) и <b>покупная реклама у блогеров</b>.</p>
+</div>
+
+<h3>Свои каналы — CPL по годам</h3>
+
+<p><b>Способ А — соотношение средних B2Pro / B2C (нижняя граница)</b></p>
+
+<div class="formula">
+<span class="lbl">Средний CPL B2Pro (для расчёта соотношения)</span><br>
+(3 411 + 850) / 2 = 2 130,5 ≈ 2 131 ₽<br><br>
+<span class="lbl">Соотношение B2Pro / B2C</span><br>
+2 131 / 850 = 2,51×<br><br>
+<span class="lbl">Тёплый CPL B2Pro через способ А</span><br>
+Warm CPL B2C (Skyeng YouTube) = 300–500 ₽<br>
+× 2,51 = 753–1 255 ₽<br>
+Среднее: (753 + 1 255) / 2 = 1 004 ≈ 1 000 ₽
+</div>
+
+<p><b>Способ Б — взвешенное среднее по каналам (основной)</b></p>
+
+<table>
+<thead><tr><th>Канал</th><th class="num">Доля</th><th class="num">CPL, ₽</th><th class="num">Вклад, ₽</th><th>Источник / обоснование</th></tr></thead>
+<tbody>
+<tr><td>YouTube (свой, растущий)</td><td class="num">63,7 %</td><td class="num">1 500–2 000</td><td class="num">955–1 274</td><td>Skyeng даёт 300–500 ₽ для <b>зрелого</b> канала. Для растущего — экспертная поправка ×3–4. Оценка: 1 500–2 000 ₽</td></tr>
+<tr><td>SEO + блоги</td><td class="num">36,3 %</td><td class="num">800–1 500</td><td class="num">290–545</td><td>Web Armada даёт снижение в 2–4 раза. Контекст B2Pro 2 500–3 500 ÷ 2–4 = 625–1 750 ₽. Оценка: 800–1 500 ₽</td></tr>
+<tr><td><b>Итого</b></td><td class="num"><b>100 %</b></td><td>—</td><td class="num"><b>1 245–1 819</b></td><td>—</td></tr>
+</tbody>
+</table>
+
+<div class="formula">
+<span class="lbl">Среднее способа Б</span><br>
+(1 245 + 1 819) / 2 = <b>1 532 ₽</b>
+</div>
+
+<h4>Как получены три сценария года 1</h4>
+
+<div class="box">
+<p><b>Пессим. = 1 532 ₽</b> — среднее способа Б.</p>
+<p><b>Оптим. = 1 000 ₽</b> — среднее способа А (округлено).</p>
+<p><b>Средн. = 1 266 ₽</b> — середина: (1 532 + 1 000) / 2.</p>
+</div>
+
+<h4>Динамика по годам</h4>
+
+<div class="callout">
+<b>Источник — не ContentBuck.</b> ContentBuck даёт 5,3× для зрелого YouTube с миллионами подписчиков. Для стартапа это недостижимо. Используем консервативную оценку на Web Armada и RU-практике: модель реализует снижение <b>1,3×</b> за 3 года — это нижняя граница наблюдаемого на зрелых RU-проектах диапазона. Верхние границы (2–4× по Web Armada, 5,3× по ContentBuck) модель не использует. <span class="tag est">оценка</span>
+</div>
+
+<div class="formula">
+<span class="lbl">Формула перехода</span><br>
+Год 2 = Год 1 × 0,86 (−14 %)<br>
+Год 3 = Год 2 × 0,89 (−11 %)<br>
+<span class="lbl">Округление до 50 ₽</span>
+</div>
+
+<table>
+<thead><tr><th>Год</th><th class="num">Пессим.</th><th class="num">Средн.</th><th class="num">Оптим.</th><th>Расчёт</th></tr></thead>
+<tbody>
+<tr><td>Год 1</td><td class="num">1 532 ₽</td><td class="num">1 266 ₽</td><td class="num">1 000 ₽</td><td>Способ Б / средн. / способ А</td></tr>
+<tr><td>Год 2</td><td class="num">1 300 ₽</td><td class="num">1 100 ₽</td><td class="num">850 ₽</td><td>× 0,86</td></tr>
+<tr><td>Год 3</td><td class="num">1 150 ₽</td><td class="num">1 000 ₽</td><td class="num">750 ₽</td><td>× 0,89</td></tr>
+</tbody>
+</table>
+
+<p class="note">Проверка: 1 532 × 0,86 = 1 318 ≈ 1 300. 1 266 × 0,86 = 1 089 ≈ 1 100. 1 000 × 0,86 = 860 ≈ 850. 1 300 × 0,89 = 1 157 ≈ 1 150. 1 100 × 0,89 = 979 ≈ 1 000. 850 × 0,89 = 757 ≈ 750. Итоговое снижение: 1 532 ÷ 1 150 = 1,33×; 1 266 ÷ 1 000 = 1,27×; 1 000 ÷ 750 = 1,33×.</p>
+
+<h3>Блогеры — CPL</h3>
+
+<div class="callout">
+<b>Реклама только в каналах близкой тематики.</b> Нецелевые дают конверсию ниже в 2–3 раза.
+</div>
+
+<div class="formula">
+<span class="lbl">Формула</span><br>
+CPL = CPV ÷ CTR ÷ (клик → подписка)<br><br>
+CPV = 0,98–1,39 ₽ (DIDENOK)<br>
+CPV ≈ 1,0 ₽ (Т-Банк, средний)<br>
+CTR = 0,5–0,7 % (Т-Банк)<br>
+Клик → подписка = 30–50 % (внутреннее допущение, источник утерян)
+</div>
+
+<table>
+<thead><tr><th>Сценарий</th><th class="num">CPV</th><th class="num">CTR</th><th class="num">Клик→подписка</th><th class="num">CPL</th></tr></thead>
+<tbody>
+<tr><td>Пессим.</td><td class="num">1,39 ₽</td><td class="num">0,5 %</td><td class="num">30 %</td><td class="num">927 ₽</td></tr>
+<tr><td>Средн.</td><td class="num">1,00 ₽</td><td class="num">0,6 %</td><td class="num">40 %</td><td class="num">417 ₽</td></tr>
+<tr><td>Оптим.</td><td class="num">0,98 ₽</td><td class="num">0,7 %</td><td class="num">50 %</td><td class="num">280 ₽</td></tr>
+</tbody>
+</table>
+
+<div class="callout">
+<b>Внешний sanity-check.</b> Обзор <i>Smirnov Marketing, инфлюенсер-маркетинг 2026</i> даёт CPL микро-инфлюенсеров 250–800 ₽ и топ-блогеров 800–2 500 ₽. TenChat (Воробьёв) даёт прямые замеры: микроблогер (3К подписчиков) — 320 ₽, топ-блогер (300К) — 1 500 ₽. Для B2Pro берём нижнюю и среднюю часть диапазона из-за узкой тематики и B2B-характера аудитории. Наши 280–927 ₽ лежат внутри рыночного диапазона, но <b>не покрывают топ-блогеров</b>: формула фактически описывает микро-инфлюенсеров.
+</div>
+
+<h3>CR блогеров: разовая vs нативная <span class="tag est">оценка</span></h3>
+
+<div class="callout warn">
+<b>Прямых замеров для B2Pro нет.</b> Диапазоны ниже — <b>экспертная оценка</b>, а не бенчмарк из замера. Основания:
+<ul>
+<li><b>Smirnov Marketing 2026</b> даёт разницу микро/топ по продажам с просмотров <b>«в 5–8 раз более высокую конверсию»</b> (микро 8–25, топ 1–3 продажи на 1000 просмотров). Это подтверждает, что микро в разы эффективнее в конверсии, но не даёт абсолютного CR от лида для B2Pro.</li>
+<li><b>Checkroi 2026</b> — клик → подписка 30–50 %, что задаёт верхнюю границу для лид-конверсии.</li>
+<li><b>Т-Банк Secrets 2026</b> — CTR 0,5–0,7 %, что задаёт нижнюю границу для клика.</li>
+</ul>
+Числа ниже — результат <b>согласования</b> этих границ со структурой воронки блогерской интеграции. Они согласованы с рыночной логикой, но <b>не являются прямым замером CR для B2Pro</b>.
+</div>
+
+<div class="box">
+<p><b>Разовая интеграция</b> — CR = 2–4 %, среднее 3 %. <span class="tag est">оценка</span></p>
+<p><b>Нативная интеграция</b> — CR = 8–12 %, среднее 10 %. <span class="tag est">оценка</span></p>
+<p><b>Blended CR при 50/50:</b> 5 % / 6,5 % / 8 % — расчёт по пропорции.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Расчёт blended 50/50</span><br>
+Пессим.: (2 % + 8 %) / 2 = 5 %<br>
+Средн.: (3 % + 10 %) / 2 = 6,5 %<br>
+Оптим.: (4 % + 12 %) / 2 = 8 %
+</div>
+
+<div class="callout">
+<b>Подтверждение из внешнего обзора.</b> Smirnov Marketing 2026: микро-инфлюенсеры дают в 5–8 раз более высокую конверсию в продажу, чем топ-блогеры (8–25 продаж на 1000 просмотров против 1–3). Гибридная схема «1 топ + 10 микро» используется как ориентир для будущего масштабирования на этапе роста. Пропорция 50/50 в нашей blended-модели — более консервативная и заниженная относительно рыночного оптимума.
+</div>
+
+<h2 id="cpl-cold">CPL холодного трафика</h2>
+
+<h3>Воронка через вебинар</h3>
+
+<p>CPL регистрации — стоимость лида, который зарегистрировался на лендинге.</p>
+
+<table>
+<thead><tr><th>Источник</th><th class="num">CPL регистрации</th></tr></thead>
+<tbody>
+<tr><td>Lead.Media (35+ EdTech-проектов, контекст, автоматизированная воронка)</td><td class="num">150–400 ₽</td></tr>
+<tr><td>Lead.Media (headline по рынку EdTech)</td><td class="num">1 000–3 000 ₽ → 800–1 500 ₽</td></tr>
+</tbody>
+</table>
+
+<div class="callout">
+<b>Обоснование 500 ₽ для пессим.</b> Lead.Media даёт 150–400 ₽ в строке «CPL на запись на вебинар», колонка «Автоматизированная» сравнительной таблицы — это CPL для контекстной рекламы с автоматизированной воронкой. Также Lead.Media даёт 1 000–3 000 ₽ как средний CPL по рынку EdTech до оптимизации. Наш диапазон 500 / 400 / 300 — оценка для широкого трафика (контекст + таргет + посевы), где таргет в узких нишах даёт более высокий CPL. Верхняя граница 500 ₽ — экспертная оценка выше прямого диапазона Lead.Media (150–400 ₽).
+</div>
+
+<table>
+<thead><tr><th>Этап</th><th class="num">Пессим.</th><th class="num">Средн.</th><th class="num">Оптим.</th></tr></thead>
+<tbody>
+<tr><td>CPL (регистрация)</td><td class="num">500 ₽</td><td class="num">400 ₽</td><td class="num">300 ₽</td></tr>
+<tr><td>Доходимость</td><td class="num">30 %</td><td class="num">40 %</td><td class="num">50 %</td></tr>
+<tr><td>Конверсия от зашедших</td><td class="num">8 %</td><td class="num">11 %</td><td class="num">13 %</td></tr>
+<tr><td><b>Итого CR (лид → оплата)</b></td><td class="num"><b>2,4 %</b></td><td class="num"><b>4,4 %</b></td><td class="num"><b>6,5 %</b></td></tr>
+</tbody>
+</table>
+
+<div class="formula">
+<span class="lbl">Расчёт CR</span><br>
+Пессим.: 0,30 × 0,08 = 0,024<br>
+Средн.: 0,40 × 0,11 = 0,044<br>
+Оптим.: 0,50 × 0,13 = 0,065
+</div>
+
+<div class="callout warn">
+<b>Откуда взяты 8–13 % «от зашедших».</b> Это <b>структурная оценка</b>, а не прямая цитата из источника. Логика цепочки:
+<ul>
+<li><b>Townsend</b> даёт доходимость до 74 % и оплативших 10–13 %. <b>База в источнике не уточнена явно</b> (от зашедших на вебинар или от зарегистрировавшихся). Для вебинарной воронки более вероятна интерпретация «10–13 % от зашедших» — тогда CR лид → оплата = доходимость × 10–13 %.</li>
+<li><b>Checkroi (МТС Линк)</b> уточняет: в инфобизнесе до эфира доходит около 10 %, в других сферах 20–30 %, 50 % — очень хороший результат. Это подтверждает консервативность нашей модели с доходимостью 30–50 %.</li>
+<li>Наша модель берёт более консервативную доходимость 30–50 % (не 74 % — потому что речь о холодном трафике, а не о лояльной базе) и конверсию от зашедших <b>8–13 %</b> — то есть нижняя граница ниже Townsend (8 % против 10 %), верхняя совпадает (13 %).</li>
+<li>Итоговая конверсия лид → оплата: <code>0,30 × 0,08 = 2,4 %</code> до <code>0,50 × 0,13 = 6,5 %</code>. Это <b>расчёт из двух этапов</b>, а не «якорь из Townsend».</li>
+</ul>
+</div>
+
+<h3>Воронка через прямую продажу</h3>
+
+<div class="callout">
+<b>Что это за канал.</b> «Прямая продажа» — это не канал трафика, а <b>модель обработки лида отделом продаж</b>. Лид попадает в руки менеджера, идут квалификация, звонок, согласование, сделка. CPL здесь выше, чем у вебинара, потому что лид должен быть <b>квалифицированным</b> — готовым к разговору с продажником. Это не тот же самый лид, что регистрируется на вебинар. CPL 3 000–4 000 ₽ совпадает с headline-CPL из b2b-metrics (3 411 ₽) — это B2B-бенчмарк стоимости обращения.
+</div>
+
+<div class="box">
+<h4>Логика расчёта CR</h4>
+<p>Отталкиваемся от <b>headline-CR из b2b-metrics</b> (4,58 / 12,29 / 20 %). Это готовые числа лид → сделка из источника, а не произведение этапов воронки.</p>
+<p>B2Pro проще B2B: один ЛПР, короче цикл, нет тендеров, нет этапов «Звонок → КП» и «КП → Переговоры» (звонок и переговоры — один этап). Применяем <b>поправку на упрощение ×1,5</b> — консервативная оценка, нижняя граница разумного диапазона ×1,5–2,0.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Расчёт CR B2Pro прямой продажи</span><br>
+База (headline-CR B2B): 4,58 % / 12,29 % / 20 %<br>
+Поправка на упрощение: × 1,5<br><br>
+Пессим.: 4,58 × 1,5 = <b>6,87 ≈ 6,9 %</b><br>
+Средн.: 12,29 × 1,5 = <b>18,44 ≈ 18,5 %</b><br>
+Оптим.: 20 × 1,5 = <b>30 %</b>
+</div>
+
+<div class="callout warn">
+<b>Почему не используем произведение этапов воронки.</b> В b2b-metrics есть прямое указание: <i>«В расчёте CAC (раздел «CAC от лида») используется headline-CR, а не произведение этапов»</i>. Произведение этапов даёт «идеальную» воронку без пересечений аудиторий и возвратов, и его итог (1,89 %) не совпадает с headline-CR (12,29 %) — это разные числа, расхождение <b>в 6,5 раз</b>. 
+</div>
+
+<table>
+<thead><tr><th>Сценарий</th><th class="num">CPL</th><th class="num">CR</th></tr></thead>
+<tbody>
+<tr><td>Пессим.</td><td class="num">4 000 ₽</td><td class="num">6,9 %</td></tr>
+<tr><td>Средн.</td><td class="num">3 500 ₽</td><td class="num">18,5 %</td></tr>
+<tr><td>Оптим.</td><td class="num">3 000 ₽</td><td class="num">30 %</td></tr>
+</tbody>
+</table>
+
+<h2 id="cpl-dynamics">Динамика CPL тёплого трафика (свои каналы)</h2>
+
+<div class="formula">
+<span class="lbl">Формула</span><br>
+CPL_месяц_N = Расходы_на_контент ÷ (Лиды_из_новых + Лиды_из_старых)
+</div>
+
+<table>
+<thead><tr><th>Источник</th><th>Наблюдение</th></tr></thead>
+<tbody>
+<tr><td>ContentBuck (2026)</td><td>YouTube CPL drops from $80 in month 2 to under $15 by month 9. Соотношение 5,3×</td></tr>
+<tr><td>Web Armada (2026)</td><td>CPL в SEO снижен в 2–4 раза на 35+ проектах</td></tr>
+<tr><td>SEO и performance для образовательной платформы</td><td>Кейс РФ EdTech: SEO-трафик вырос с 21 300 до 84 800 визитов/мес за 10 мес, CPL SEO 2 180 ₽, CPL ретаргетинга 1 980 ₽</td></tr>
+</tbody>
+</table>
+
+<h2 id="churn">Churn в EdTech</h2>
+
+<table>
+<thead><tr><th>Источник</th><th class="num">Monthly churn</th><th class="num">Annual churn</th></tr></thead>
+<tbody>
+<tr><td>RetentionCheck (2026)</td><td class="num">3,8 %</td><td class="num">37,1 %</td></tr>
+<tr><td>ChurnTools (2026)</td><td class="num">7,8 %</td><td class="num">62 %</td></tr>
+</tbody>
+</table>
+
+<div class="conclusion">
+<strong>Churn в EdTech: 3,8–7,8 % monthly, среднее 5,8 %.</strong> Для B2Pro с разовой покупкой churn ниже. <span class="tag src">замер</span>
+</div>
+
+<h2 id="cr">CR для B2Pro</h2>
+
+<h3>CR тёплого трафика</h3>
+
+<div class="box">
+<p><b>Свои каналы</b> — 15–25 %, среднее 20 %. Диапазон покрывает оба канала Skyeng: YouTube 22–25 %, SEO 12–15 % (см. b2c-metrics, раздел «Каналы Skyeng»). Верхняя граница 25 % соответствует верхней границе YouTube, нижняя 15 % — <b>верхняя граница SEO-диапазона 12–15 %</b>; среднее 20 % — экспертная середина. <span class="tag est">оценка</span></p>
+<p><b>Блогеры, разовая</b> — 2–4 %, среднее 3 %. <span class="tag est">оценка</span></p>
+<p><b>Блогеры, нативная</b> — 8–12 %, среднее 10 %. <span class="tag est">оценка</span></p>
+<p><b>Блогеры, blended 50/50</b> — 5 % / 6,5 % / 8 % — расчёт по пропорции.</p>
+</div>
+
+<h3>CR холодного трафика</h3>
+
+<table>
+<thead><tr><th>Воронка</th><th class="num">Пессим.</th><th class="num">Средн.</th><th class="num">Оптим.</th><th>Тип</th></tr></thead>
+<tbody>
+<tr><td>Вебинар (лид → оплата)</td><td class="num">2,4 %</td><td class="num">4,4 %</td><td class="num">6,5 %</td><td><span class="tag est">оценка</span></td></tr>
+<tr><td>Прямая продажа (лид → сделка)</td><td class="num">6,9 %</td><td class="num">18,5 %</td><td class="num">30 %</td><td><span class="tag est">оценка</span></td></tr>
+</tbody>
+</table>
+
+<h2 id="cac">CAC для B2Pro</h2>
+
+<div class="formula">
+<span class="lbl">Формула</span><br>
+CAC = CPL ÷ CR
+</div>
+
+<h3>CAC тёплого (свои каналы, по годам)</h3>
+
+<table>
+<thead><tr><th>Год</th><th class="num">Пессим.</th><th class="num">Средн.</th><th class="num">Оптим.</th></tr></thead>
+<tbody>
+<tr><td>Год 1</td><td class="num">10 213 ₽</td><td class="num">6 330 ₽</td><td class="num">4 000 ₽</td></tr>
+<tr><td>Год 2</td><td class="num">8 667 ₽</td><td class="num">5 500 ₽</td><td class="num">3 400 ₽</td></tr>
+<tr><td>Год 3</td><td class="num">7 667 ₽</td><td class="num">5 000 ₽</td><td class="num">3 000 ₽</td></tr>
+</tbody>
+</table>
+
+<div class="formula">
+<span class="lbl">Проверка года 1</span><br>
+Пессим.: 1 532 ÷ 0,15 = 10 213 ₽<br>
+Средн.: 1 266 ÷ 0,20 = 6 330 ₽<br>
+Оптим.: 1 000 ÷ 0,25 = 4 000 ₽
+</div>
+
+<h3>CAC тёплого (блогеры, blended 50/50)</h3>
+
+<table>
+<thead><tr><th>Сценарий</th><th class="num">CPL</th><th class="num">Blended CR</th><th class="num">CAC</th></tr></thead>
+<tbody>
+<tr><td>Пессим.</td><td class="num">927 ₽</td><td class="num">5 %</td><td class="num">18 540 ₽</td></tr>
+<tr><td>Средн.</td><td class="num">417 ₽</td><td class="num">6,5 %</td><td class="num">6 415 ₽</td></tr>
+<tr><td>Оптим.</td><td class="num">280 ₽</td><td class="num">8 %</td><td class="num">3 500 ₽</td></tr>
+</tbody>
+</table>
+
+<h3>Сравнение каналов по CAC (средний сценарий)</h3>
+
+<table>
+<thead><tr><th>Канал</th><th class="num">CAC средн.</th><th>Логика</th></tr></thead>
+<tbody>
+<tr><td>Блогеры, нативная</td><td class="num">4 170 ₽</td><td>Тёплая аудитория блогера, высокий CR</td></tr>
+<tr><td>Свои каналы (год 1)</td><td class="num">6 330 ₽</td><td>Своя аудитория, высокий CR, но растущий CPL</td></tr>
+<tr><td>Блогеры, blended 50/50</td><td class="num">6 415 ₽</td><td>Смесь разовой и нативной</td></tr>
+<tr><td>Холодный вебинар</td><td class="num">9 091 ₽</td><td>Прогрева нет</td></tr>
+<tr><td>Блогеры, разовая</td><td class="num">13 900 ₽</td><td>Доверие не переносится</td></tr>
+<tr><td>Прямая продажа</td><td class="num">18 900 ₽</td><td>Квалифицированный лид дороже, но воронка короче</td></tr>
+</tbody>
+</table>
+
+<p class="note">В расчёте CAC для разовой и нативной интеграций принят <b>одинаковый CPL = 417 ₽</b> (среднее по формуле CPV ÷ CTR ÷ клик→подписка). Различие между ними — только в CR: 3 % для разовой и 10 % для нативной. Это упрощение: предполагается, что стоимость подписчика не зависит от типа интеграции. Прямых замеров раздельного CPL для разовой и нативной интеграций нет.</p>
+
+<p class="note"><b>Почему CAC своих каналов ≈ CAC блогеров blended.</b> Свои каналы почти в 3 раза дороже по CPL (1 266 vs 417 ₽), но выигрывают по CR в 3 раза (20 % vs 6,5 %). Итог — CAC почти одинаковый (6 330 vs 6 415 ₽). Это разные экономики с одинаковым результатом: свои каналы дороже в привлечении, но лучше конвертируют; блогеры дешевле в привлечении, но хуже конвертируют. Нативная интеграция (4 170 ₽) выигрывает у обоих за счёт сочетания низкого CPL и высокого CR, но хуже масштабируется — см. раздел «Ограничения».</p>
+
+<h3>CAC холодного (вебинар)</h3>
+
+<table>
+<thead><tr><th>Сценарий</th><th class="num">CPL</th><th class="num">CR</th><th class="num">CAC</th></tr></thead>
+<tbody>
+<tr><td>Пессим.</td><td class="num">500 ₽</td><td class="num">2,4 %</td><td class="num">20 833 ₽</td></tr>
+<tr><td>Средн.</td><td class="num">400 ₽</td><td class="num">4,4 %</td><td class="num">9 091 ₽</td></tr>
+<tr><td>Оптим.</td><td class="num">300 ₽</td><td class="num">6,5 %</td><td class="num">4 615 ₽</td></tr>
+</tbody>
+</table>
+
+<div class="callout">
+<b>Sanity-check по внешнему EdTech-кейсу.</b> РФ-кейс образовательной платформы (SEO + performance, 2025–2026) показывает CAC 5 180 ₽ до оптимизации и 2 940 ₽ после, ROMI 128 % → 301 %, ДРР 34 % → 18 %. Наш оптимистичный CAC холодного 4 615 ₽ попадает в диапазон 2 940–5 180 ₽, <b>ближе к границе «до оптимизации»</b>. Пессимистичный 20 833 ₽ — верхняя граница для неэффективного трафика без сквозной аналитики. Дополнительное подтверждение — Lead.Media в описании типичных проблем EdTech-школ называет <b>«CPL покупателя» 15 000–30 000 ₽</b>: термин «CPL покупателя» в источнике фактически означает <b>CAC</b> (покупатель, а не лид), и это рыночное наблюдение, не бенчмарк агентства — но оно подтверждает, что пессимистичный сценарий реалистичен как верхняя граница для неэффективного трафика.
+</div>
+
+<h3>CAC холодного (прямая продажа)</h3>
+
+<table>
+<thead><tr><th>Сценарий</th><th class="num">CPL</th><th class="num">CR</th><th class="num">CAC</th></tr></thead>
+<tbody>
+<tr><td>Пессим.</td><td class="num">4 000 ₽</td><td class="num">6,9 %</td><td class="num">58 000 ₽</td></tr>
+<tr><td>Средн.</td><td class="num">3 500 ₽</td><td class="num">18,5 %</td><td class="num">18 900 ₽</td></tr>
+<tr><td>Оптим.</td><td class="num">3 000 ₽</td><td class="num">30 %</td><td class="num">10 000 ₽</td></tr>
+</tbody>
+</table>
+
+<div class="formula">
+<span class="lbl">Проверка</span><br>
+Пессим.: 4 000 ÷ 0,069 = 57 971 ≈ 58 000 ₽<br>
+Средн.: 3 500 ÷ 0,185 = 18 919 ≈ 18 900 ₽<br>
+Оптим.: 3 000 ÷ 0,30 = 10 000 ₽
+</div>
+
+<h2 id="mult">Мультипликатор CAC/CPL</h2>
+
+<div class="formula">
+<span class="lbl">Что это</span><br>
+Мультипликатор = CAC ÷ CPL = 1 ÷ CR
+</div>
+
+<table>
+<thead><tr><th>Поток</th><th class="num">CR</th><th class="num">Мультипликатор</th></tr></thead>
+<tbody>
+<tr><td>Тёплый, свои (оптим.)</td><td class="num">25 %</td><td class="num">4,0</td></tr>
+<tr><td>Тёплый, свои (средн.)</td><td class="num">20 %</td><td class="num">5,0</td></tr>
+<tr><td>Тёплый, свои (пессим.)</td><td class="num">15 %</td><td class="num">6,7</td></tr>
+<tr><td>Тёплый, блогеры (оптим.)</td><td class="num">8 %</td><td class="num">12,5</td></tr>
+<tr><td>Тёплый, блогеры (средн.)</td><td class="num">6,5 %</td><td class="num">15,4</td></tr>
+<tr><td>Тёплый, блогеры (пессим.)</td><td class="num">5 %</td><td class="num">20,0</td></tr>
+<tr><td>Холодный, вебинар (оптим.)</td><td class="num">6,5 %</td><td class="num">15,4</td></tr>
+<tr><td>Холодный, вебинар (средн.)</td><td class="num">4,4 %</td><td class="num">22,7</td></tr>
+<tr><td>Холодный, вебинар (пессим.)</td><td class="num">2,4 %</td><td class="num">41,7</td></tr>
+<tr><td>Холодный, прямая продажа (оптим.)</td><td class="num">30 %</td><td class="num">3,3</td></tr>
+<tr><td>Холодный, прямая продажа (средн.)</td><td class="num">18,5 %</td><td class="num">5,4</td></tr>
+<tr><td>Холодный, прямая продажа (пессим.)</td><td class="num">6,9 %</td><td class="num">14,5</td></tr>
+</tbody>
+</table>
+
+<h2 id="partners">Партнёрки: CPS, не CPL</h2>
+
+<div class="box">
+<h4>Модель оплаты</h4>
+<p>Партнёрки работают по <b>CPS</b> — оплата только за продажу. Ставка — процент от стоимости продукта.</p>
+<p><b>Skillbox:</b> «Онлайн-курс», «Профессия» — 16–25 % от чека. «Высшее образование» — 10 %. «MBA» — от 65 000 ₽ (фиксированная ставка).</p>
+</div>
+
+<div class="callout">
+<b>Партнёрки не входят в средневзвешенный CPL.</b> Ставка привязана к AOV. Для B2Pro с AOV 60 000 ₽ партнёрский CAC = 9 600–15 000 ₽.
+</div>
+
+<h2 id="anti-case">Анти-кейс: YouTube с нуля (Сидоров, 2024)</h2>
+
+<div class="callout">
+<b>Анти-кейс, не средний сценарий.</b> Нижняя граница.
+</div>
+
+<table>
+<thead><tr><th>Параметр</th><th class="num">Значение</th></tr></thead>
+<tbody>
+<tr><td>Период</td><td class="num">6 мес.</td></tr>
+<tr><td>Вложено в продюсеров и монтаж</td><td class="num">650 000 ₽</td></tr>
+<tr><td>Расход в месяц</td><td class="num">108 333 ₽</td></tr>
+<tr><td>Просмотры</td><td class="num">233 000</td></tr>
+<tr><td>CPV</td><td class="num">2,79 ₽</td></tr>
+<tr><td>Подписчики YouTube</td><td class="num">1 300</td></tr>
+<tr><td>Переходы в Telegram</td><td class="num">12</td></tr>
+<tr><td>Сделки</td><td class="num">0</td></tr>
+<tr><td><b>CPL (переход в Telegram)</b></td><td class="num"><b>54 167 ₽</b></td></tr>
+</tbody>
+</table>
+
+<div class="box">
+<h4>Гипотеза пересчёта с 411 подписчиков <span class="tag est">оценка</span></h4>
+<p>Telegram автора сейчас — 411 (в источнике этой цифры нет, это внешнее допущение). Если вложения продолжались теми же темпами: 108 333 ₽/мес × 30 мес = 3 250 000 ₽.</p>
+<p>CPL (подписчик TG) = 3 250 000 ÷ 411 = <b>7 907 ₽</b>. Верхняя оценка.</p>
+</div>
+
+<h2 id="conclusions">Выводы</h2>
+
+<div class="conclusion">
+<p><strong>CPL тёплый (свои).</strong> Год 1: 1 000–1 532 ₽, среднее 1 266 ₽. Год 2: 850–1 300 ₽. Год 3: 750–1 150 ₽. <span class="tag est">оценка</span></p>
+</div>
+
+<div class="conclusion">
+<p><strong>CPL тёплый (блогеры).</strong> 280–927 ₽, среднее 417 ₽. TenChat даёт прямые замеры 320 / 1 500 ₽ — верхняя граница для топ-блогеров выше формулы. <span class="tag est">оценка</span></p>
+</div>
+
+<div class="conclusion">
+<p><strong>CR блогеров (blended 50/50).</strong> 5 % / 6,5 % / 8 % — расчёт по пропорции из экспертных оценок разовой и нативной. <span class="tag est">оценка</span></p>
+</div>
+
+<div class="conclusion">
+<p><strong>CAC тёплый (свои).</strong> Год 1: 4 000–10 213 ₽, среднее 6 330 ₽. <span class="tag est">оценка</span></p>
+</div>
+
+<div class="conclusion">
+<p><strong>CAC тёплый (блогеры).</strong> 3 500–18 540 ₽, среднее 6 415 ₽. Нативная — 4 170 ₽, разовая — 13 900 ₽. <span class="tag est">оценка</span></p>
+</div>
+
+<div class="conclusion">
+<p><strong>CAC холодный (вебинар).</strong> 4 615–20 833 ₽, среднее 9 091 ₽. <span class="tag est">оценка</span></p>
+</div>
+
+<div class="conclusion">
+<p><strong>CAC холодный (прямая продажа).</strong> 10 000–58 000 ₽, среднее 18 900 ₽. <span class="tag est">оценка</span></p>
+</div>
+
+<div class="conclusion">
+<p><strong>Мультипликатор.</strong> Свои: 4–6,7. Блогеры: 12,5–20. Холодный вебинар: 15,4–41,7. Прямая продажа: 3,3–14,5. <span class="tag est">оценка</span></p>
+</div>
+
+<div class="conclusion">
+<p><strong>Churn в EdTech.</strong> 3,8–7,8 % monthly, среднее 5,8 %. <span class="tag src">замер</span></p>
+</div>
+
+<h2 id="limits">Ограничения</h2>
+
+<ul>
+<li><b>Прямых данных по B2Pro нет.</b> Оценка на основе экстраполяции B2B и B2C. Все метрики в сводной таблице, кроме churn в EdTech, помечены как оценка — в чистом виде или через цепочку производных (см. раздел «Как читать теги», принцип слабейшего звена).</li>
+<li><b>Структура тёплого трафика.</b> YouTube 63,7 % / SEO 36,3 % — доли Skyeng после исключения таргета, партнёрок и контекста (оставлены только свои каналы: YouTube + SEO).</li>
+<li><b>CPL YouTube и SEO.</b> Оценка для растущего проекта на основе Skyeng (зрелый канал) и Web Armada (относительное снижение).</li>
+<li><b>CPL блогеров.</b> Формула CPV ÷ CTR ÷ клик→подписка. Прямых замеров для B2Pro нет. Диапазон подтверждается внешним обзором Smirnov Marketing 2026 (микро 250–800 ₽, топ 800–2 500 ₽) и TenChat (микро 320 ₽, топ 1 500 ₽). <b>Формула фактически описывает микро-инфлюенсеров</b>; топ-блогеры дороже, чем верхняя граница формулы (927 ₽ против 1 500 ₽ по TenChat).</li>
+<li><b>CR блогеров (разовая 2–4 %, нативная 8–12 %).</b> <b>Экспертная оценка</b>, не бенчмарк из замера. Основания: разница микро/топ по продажам с просмотров <b>«в 5–8 раз более высокая конверсия»</b> (Smirnov 2026), клик→подписка 30–50 % (<b>внутреннее допущение, не из Checkroi; исходный источник утерян при сборе данных</b>), CTR 0,5–0,7 % (Т-Банк). Числа согласованы с рыночной логикой, но прямых замеров CR от лида для B2Pro нет. Пропорция 50/50 в blended — гипотеза; рыночный оптимум ближе к схеме «1 топ + 10 микро», что даёт более высокий blended CR. Наша модель консервативнее. <span class="tag est">оценка</span></li>
+<li><b>CR тёплого (свои) 15–25 %.</b> Диапазон покрывает оба канала Skyeng (YouTube 22–25 %, SEO 12–15 %), но не является прямым замером для B2Pro. <span class="tag est">оценка</span></li>
+<li><b>CR прямой B2Pro (6,9 / 18,5 / 30 %).</b> База — <b>headline-CR из b2b-metrics</b> (4,58 / 12,29 / 20 %). Поправка ×1,5 на упрощение B2Pro (один ЛПР, короче цикл, нет тендеров, нет КП и переговоров). <span class="tag est">оценка</span>. Произведение этапов воронки (1,89 %) <b>не используется</b> — обновлённый b2b-metrics прямо указывает, что для CAC нужно брать headline-CR, а не произведение этапов.</li>
+<li><b>Динамика CPL.</b> Формула × 0,86 и × 0,89 — консервативная оценка на RU-практике. Реализованное снижение за 3 года: 1,27–1,33×. Это консервативнее наблюдаемого на RU-рынке снижения (Web Armada: 2–4×; ContentBuck для зрелого YouTube: 5,3×). <span class="tag est">оценка</span></li>
+<li><b>Риск нулевого результата.</b> Анти-кейс Сидорова: 650 000 ₽, 0 сделок. Пересчёт с 411 подписчиков TG — внешнее допущение, не из источника. <span class="tag est">оценка</span></li>
+<li><b>CR холодного вебинара.</b> Итоговый CR лид → оплата 2,4 / 4,4 / 6,5 % — <b>структурная оценка</b>. Townsend даёт конверсию от зашедших 10–13 % (база в источнике явно не уточнена) и доходимость до 74 %; Checkroi (МТС Линк) уточняет: в инфобизнесе доходит ~10 %, в других сферах 20–30 %. В модели берём более консервативные 8–13 % от зашедших и доходимость 30–50 % под холодный трафик.</li>
+<li><b>CAC холодного.</b> Sanity-check по внешнему EdTech-кейсу (5 180 → 2 940 ₽) — не B2Pro, другой продукт и чек; в источнике эта цифра фигурирует и как CPL (в таблицах), и как «стоимость привлечения студента» (в интро) — используем CAC, следуя логике интро. Дополнительное подтверждение — Lead.Media: «CPL покупателя» 15 000–30 000 ₽ (по сути CAC).</li>
+<li><b>Нативная интеграция дешевле, но хуже масштабируется.</b> CAC нативной интеграции (4 170 ₽) ниже CAC своих каналов (6 330 ₽) и blended блогеров (6 415 ₽). Но нативная интеграция ограничена по охвату: один блогер — один пул аудитории, масштабировать сложно, качество аудитории варьируется от блогера к блогеру. Свои каналы и холодный трафик масштабируются линейно, нативная — нет. В цифрах CAC это не отражено; учитывать при выборе стратегии.</li>
+<li><b>Цикл сделки.</b> Не рассчитывается. B2Pro — быстрый цикл, близкий к B2C (2 недели – 2 месяца), в отличие от B2B (7,5 мес.). Прямых замеров для B2Pro нет; в модель не включён. <span class="tag est">оценка</span></li>
+<li><b>LTV и LTV/CAC.</b> Не рассчитываются. Требуется средний чек и структура допродуктов.</li>
+</ul>
+
+<h2 id="sources">Источники</h2>
+
+<table>
+<thead><tr><th>Источник</th><th>Что берём</th><th>Ссылка</th></tr></thead>
+<tbody>
+<tr><td><b>Callibri 2025</b></td><td>Средний CPL B2B (3 411 ₽), стоимость квала (10 000–15 000 ₽), каналы (звонки 43,9 %, email 33,7 %), дни недели (понедельник–среда), пропущенные звонки 15–20 %, мобильный трафик 30 %, альтернативные площадки (Авито 48 000, 2ГИС 47 136, Яндекс.Карты 34 739)</td><td><a href="https://callibri.ru/blog/obrabotka-lidov-na-b2b-rynke-v-2025-godu">callibri.ru</a></td></tr>
+<tr><td><b>b2b-metrics (внутренний)</b></td><td>CPL 3 411 ₽, <b>headline-CR 12,29 %</b> (4,58 / 20 %), CAC 27 754 ₽, цикл 7,5 мес. <b>Прямое указание: для CAC использовать headline-CR, а не произведение этапов воронки.</b></td><td>—</td></tr>
+<tr><td><b>b2c-metrics (внутренний)</b></td><td>CPL <b>850 ₽</b> (медиана), CR <b>18,73 %</b> (медиана), CAC <b>5 437 ₽</b> (медиана), AOV 41 000 ₽ (медиана).</td><td>—</td></tr>
+<tr><td><b>Skyeng (научная статья Тхамоковой, Варитловой, 2025)</b></td><td>CPL и CR для зрелого канала: YouTube 300–500 ₽ / 22–25 %, SEO 400–700 ₽ / 12–15 %, таргет 600–900 ₽ / 15–18 %, партнёрки 800–1200 ₽ / 10–12 %, контекст 1000–1500 ₽ / 8–10 %.</td><td><a href="https://cyberleninka.ru/article/n/analiz-osobennostey-organizatsii-reklamnoy-deyatelnosti-onlayn-shkoly-skyeng-dlya-prodvizheniya-na-rynke/pdf">cyberleninka.ru</a></td></tr>
+<tr><td><b>DIDENOK TEAM, ноябрь 2025</b></td><td>CPV «Наука/образование» на YouTube: 1 слот 1,39 ₽, преролл <b>0,98 ₽</b>, Shorts 1,14 ₽. Telegram «Наука/образование» 2,16 ₽.</td><td><a href="https://myseldon.com/ru/news/index/339457654">myseldon.com</a></td></tr>
+<tr><td><b>Т-Банк Secrets (2026)</b></td><td>CPV ≈ 1 ₽ (средний), CTR 0,5–0,7 %.</td><td><a href="https://secrets.tbank.ru/blogi-kompanij/effektivnost-inflyuens-marketinga/">secrets.tbank.ru</a></td></tr>
+<tr><td><b>Checkroi (2026)</b></td><td>Доходимость вебинара по МТС Линк: инфобизнес ~10 %, другие сферы 20–30 %, 50 % — очень хороший результат. <i>(Цифра «клик → подписка 30–50 %» — внутреннее допущение B2Pro, не из этого источника.)</i></td><td><a href="https://checkroi.ru/blog/voronka-prodazh-v-socsetyah/">checkroi.ru</a></td></tr>
+<tr><td><b>TenChat (Воробьёв)</b></td><td>CPL микроблогера (3000 подписчиков) = <b>320 ₽</b>, топ-блогера (300 000) = <b>1 500 ₽</b>. <b>Источник подтверждает, что это блогерский канал</b> — используется для sanity-check CPL тёплого трафика у блогеров, а не для холодного вебинара.</td><td><a href="https://tenchat.ru/media/5663588-okhvat-50k-i-5-kommentariyev--smert-kak-my-vyshli-na-cpl-320--za-3-mesyatsa#1">tenchat.ru</a></td></tr>
+<tr><td><b>t4ka.ru (Лигер)</b></td><td>CPL заявки через блогера/эксперта 254–875 ₽.</td><td><a href="https://t4ka.ru/blog/kak-prodvigat-ekspertov-i-blogerov/">t4ka.ru</a></td></tr>
+<tr><td><b>SimpleWay</b></td><td>YouTube: конверсия просмотр→клиент 0,05–1 %. Бюджет на продюсирование от 300–600 тыс. ₽/мес.</td><td><a href="https://blog.simpleway.agency/youtube-launch/">blog.simpleway.agency</a></td></tr>
+<tr><td><b>Web Armada (2026)</b></td><td>Снижение CPL в SEO в 2–4 раза на 35+ проектах (с 2500–4500 ₽ до 400–1200 ₽).</td><td><a href="https://webarmada.ru/blog/trafik-est-no-net-lidov-kak-povisit-roi">webarmada.ru</a></td></tr>
+<tr><td><b>SearchIndustrial</b></td><td>Внешний sanity-check EdTech: <b>5 180 → 2 940 ₽</b>, ROMI 128 → 301 %, ДРР 34 → 18 %.</td><td><a href="https://searchindustrial.ru/case/performance-marketing/obrazovanie/kompleksnoe-prodvizhenie-obrazovatelnoy-platformy-seo-performance/">searchindustrial.ru</a></td></tr>
+<tr><td><b>Smirnov Marketing, инфлюенсер-маркетинг 2026</b></td><td>CPL микро 250–800 ₽ / топ 800–2500 ₽, продажи на 1000 просмотров микро 8–25 / топ 1–3. Прямая цитата: «в <b>5–8 раз более высокую конверсию в продажу</b>». Гибрид «1 топ + 10 микро».</td><td><a href="https://smirnov.marketing/blog/influence-marketing-blogery-vs-mikro">smirnov.marketing</a></td></tr>
+<tr><td><b>Кейс Слотиной (2026)</b></td><td>3 млн ₽ → 11 000 подписчиков, конверсия YouTube→Telegram 30–40 %.</td><td><a href="https://zhiza.evotor.ru/kontent-marketing-vmesto-direkta-kak-kontent-youtube-i-telegram-ekonomit-reklamnyj-byudzhet-v-konsaltinge/">zhiza.evotor.ru</a></td></tr>
+<tr><td><b>Анти-кейс Сидорова (2024)</b></td><td>650 000 ₽ → 1 300 подписчиков YouTube, 12 переходов в Telegram, 0 сделок.</td><td><a href="https://pikabu.ru/story/6_mesyatsev_i_650_tyisyach_rubley_chto_ya_uznal_o_prodvizhenii_na_youtube_11800441">pikabu.ru</a></td></tr>
+<tr><td><b>ContentBuck (2026)</b></td><td>YouTube CPL drops from <b>$80 in month 2 to under $15 by month 9</b> (соотношение 5,3×). CPL paid $35–90, organic mature $8–25.</td><td><a href="https://contentbuck.com/blog/b2b-youtube-vs-linkedin-leads-2026">contentbuck.com</a></td></tr>
+<tr><td><b>RetentionCheck (2026)</b></td><td>EdTech churn 3,8 % monthly (37,1 % annual).</td><td><a href="https://retentioncheck.com/churn-benchmarks/edtech">retentioncheck.com</a></td></tr>
+<tr><td><b>ChurnTools (2026)</b></td><td>EdTech churn 7,8 % monthly (62 % annual).</td><td><a href="https://churntools.com/churn-rate/edtech">churntools.com</a></td></tr>
+<tr><td><b>Townsend</b></td><td>Доходимость до 74 %, заявок зарегистрированных 2–9 %, оплативших 10–13 %.</td><td><a href="https://townsend.ru/kak-sozdat-vebinarnuyu-voronku-v-messengerah">townsend.ru</a></td></tr>
+<tr><td><b>Lead.Media</b></td><td>CPL регистрации на вебинар <b>150–400 ₽</b> (сравнительная таблица, стр. 5, строка «CPL на запись на вебинар», колонка «Автоматизированная»). Средний CPL в EdTech 1 000–3 000 ₽ → 800–1 500 ₽. «CPL покупателя» 15 000–30 000 ₽ (по сути CAC).</td><td><a href="https://lead.media/kontekstnaya-reklama-dlya-onlajn-shkol/">lead.media</a></td></tr>
+<tr><td><b>Skillbox (партнёрка)</b></td><td>«Онлайн-курс», «Профессия» — 16–25 % от стоимости; «Высшее образование» — 10 %; «MBA» — от 65 000 ₽.</td><td><a href="https://skillbox.ru/skillbox_affiliate_program_terms.pdf">skillbox.ru</a></td></tr>
+</tbody>
+</table>
+
+
+</div>
+
+</body>
+</html>

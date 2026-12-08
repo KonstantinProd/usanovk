@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>B2C-маркетинг онлайн-курсов: метрики и бенчмарки</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --ink:#1a1a1a; --ink-2:#4a4a4a; --ink-3:#8a8a8a;
+  --line:#ececec; --bg:#ffffff; --bg-soft:#f7f7f7;
+  --accent:#1F3A5F; --accent-soft:#eef3f9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{
+  font-family:'Montserrat',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:14.5px;line-height:1.65;font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:840px;margin:64px auto;padding:0 28px}
+h1{font-size:29px;font-weight:700;letter-spacing:-0.02em;margin:0 0 14px}
+.lead{color:var(--ink-2);font-size:15px;line-height:1.55;margin:0 0 40px}
+h2{font-size:18px;font-weight:600;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:14.5px;font-weight:600;margin:24px 0 8px;color:var(--ink-2)}
+p{margin:10px 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid #c9d4e3}
+a:hover{border-bottom-color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+th{text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink);font-weight:600;font-size:12.5px}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.num{font-family:'JetBrains Mono','SF Mono',Consolas,monospace;font-weight:500;white-space:nowrap;font-size:12.5px}
+.formula{
+  background:var(--bg-soft);border-left:3px solid var(--accent);
+  padding:12px 16px;margin:12px 0;
+  font-family:'JetBrains Mono','SF Mono',Consolas,monospace;
+  font-size:12.5px;line-height:1.7;
+}
+.formula .lbl{color:var(--ink-3);font-family:'Montserrat',sans-serif;font-size:11px;letter-spacing:0.05em;text-transform:uppercase;font-weight:600}
+.box{
+  background:var(--accent-soft);border-radius:4px;
+  padding:16px 20px;margin:14px 0;
+}
+.box strong{color:var(--accent);font-weight:600}
+.box h4{margin:0 0 8px;font-size:12.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--accent)}
+.box p{margin:6px 0;font-size:13.5px}
+.conclusion{
+  background:var(--accent-soft);border-radius:4px;
+  padding:16px 20px;margin:14px 0;
+}
+.conclusion strong{color:var(--accent);font-weight:600}
+.callout{border-left:3px solid var(--ink);padding:6px 16px;margin:14px 0;color:var(--ink-2);font-size:13.5px}
+.toc{background:var(--bg-soft);padding:16px 22px;border-radius:4px;font-size:13.5px}
+.toc a{border-bottom:none;color:var(--ink-2)}
+.toc a:hover{color:var(--accent)}
+.toc ol{margin:6px 0;padding-left:22px}
+.toc li{margin:3px 0}
+ul{margin:8px 0;padding-left:22px}
+li{margin:4px 0}
+.note{color:var(--ink-3);font-size:12px;margin:6px 0}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:1px 7px;border-radius:3px;vertical-align:middle;margin-left:6px}
+.tag.src{background:#e6efe6;color:#2f5d34;border:1px solid #c3dcc5}
+.tag.est{background:#fdf3d4;color:#8a6508;border:1px solid #ecd9a2}
+.tag.der{background:#e8eef6;color:#26436b;border:1px solid #c9d4e3}
+.tag.rec{background:#f3e8f6;color:#5d2f6d;border:1px solid #dcc3e0}
+
+.legend{background:var(--bg-soft);border-radius:4px;padding:18px 22px;margin:18px 0}
+.legend h4{margin:0 0 12px;font-size:12.5px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-2);font-weight:600}
+.legend dl{margin:0}
+.legend dt{margin:14px 0 4px;font-weight:600;font-size:13.5px}
+.legend dt:first-child{margin-top:0}
+.legend dd{margin:0 0 4px;font-size:13px;color:var(--ink-2);line-height:1.6}
+.legend dd .how{display:block;margin-top:4px;color:var(--ink-3);font-size:12.5px}
+</style>
+<style id="site-skin">
+:root{--ink:#111014;--ink-2:#3b3942;--ink-3:#797680;--line:rgba(17,16,20,.13);--line-2:rgba(17,16,20,.07);--bg:#f7f6f2;--bg-soft:#fffefa;--accent:#4334ff;--accent-soft:#eae7ff}
+html{scroll-behavior:smooth;scroll-padding-top:170px;-webkit-text-size-adjust:100%}
+body{background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important;font-family:"Montserrat",system-ui,sans-serif!important;line-height:1.7!important}
+.wrap{max-width:980px!important;margin:0 auto!important;padding:172px 28px 70px!important}
+h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-.045em!important;font-weight:600!important;color:var(--ink)!important;margin-bottom:18px!important}
+h2{font-size:22px!important;line-height:1.25!important;letter-spacing:-.02em!important;color:var(--ink)!important;border-color:var(--line)!important;margin-top:42px!important}
+h3{color:var(--ink-soft)!important;font-size:15px!important}
+p,li,td,th{color:var(--ink-soft)}
+a{color:var(--accent)!important;border-bottom-color:rgba(67,52,255,.3)!important}
+a:hover{border-bottom-color:var(--accent)!important}
+table{font-size:13px!important}
+th{border-bottom:2px solid var(--ink)!important;color:var(--ink)!important}
+td{border-bottom:1px solid var(--line)!important}
+.formula,.toc,.conclusion{background:var(--bg-soft)!important}
+.conclusion strong{color:var(--accent)!important}
+.callout{border-left-color:var(--accent)!important}
+small,.src,.note{color:var(--ink-3)!important}
+.docnav{position:sticky;top:0;z-index:90;background:rgba(247,246,242,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.docnav__in{max-width:980px;margin:auto;padding:0 28px;height:54px;display:flex;align-items:center;gap:18px}
+.docnav__back{font-size:12px!important;color:var(--muted)!important;border:0!important;white-space:nowrap}
+.docnav__back:hover{color:var(--accent)!important}
+.docnav__title{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docnav__toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:980px;margin:auto;padding:0 28px 10px;scroll-behavior:smooth}
+.docnav__toc::-webkit-scrollbar{display:none}
+.docnav__toc a{font-size:10.5px;border:1px solid var(--line)!important;border-radius:999px;padding:5px 7px;white-space:nowrap;color:var(--ink-soft)!important;transition:background .3s,color .3s}
+.docnav__toc a:hover{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)!important}
+@media(min-width:861px){.docnav__toc{flex-wrap:wrap;row-gap:6px;padding-bottom:10px}}
+.docnav__bar{display:block;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.docnav.is-current a[data-hit]{background:var(--accent);color:#fff!important;border-color:var(--accent)!important}
+@media(max-width:860px){.wrap{padding:110px 18px 50px!important}.docnav__in,.docnav__toc{padding-left:18px;padding-right:18px}.docnav__title{font-size:12px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.docnav__bar');
+  var nav=document.querySelector('.docnav');
+  var hits=Array.prototype.slice.call(document.querySelectorAll('[data-hit]'));
+  function update(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+    var best=null;
+    hits.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<180)best=a;});
+    if(nav){hits.forEach(function(a){a.classList.remove('is-current')});if(best)best.classList.add('is-current')}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+});
+</script>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+</head>
+<body>
+<header class="docnav"><div class="docnav__in"><a class="docnav__back" href="index.html">← Карта проекта</a><span class="docnav__title">B2C-маркетинг онлайн-курсов: метрики и бенчмарки</span></div><nav class="docnav__toc" aria-label="Оглавление документа"><a href="#summary" data-hit>1. Ключевые цифры</a><a href="#tags" data-hit>2. Как читать теги</a><a href="#data" data-hit>3. Исходные данные: 8 кейсов</a><a href="#cpl" data-hit>4. CPL</a><a href="#cac" data-hit>5. CAC</a><a href="#cr" data-hit>6. CR лид → оплата</a><a href="#aov" data-hit>7. AOV</a><a href="#mult" data-hit>8. Мультипликатор CAC/CPL</a><a href="#skyeng" data-hit>9. Каналы Skyeng</a><a href="#conclusions" data-hit>10. Выводы</a><a href="#limits" data-hit>11. Ограничения</a><a href="#sources" data-hit>12. Источники</a></nav><i class="docnav__bar"></i></header>
+
+<div class="wrap">
+
+<h1>B2C-маркетинг онлайн-курсов: метрики и бенчмарки</h1>
+<p class="lead">Сводка по 8 открытым кейсам 2024–2025 и научной статье Skyeng. CPL, CAC и CR пересчитаны из первичных данных кейсов (бюджет, лиды, продажи). AOV взят из кейсов как есть. Основная метрика — медиана (устойчивее к выбросам при малой выборке). Формулы, сценарии, ограничения.</p>
+
+<div class="toc">
+<strong>Содержание</strong>
+<ol>
+<li><a href="#summary">Ключевые цифры</a></li>
+<li><a href="#tags">Как читать теги</a></li>
+<li><a href="#data">Исходные данные: 8 кейсов</a></li>
+<li><a href="#cpl">CPL</a></li>
+<li><a href="#cac">CAC</a></li>
+<li><a href="#cr">CR лид → оплата</a></li>
+<li><a href="#aov">AOV</a></li>
+<li><a href="#mult">Мультипликатор CAC/CPL</a></li>
+<li><a href="#skyeng">Каналы Skyeng</a></li>
+<li><a href="#conclusions">Выводы</a></li>
+<li><a href="#limits">Ограничения</a></li>
+<li><a href="#sources">Источники</a></li>
+</ol>
+</div>
+
+<h2 id="summary">1. Ключевые цифры</h2>
+
+<table>
+<thead><tr><th>Метрика</th><th class="num">Пессим.</th><th class="num">Оптим.</th><th class="num">Медиана (8 кейсов)</th></tr></thead>
+<tbody>
+<tr><td>CPL, ₽</td><td class="num">2 351</td><td class="num">602</td><td class="num">850</td></tr>
+<tr><td>CAC, ₽</td><td class="num">10 619</td><td class="num">3 071</td><td class="num">5 437</td></tr>
+<tr><td>CR лид → оплата</td><td class="num">8,24 %</td><td class="num">28,92 %</td><td class="num">18,73 %</td></tr>
+<tr><td>AOV, ₽</td><td class="num">18 500</td><td class="num">91 905</td><td class="num">41 000</td></tr>
+<tr><td>Множитель CAC/CPL</td><td class="num">12,14</td><td class="num">3,46</td><td class="num">5,38</td></tr>
+</tbody>
+</table>
+
+<p class="note">Пессим. — худший из 8 кейсов по направлению «дороже/хуже для бизнеса». Оптим. — лучший. Медиана — центральное значение по 8 кейсам (для чётного числа — среднее между 4-м и 5-м).</p>
+
+<div class="callout">
+<b>Почему медиана, а не среднее.</b> При малой выборке (8 кейсов) и наличии выбросов (ratingruneta по CPL и AOV, SQL по CAC) среднее арифметическое смещается в сторону крайних значений и перестаёт описывать типичный кейс. Медиана устойчива к выбросам и отвечает на вопрос «сколько обычно стоит лид/клиент», а не «сколько в сумме по всем кейсам». Разброс показывает пара «пессим.–оптим.», а не среднее.
+</div>
+
+<h2 id="tags">2. Как читать теги</h2>
+
+<p>Каждая цифра помечена тегом, который показывает <b>степень достоверности</b> источника. Тег отвечает на вопрос: это измеренная величина, пересчёт или оценка автора.</p>
+
+<div class="legend">
+<h4>Определения</h4>
+<dl>
+
+<dt><span class="tag src">замер</span></dt>
+<dd>Прямое измерение на реальных данных. Цифра взята из источника как есть — без пересчёта. Самая высокая достоверность.
+<span class="how">Как получен: например, AOV 18 500 ₽ в кейсе Excel — прямое значение из PDF. Бюджет и лиды — тоже замеры.</span>
+</dd>
+
+<dt><span class="tag der">производная</span></dt>
+<dd>Цифра, полученная <b>пересчётом</b> из других цифр. Прямого замера этой величины нет, но есть два (или больше) известных значения, между которыми есть математическая связь.
+<span class="how">Как получен: например, CPL = бюджет ÷ лиды. Бюджет и лиды — замеры, CPL — производная.</span>
+</dd>
+
+<dt><span class="tag est">оценка</span></dt>
+<dd>Авторское допущение там, где данных недостаточно. Источник даёт только часть диапазона или формулировку, которую нельзя взять буквально.
+<span class="how">Как получен: например, взвешенное среднее по каналам Skyeng — это оценка, а не прямой замер.</span>
+</dd>
+
+<dt><span class="tag rec">реконструкция</span></dt>
+<dd>Обратный пересчёт: знаем итоговую метрику и одну из компонент, вторую вычисляем делением.
+<span class="how">Как получен: например, CAC = CPL ÷ CR. Зная CPL и CR, получаем CAC без прямого замера.</span>
+</dd>
+
+</dl>
+</div>
+
+<h2 id="data">3. Исходные данные: 8 кейсов</h2>
+
+<p>Базовая таблица — первичные данные из источников. CPL, CAC и CR считаются от бюджета, лидов и продаж. AOV берётся из кейса как есть.</p>
+
+<table>
+<thead><tr><th>Кейс</th><th class="num">Бюджет, ₽</th><th class="num">Лиды</th><th class="num">Продажи</th><th class="num">AOV, ₽</th></tr></thead>
+<tbody>
+<tr><td>ratingruneta · Академия психологии</td><td class="num">199 835</td><td class="num">85</td><td class="num">20</td><td class="num">91 905</td></tr>
+<tr><td>YAGLA · workspace.ru (детская IT-школа)</td><td class="num">102 340</td><td class="num">170</td><td class="num">14</td><td class="num">61 905</td></tr>
+<tr><td>4tka · Excel</td><td class="num">480 000</td><td class="num">542</td><td class="num">110</td><td class="num">18 500</td></tr>
+<tr><td>4tka · SQL</td><td class="num">1 200 000</td><td class="num">942</td><td class="num">113</td><td class="num">45 000</td></tr>
+<tr><td>4tka · Интернет-маркетинг</td><td class="num">390 000</td><td class="num">583</td><td class="num">127</td><td class="num">20 500</td></tr>
+<tr><td>4tka · UX/UI</td><td class="num">750 000</td><td class="num">921</td><td class="num">156</td><td class="num">68 000</td></tr>
+<tr><td>4tka · Data Science</td><td class="num">503 400</td><td class="num">287</td><td class="num">83</td><td class="num">37 000</td></tr>
+<tr><td>Skyeng (платные каналы, взвеш.)</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">30 823</td></tr>
+</tbody>
+</table>
+
+<p class="note">Для Skyeng первичные данные по бюджету и лидам в статье не приведены — есть только взвешенные средние: CPL ≈ 650 ₽, CR ≈ 17,15 %, CAC ≈ 3 790 ₽, AOV ≈ 30 823 ₽.</p>
+<p class="note">Для YAGLA бюджет не указан в источнике напрямую: он восстановлен как 170 лидов × 602 ₽ = 102 340 ₽. Это <span class="tag der">производная</span> от заявленного CPL, поэтому CPL и CAC по этому кейсу совпадают с заявленными.</p>
+
+<h2 id="cpl">4. CPL</h2>
+
+<div class="box">
+<h4>Откуда</h4>
+<p>8 кейсов, CPL пересчитан как <code>бюджет ÷ лиды</code> (<span class="tag der">производная</span>). Для Skyeng — взвешенное среднее из научной статьи (<span class="tag est">оценка</span>).</p>
+</div>
+
+<div class="box">
+<h4>Как считаем</h4>
+<p>Все значения ранжируются от меньшего к большему. Пессимистично — максимум (дороже), оптимистично — минимум (дешевле), медиана — центральное значение.</p>
+</div>
+
+<div class="box">
+<h4>Почему такая медиана</h4>
+<p>Медиана устойчивее среднего арифметического к выбросам. Одно значение (ratingruneta, 2 351 ₽) сильно выше остальных; медиана остаётся в коридоре типичных кейсов.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Значения по 8 кейсам, ₽</span><br>
+602 · 650 · 669 · 814 · 886 · 1 274 · 1 754 · 2 351
+</div>
+
+<table>
+<thead><tr><th>Сценарий</th><th class="num">Значение</th><th>Кейс / источник</th></tr></thead>
+<tbody>
+<tr><td>Пессим.</td><td class="num">2 351 ₽</td><td>ratingruneta</td></tr>
+<tr><td>Оптим.</td><td class="num">602 ₽</td><td>YAGLA</td></tr>
+<tr><td>Медиана</td><td class="num">850 ₽</td><td>среднее 814 и 886</td></tr>
+</tbody>
+</table>
+
+<h2 id="cac">5. CAC</h2>
+
+<div class="box">
+<h4>Откуда</h4>
+<p>CAC пересчитан как <code>бюджет ÷ продажи</code> (<span class="tag der">производная</span>). Для Skyeng — взвешенное среднее из статьи (<span class="tag est">оценка</span>).</p>
+</div>
+
+<div class="box">
+<h4>Как считаем</h4>
+<p>Аналогично CPL: ранжирование, крайние точки — пессимистично/оптимистично, медиана — центр.</p>
+</div>
+
+<div class="box">
+<h4>Почему такая медиана</h4>
+<p>Два верхних значения (SQL 10 619 ₽ и ratingruneta 9 992 ₽) сильно выбиваются — это дорогие продукты с длинным циклом. Медиана остаётся в коридоре типичных кейсов.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Значения по 8 кейсам, ₽</span><br>
+3 071 · 3 790 · 4 364 · 4 808 · 6 065 · 7 310 · 9 992 · 10 619
+</div>
+
+<table>
+<thead><tr><th>Сценарий</th><th class="num">Значение</th><th>Кейс / источник</th></tr></thead>
+<tbody>
+<tr><td>Пессим.</td><td class="num">10 619 ₽</td><td>SQL</td></tr>
+<tr><td>Оптим.</td><td class="num">3 071 ₽</td><td>Интернет-маркетинг</td></tr>
+<tr><td>Медиана</td><td class="num">5 437 ₽</td><td>среднее 4 808 и 6 065</td></tr>
+</tbody>
+</table>
+
+<h2 id="cr">6. CR лид → оплата</h2>
+
+<div class="box">
+<h4>Откуда</h4>
+<p>CR пересчитан как <code>продажи ÷ лиды</code> (<span class="tag der">производная</span>). Для Skyeng — взвешенное среднее из статьи (<span class="tag est">оценка</span>).</p>
+</div>
+
+<div class="box">
+<h4>Как считаем</h4>
+<p>Ранжирование по возрастанию. Пессимистично — минимум (ниже конверсия), оптимистично — максимум.</p>
+</div>
+
+<div class="box">
+<h4>Почему такая медиана</h4>
+<p>Разброс большой (8–29 %). Три кейса из восьми — в коридоре 16–18 %. CR распределён равномернее, чем CPL или CAC, поэтому медиана близка к центру.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Значения по 8 кейсам, %</span><br>
+8,24 · 12,00 · 16,94 · 17,15 · 20,30 · 21,78 · 23,53 · 28,92
+</div>
+
+<table>
+<thead><tr><th>Сценарий</th><th class="num">Значение</th><th>Кейс / источник</th></tr></thead>
+<tbody>
+<tr><td>Пессим.</td><td class="num">8,24 %</td><td>YAGLA (детская IT-школа)</td></tr>
+<tr><td>Оптим.</td><td class="num">28,92 %</td><td>Data Science</td></tr>
+<tr><td>Медиана</td><td class="num">18,73 %</td><td>среднее 17,15 и 20,30</td></tr>
+</tbody>
+</table>
+
+<p class="note">Низкий CR у YAGLA объясняется спецификой детской IT-школы: длинная воронка (заявка → пробное занятие → оплата), решение принимается родителями после пробного.</p>
+
+<h2 id="aov">7. AOV</h2>
+
+<div class="box">
+<h4>Откуда</h4>
+<p>AOV — заявленный средний чек кейса (<span class="tag src">замер</span>). Не пересчитывается.</p>
+</div>
+
+<div class="box">
+<h4>Как считаем</h4>
+<p>Ранжирование. Пессимистично — минимум (дешёвый продукт), оптимистично — максимум (дорогой продукт).</p>
+</div>
+
+<div class="box">
+<h4>Почему такая медиана</h4>
+<p>В данных два кластера: массовые курсы (18 500–30 823 ₽) и дорогие ниши (37 000–91 905 ₽). Медиана 41 000 ₽ — на границе между кластерами.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Значения по 8 кейсам, ₽</span><br>
+18 500 · 20 500 · 30 823 · 37 000 · 45 000 · 61 905 · 68 000 · 91 905
+</div>
+
+<table>
+<thead><tr><th>Сценарий</th><th class="num">Значение</th><th>Кейс / источник</th></tr></thead>
+<tbody>
+<tr><td>Пессим.</td><td class="num">18 500 ₽</td><td>Excel</td></tr>
+<tr><td>Оптим.</td><td class="num">91 905 ₽</td><td>ratingruneta</td></tr>
+<tr><td>Медиана</td><td class="num">41 000 ₽</td><td>среднее 37 000 и 45 000</td></tr>
+</tbody>
+</table>
+
+<h2 id="mult">8. Мультипликатор CAC/CPL</h2>
+
+<div class="box">
+<h4>Откуда</h4>
+<p>Мультипликатор — производная от CR: <code>CAC ÷ CPL = 1 ÷ CR</code>. Считается из CAC и CPL (<span class="tag der">производная</span>).</p>
+</div>
+
+<div class="box">
+<h4>Как считаем</h4>
+<p>Значения по 8 кейсам. Пессимистично — максимум (дороже клиент), оптимистично — минимум.</p>
+</div>
+
+<div class="box">
+<h4>Почему такая медиана</h4>
+<p>Мультипликатор — обратная величина CR. Чем выше CR, тем ниже мультипликатор. Значения выше 8 — там, где CPL низкий, а CAC высокий (YAGLA 12,14; SQL 8,34). Это значит: дешёвый лид не гарантирует дешёвого клиента.</p>
+</div>
+
+<div class="formula">
+<span class="lbl">Значения по 8 кейсам</span><br>
+3,46 · 4,25 · 4,59 · 4,93 · 5,83 · 5,91 · 8,34 · 12,14
+</div>
+
+<table>
+<thead><tr><th>Сценарий</th><th class="num">Значение</th><th>Кейс / источник</th></tr></thead>
+<tbody>
+<tr><td>Пессим.</td><td class="num">12,14</td><td>YAGLA</td></tr>
+<tr><td>Оптим.</td><td class="num">3,46</td><td>Data Science</td></tr>
+<tr><td>Медиана</td><td class="num">5,38</td><td>среднее 4,93 и 5,83</td></tr>
+</tbody>
+</table>
+
+<h2 id="skyeng">9. Каналы Skyeng</h2>
+
+<p>Разбивка по каналам привлечения, конверсии в платящего и CPL по данным научной статьи (Тхамокова С. М., Варитлова А. С., 2025).</p>
+
+<table>
+<thead><tr><th>Канал</th><th class="num">Доля лидов</th><th class="num">Конверсия в платящего</th><th class="num">CPL, ₽</th></tr></thead>
+<tbody>
+<tr><td>Виральный YouTube</td><td class="num">35 %</td><td class="num">22–25 %</td><td class="num">300–500</td></tr>
+<tr><td>Таргет в соцсетях</td><td class="num">25 %</td><td class="num">15–18 %</td><td class="num">600–900</td></tr>
+<tr><td>SEO + блоги</td><td class="num">20 %</td><td class="num">12–15 %</td><td class="num">400–700</td></tr>
+<tr><td>Партнёрские программы</td><td class="num">15 %</td><td class="num">10–12 %</td><td class="num">800–1 200</td></tr>
+<tr><td>Контекстная реклама</td><td class="num">5 %</td><td class="num">8–10 %</td><td class="num">1 000–1 500</td></tr>
+</tbody>
+</table>
+
+<div class="formula">
+<span class="lbl">Взвешенное среднее по всем каналам</span><br>
+CPL ≈ 650 ₽ <span class="tag est">оценка</span><br>
+CR ≈ 17,15 % <span class="tag est">оценка</span><br>
+CAC ≈ 3 790 ₽ <span class="tag est">оценка</span><br>
+AOV ≈ 30 823 ₽ <span class="tag src">замер</span>
+</div>
+
+<div class="callout">
+<b>Про интерпретацию.</b> Данные Skyeng — по каналам привлечения, включая виральный YouTube. Виральный YouTube — не платный канал, но в научной статье он учтён. Если исключить YouTube и считать только платные и контролируемые каналы (таргет, SEO, партнёрки, контекст), взвешенное среднее даст CPL ≈ 785 ₽, CR ≈ 13,73 %, CAC ≈ 5 715 ₽. В сводной таблице используется полный набор каналов, как в источнике.
+</div>
+
+<h2 id="conclusions">10. Выводы</h2>
+
+<div class="conclusion">
+<p><strong>CPL.</strong> Медиана 850 ₽, диапазон 602–2 351 ₽. Массовые ниши (Excel, Интернет-маркетинг, UX/UI, DS, Skyeng) держатся в коридоре 602–1 274 ₽. Дорогой трафик — ratingruneta (2 351 ₽).</p>
+</div>
+
+<div class="conclusion">
+<p><strong>CAC.</strong> Медиана 5 437 ₽, диапазон 3 071–10 619 ₽. Самые низкие CAC — у курсов с чеком 20–60k (Интернет-маркетинг, Skyeng, Excel, UX/UI: 3 071–4 808 ₽). Самые высокие — у дорогих продуктов с длинным циклом (SQL 10 619 ₽, ratingruneta 9 992 ₽).</p>
+</div>
+
+<div class="conclusion">
+<p><strong>CR лид → оплата.</strong> Медиана 18,73 %, диапазон 8,24–28,92 %. Низкий CR у YAGLA (8,24 %) объясняется длинной воронкой детской IT-школы. Кейсы с CR 20–29 % — продукты для взрослых с быстрым решением о покупке.</p>
+</div>
+
+<div class="conclusion">
+<p><strong>AOV.</strong> Медиана 41 000 ₽. В данных два кластера: массовые курсы (Excel 18 500, Интернет-маркетинг 20 500, Skyeng 30 823) и дорогие ниши (Data Science 37 000, SQL 45 000, YAGLA 61 905, UX/UI 68 000, ratingruneta 91 905).</p>
+</div>
+
+<div class="conclusion">
+<p><strong>Мультипликатор CAC/CPL.</strong> Медиана 5,38, диапазон 3,46–12,14. Значения выше 8 — там, где CPL низкий, а CAC высокий (YAGLA 602 / 7 310 = 12,14; SQL 1 274 / 10 619 = 8,34). Дешёвый лид не гарантирует дешёвого клиента.</p>
+</div>
+
+<div class="conclusion">
+<p><strong>Каналы Skyeng.</strong> Виральный YouTube — 35 % лидов, конверсия 22–25 %, CPL 300–500 ₽. Таргет — 25 % лидов, конверсия 15–18 %, CPL 600–900 ₽. SEO — 20 % лидов, конверсия 12–15 %, CPL 400–700 ₽. Партнёрки и контекст вместе — 20 % лидов с самой низкой конверсией (8–12 %) и самым высоким CPL (800–1 500 ₽).</p>
+</div>
+
+<h2 id="limits">11. Ограничения</h2>
+
+<ul>
+<li><b>CPL, CAC и CR — производные.</b> Прямых замеров этих метрик в кейсах нет: они пересчитаны из бюджета, лидов и продаж. Если исходные данные содержат неточность, метрика её наследует.</li>
+<li><b>AOV — замер, но не всегда средний по всем продажам.</b> В кейсе Excel выручка включает и физлиц, и корпоративные контракты, а AOV 18 500 ₽, вероятно, относится только к физлицам. Это ограничение самого кейса.</li>
+<li><b>Кейс YAGLA (детская IT-школа).</b> Источник — блог yagla.ru. Отдельный PDF с первичными данными не приложен. В сводке используются заявленные метрики: 170 лидов, CPL 602 ₽, 14 продаж, AOV 61 905 ₽. <span class="tag src">замер</span></li>
+<li><b>ratingruneta: два месяца, разные метрики.</b> В кейсе приведены «прошлый месяц» и «факт месяца». В сводке используется факт месяца: CPL 2 351 ₽, CR 23,53 %, CAC 9 992 ₽, AOV 91 905 ₽. Усреднение двух месяцев дало бы другие цифры. <span class="tag est">оценка</span></li>
+<li><b>CR лид → оплата зависит от определения «лида».</b> В Excel «лид» — заявка на бесплатный урок; в SQL и DS — регистрация на вебинар; в YAGLA — обращение родителя. Определения разные, поэтому CR между кейсами сопоставим лишь условно.</li>
+<li><b>Медиана, а не среднее арифметическое.</b> Из-за малой выборки (8 кейсов) и двух выбросов (ratingruneta по CPL и AOV, SQL по CAC) медиана устойчивее. Разброс показывает пара «пессим.–оптим.».</li>
+<li><b>Каналы Skyeng — разные каналы, а не один продукт.</b> Взвешенное среднее по каналам нельзя напрямую сравнивать с CAC отдельного кейса: Skyeng — крупная школа с экосистемой, а кейсы 4tka — отдельные проекты.</li>
+<li><b>Данные Skyeng — по научной статье 2025 года.</b> Первичные данные (бюджет, лиды, продажи) в статье не приведены, есть только агрегаты. Проверить их независимо нельзя.</li>
+<li><b>Отраслевая специфика.</b> Все кейсы — онлайн-курсы, но ниши разные (психология, детская IT-школа, Excel, SQL, интернет-маркетинг, UX/UI, Data Science). Метрики сопоставимы между собой лишь на уровне порядка величин.</li>
+</ul>
+
+<h2 id="sources">12. Источники</h2>
+
+<table>
+<thead><tr><th>Источник</th><th>Что взято</th></tr></thead>
+<tbody>
+<tr>
+<td><b>ratingruneta · Академия современной психологии</b><br><a href="https://ratingruneta.ru/cases/case-15780/">ratingruneta.ru/cases/case-15780</a></td>
+<td>Факт месяца: бюджет 199 835 ₽, 85 заявок, 20 продаж, средний чек 91 905 ₽, ДРР 16 %. Прошлый месяц (для контекста): бюджет 313 352 ₽, 70 заявок, 14 продаж, средний чек 78 640 ₽, ДРР 28 %.</td>
+</tr>
+<tr>
+<td><b>YAGLA · workspace.ru (детская IT-школа)</b><br><a href="https://yagla.ru/blog/targetirovannaja-reklama/proryv-v-lidogeneracii-istoriya-o-tom-kak-detskaya-it-shkola-poluchila-170-zayavok-iz-vk-po-602-rublya--2507u98012/">yagla.ru/blog</a></td>
+<td>170 заявок, CPL 602 ₽, 14 продаж, AOV 61 905 ₽, CR 8,24 %, CAC 7 310 ₽, множитель CAC/CPL 12,14.</td>
+</tr>
+<tr>
+<td><b>4tka · Excel</b><br><a href="https://t4ka.ru/keys-kursy-excel">t4ka.ru/keys-kursy-excel</a></td>
+<td>Бюджет 480 000 ₽, 542 заявки, 293 пришли на пробный урок (54 %), 110 продаж (102 физлица + 8 корпоративных), ROMI 785 %. AOV 18 500 ₽ (по физлицам).</td>
+</tr>
+<tr>
+<td><b>4tka · SQL</b><br><a href="https://t4ka.ru/keys-sql-kursy">t4ka.ru/keys-sql-kursy</a></td>
+<td>Бюджет 1 200 000 ₽, 942 лида, 113 продаж, средний чек 45 000 ₽, ROMI 323 %.</td>
+</tr>
+<tr>
+<td><b>4tka · Интернет-маркетинг</b><br><a href="https://t4ka.ru/keys-kursy-internet-marketologa">t4ka.ru/keys-kursy-internet-marketologa</a></td>
+<td>Бюджет 390 000 ₽, 583 заявки, 127 продаж, средний чек 20 500 ₽, ROMI 567 %.</td>
+</tr>
+<tr>
+<td><b>4tka · UX/UI</b><br><a href="https://t4ka.ru/keys-reklama-kursy-ux-ui-dizajna">t4ka.ru/keys-reklama-kursy-ux-ui-dizajna</a></td>
+<td>Бюджет 750 000 ₽, 921 заявка, 156 продаж, средний чек 68 000 ₽, ROMI 1 314 %.</td>
+</tr>
+<tr>
+<td><b>4tka · Data Science</b><br><a href="https://t4ka.ru/keys-kursy-data-science">t4ka.ru/keys-kursy-data-science</a></td>
+<td>Бюджет 503 400 ₽, 287 заявок, 83 продажи, средний чек 37 000 ₽, ROMI 512 %.</td>
+</tr>
+<tr>
+<td><b>Skyeng · научная статья</b><br><a href="https://cyberleninka.ru/article/n/analiz-osobennostey-organizatsii-reklamnoy-deyatelnosti-onlayn-shkoly-skyeng-dlya-prodvizheniya-na-rynke/pdf">cyberleninka.ru</a><br>Тхамокова С. М., Варитлова А. С., 2025</td>
+<td>Каналы привлечения, конверсии в платящего, CPL, AOV. Взвешенное среднее: CPL ≈ 650 ₽, CR ≈ 17,15 %, CAC ≈ 3 790 ₽, AOV ≈ 30 823 ₽.</td>
+</tr>
+<tr>
+<td><b>Скриншот «Ссылки на метрики b2c»</b></td>
+<td>Визуальная сверка всех 8 кейсов: ссылки, ключевые цифры, ROMI. Использован для подтверждения первичных данных.</td>
+</tr>
+<tr>
+<td><b>sostav.ru</b><br><a href="https://www.sostav.ru/blogs/280961/91844">sostav.ru/blogs/280961/91844</a></td>
+<td>Норма LTV/CAC 4:1 для EdTech.</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Card Manager: данные в восьми представлениях — кейс Константина Усанова</title>
+<meta name="description" content="Local-first инструмент для типизированных карточек: одна структура данных и восемь способов на неё посмотреть." />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="theme-color" content="#f7f6f2" />
+<meta property="og:title" content="Card Manager: данные в восьми представлениях — кейс Константина Усанова" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111014'/%3E%3Ctext x='50' y='68' font-family='Montserrat,Arial' font-size='50' font-weight='600' fill='%23f7f6f2' text-anchor='middle'%3E%D0%9A%D0%A3%3C/text%3E%3C/svg%3E" />
+</head>
+<body class="case-page">
+<a class="skip" href="#caseRoot">Перейти к содержанию</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="docbar" id="docbar">
+  <div class="docbar__inner">
+    <a class="docbar__back" href="index.html#cases"><span>←</span><span>Все кейсы</span></a>
+    <span class="docbar__title">Card Manager</span>
+    <nav class="docbar__toc" id="docToc" aria-label="Содержание кейса"><a href="#s1" class="docbar__link" data-toc="1"><b>01</b><span>Задача</span></a><a href="#s2" class="docbar__link" data-toc="2"><b>02</b><span>Роль</span></a><a href="#s3" class="docbar__link" data-toc="3"><b>03</b><span>Продукт</span></a><a href="#s4" class="docbar__link" data-toc="4"><b>04</b><span>Решения</span></a><a href="#s5" class="docbar__link" data-toc="5"><b>05</b><span>Результат</span></a></nav>
+    <span class="docbar__count"><b id="tocNow">01</b> / 05</span>
+  </div>
+  <div class="docbar__progress"><i id="progressBar"></i></div>
+</header>
+
+<main id="caseRoot">
+  <header class="case-hero container">
+    <p class="eyebrow">Продукт · веб-приложение · 2025 — сейчас</p>
+    <h1 class="case-hero__title">Card Manager: данные в восьми представлениях</h1>
+    <div class="case-hero__row">
+      <p class="case-hero__lead">Исследовательские заметки теряют структуру, когда их раскладывают одновременно по статусам, сегментам и связям. Card Manager даёт одной карточке тип и показывает её списком, канбаном, матрицей, графом и на холсте.</p>
+      <dl class="case-hero__meta">
+        <div><dt>Роль</dt><dd>Продукт и разработка</dd></div>
+        <div><dt>Тип</dt><dd>Local-first · веб-приложение</dd></div>
+        <div><dt>Год</dt><dd>2025 — сейчас</dd></div>
+      </dl>
+    </div>
+    <div class="projlinks"><a class="projlink projlink--main" href="https://tinomakesdev.github.io/cardManager/" target="_blank" rel="noopener"><span>Открыть демо</span><i>↗</i></a></div>
+  </header>
+
+  <div class="case-cover container"><img src="assets/img/case-cardapp.jpg" alt="Главный экран Card Manager: карточки, фильтры и представления" /></div>
+
+  <section class="deck container" aria-label="История кейса"><article class="slide" id="s1" data-slide="1">
+  <div class="slide__main">
+    <p class="slide__kicker">01 · Задача</p>
+    <h2 class="slide__title">Задача: одна карточка — много видов</h2>
+    <p class="slide__lead">Когда карточек больше тридцати, восстановить картину сложнее, чем собрать её заново: гипотезы в документах, статусы в таблице, связи в голове.</p>
+    <ul class="slide__list"><li>Облачные инструменты требуют подписки, подключения и доверия к чужому серверу.</li><li>Гибкие документы не считают, таблицы не показывают связи, research-инструменты дороги.</li><li>Гипотеза: если один раз описать тип карточки, с ним можно работать в любом представлении без ручной синхронизации.</li></ul>
+    <div class="metrics"><div class="metric"><b>8</b><span>представлений</span></div><div class="metric"><b>14</b><span>итераций</span></div><div class="metric"><b>2</b><span>версии: solo и multi</span></div></div>
+  </div>
+  
+</article>
+<article class="slide" id="s2" data-slide="2">
+  <div class="slide__main">
+    <p class="slide__kicker">02 · Роль</p>
+    <h2 class="slide__title">Роль: продукт и разработка в одном лице</h2>
+    <p class="slide__lead">Сам формулировал проблему, приоритизировал функции, проектировал интерфейс, писал код, тестировал сценарии и готовил упаковку.</p>
+    <ul class="slide__list"><li>Отвечал за модель данных и синхронизацию, а не только за экраны.</li><li>Проверка шла через собственное использование и ручное тестирование сборок — формального исследования не было.</li><li>Это ограничение зафиксировано в кейсе: метрик, которых не было, здесь нет.</li></ul>
+    <div class="metrics"><div class="metric"><b>1</b><span>человек в команде</span></div><div class="metric"><b>0</b><span>выдуманных метрик</span></div></div>
+  </div>
+  
+</article>
+<article class="slide" id="s3" data-slide="3">
+  <div class="slide__main">
+    <p class="slide__kicker">03 · Продукт</p>
+    <h2 class="slide__title">Восемь представлений одной структуры</h2>
+    <p class="slide__lead">Пользователь один раз описывает тип и свойства, а дальше смотрит те же данные так, как удобно под задачу.</p>
+    <ul class="slide__list"><li>Список, Kanban, Board, Groups, Matrix, Dashboard, Canvas и таблица.</li><li>Фильтры, поиск, виртуализация списка и экспорт работают поверх одной модели.</li><li>Сложной частью оказалась не разработка экранов, а согласованность состояния между представлениями.</li></ul>
+    <div class="metrics"><div class="metric"><b>8</b><span>представлений</span></div><div class="metric"><b>1</b><span>модель данных</span></div></div>
+  </div>
+  
+</article>
+<article class="slide" id="s4" data-slide="4">
+  <div class="slide__main">
+    <p class="slide__kicker">04 · Решения</p>
+    <h2 class="slide__title">Решения: local-first и честный экспорт</h2>
+    <p class="slide__lead">Solo-версия работает в браузере на IndexedDB, multi — на серверной SQLite. Данные можно забрать в читаемом виде.</p>
+    <ul class="slide__list"><li>Local-first: нулевая стоимость хостинга, мгновенный отклик и понятная приватность; плата — привязка к браузеру.</li><li>Server-authoritative для команд: сервер — источник истины, браузерный кэш — аварийная копия.</li><li>Экспорт в Markdown с frontmatter, JSON для бэкапа и CSV для таблиц: пользователь может уйти, забрав данные.</li></ul>
+    <div class="metrics"><div class="metric"><b>IndexedDB</b><span>solo</span></div><div class="metric"><b>SQLite</b><span>multi</span></div><div class="metric"><b>3</b><span>формата экспорта</span></div></div>
+  </div>
+  
+</article>
+<article class="slide" id="s5" data-slide="5">
+  <div class="slide__main">
+    <p class="slide__kicker">05 · Результат</p>
+    <h2 class="slide__title">Результат: работающий инструмент, а не концепт</h2>
+    <p class="slide__lead">Продукт доведён до рабочей сборки и публикации. Это кейс про то, как один человек доводит сложный инструмент от идеи до продукта.</p>
+    <ul class="slide__list"><li>Две версии — бесплатная solo и коммерческая multi для небольших команд.</li><li>Офлайн-лицензирование, резервные копии, восстановление и документация.</li><li>Главный вывод: в таких продуктах выигрывает не количество экранов, а предсказуемость данных.</li></ul>
+    <div class="metrics"><div class="metric"><b>v1</b><span>рабочая сборка</span></div><div class="metric"><b>solo + multi</b><span>две версии</span></div></div>
+  </div>
+  
+</article></section>
+
+  <section class="shots container" aria-label="Экраны проекта">
+  <header class="shots__head"><p class="eyebrow" data-reveal>Экраны</p><h2 class="h2" data-reveal>Как это выглядит<span class="accent">.</span></h2></header>
+  <div class="shots__grid"><figure class="shot" data-reveal><button type="button" class="shot__btn" data-zoom="assets/img/screens/card-cards.jpg" data-alt="Canvas: карточки и связи на свободном холсте." aria-label="Открыть изображение"><img src="assets/img/screens/card-cards.jpg" alt="Canvas: карточки и связи на свободном холсте." loading="lazy" /><span class="shot__zoom">Открыть ⤢</span></button><figcaption>Canvas: карточки и связи на свободном холсте.</figcaption></figure><figure class="shot" data-reveal><button type="button" class="shot__btn" data-zoom="assets/img/screens/card-kanban.jpg" data-alt="Kanban: статусы и работа с потоком задач." aria-label="Открыть изображение"><img src="assets/img/screens/card-kanban.jpg" alt="Kanban: статусы и работа с потоком задач." loading="lazy" /><span class="shot__zoom">Открыть ⤢</span></button><figcaption>Kanban: статусы и работа с потоком задач.</figcaption></figure><figure class="shot" data-reveal><button type="button" class="shot__btn" data-zoom="assets/img/screens/card-matrix.jpg" data-alt="Матрица: приоритеты по двум осям." aria-label="Открыть изображение"><img src="assets/img/screens/card-matrix.jpg" alt="Матрица: приоритеты по двум осям." loading="lazy" /><span class="shot__zoom">Открыть ⤢</span></button><figcaption>Матрица: приоритеты по двум осям.</figcaption></figure><figure class="shot" data-reveal><button type="button" class="shot__btn" data-zoom="assets/img/screens/card-settings.jpg" data-alt="Настройки: типы карточек и свойства." aria-label="Открыть изображение"><img src="assets/img/screens/card-settings.jpg" alt="Настройки: типы карточек и свойства." loading="lazy" /><span class="shot__zoom">Открыть ⤢</span></button><figcaption>Настройки: типы карточек и свойства.</figcaption></figure></div>
+</section>
+
+  <section class="case-out container">
+    <div class="case-out__grid">
+      <div><p class="eyebrow">Инструменты</p><ul class="tags"><li>React</li><li>IndexedDB</li><li>SQLite</li><li>WebSocket</li><li>Markdown / YAML</li></ul></div>
+      <div><p class="eyebrow">Что дальше</p><p class="case-out__text">Следующий шаг — проверить решения на реальных пользователях и зафиксировать, что изменилось.</p></div>
+    </div>
+  </section>
+
+  <section class="case-next">
+    <div class="container case-next__inner">
+      <span class="case-next__label">Следующий кейс</span>
+      <a class="case-next__link" href="case-memory-calendar.html"><span>Memory Calendar</span><span>→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container footer__inner"><a href="index.html" class="footer__top">← На главную</a><span>Product Manager</span><span>© 2026 Константин Усанов</span></div></footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="Источник">
+    <header class="drawer__head">
+      <div><span class="drawer__label">Источник</span><b id="drawerTitle">Документ</b></div>
+      <div class="drawer__actions"><a id="drawerOpen" href="#" target="_blank" rel="noopener">Открыть отдельно ↗</a><button type="button" id="drawerClose" aria-label="Закрыть источник">Закрыть ✕</button></div>
+    </header>
+    <iframe id="drawerFrame" title="Документ-источник"></iframe>
+  </aside>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения" aria-hidden="true"><button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">Закрыть <span>✕</span></button><img class="lightbox__img" id="lightboxImg" alt="" /><span class="lightbox__hint">ESC — закрыть</span></div>
+<div class="transition" id="transition" aria-hidden="true"><div class="transition__inner"><span class="transition__brand">УСАНОВ</span><span class="transition__line"><i></i></span></div></div>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Валидация: цитаты и сигналы спроса</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --ink:#1a1a1a; --ink-2:#4a4a4a; --ink-3:#8a8a8a;
+  --line:#ececec; --bg:#ffffff; --bg-soft:#f7f7f7;
+  --accent:#1F3A5F; --accent-soft:#eef3f9;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{font-family:'Montserrat',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:14.5px;line-height:1.65;font-weight:400;-webkit-font-smoothing:antialiased}
+.wrap{max-width:840px;margin:64px auto;padding:0 28px}
+h1{font-size:29px;font-weight:700;letter-spacing:-0.02em;margin:0 0 14px}
+.lead{color:var(--ink-2);font-size:15px;line-height:1.55;margin:0 0 32px}
+h2{font-size:18px;font-weight:600;margin:44px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:14.5px;font-weight:600;margin:26px 0 10px;color:var(--ink-2)}
+p{margin:10px 0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid #c9d4e3;word-break:break-all}
+a:hover{border-bottom-color:var(--accent)}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:12.5px}
+th{text-align:left;padding:10px 8px;border-bottom:2px solid var(--ink);
+  font-weight:600;font-size:12px;letter-spacing:0.02em}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.num{font-family:'JetBrains Mono',monospace;font-weight:500;white-space:nowrap;font-size:12px}
+.up{color:#2A6B3A;font-weight:600}
+.down{color:#8A3A3A;font-weight:600}
+.flat{color:#8A8A8A;font-weight:600}
+.conclusion{background:var(--accent-soft);border-radius:4px;padding:16px 20px;margin:18px 0;font-size:13.5px}
+.conclusion strong{color:var(--accent);font-weight:600}
+.callout{border-left:3px solid var(--ink);padding:6px 16px;margin:16px 0;color:var(--ink-2);font-size:13.5px}
+blockquote{margin:18px 0;padding:14px 22px;background:var(--bg-soft);
+  border-left:3px solid var(--accent);border-radius:0 4px 4px 0;
+  font-size:14px;line-height:1.6;color:var(--ink)}
+blockquote p{margin:0 0 8px}
+blockquote p:last-of-type{margin-bottom:0}
+blockquote .src{display:block;margin-top:10px;font-size:11.5px;color:var(--ink-3);
+  font-family:'Montserrat',sans-serif}
+blockquote .src a{color:var(--ink-3);border-bottom-color:#d8d8d8}
+.note{color:var(--ink-3);font-size:12px;margin:6px 0}
+ul{margin:10px 0;padding-left:22px}
+li{margin:4px 0}
+.season{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:16px 0}
+.season > div{background:var(--bg-soft);padding:12px 14px;border-radius:4px}
+.season h4{margin:0 0 6px;font-size:12.5px;font-weight:600;color:var(--accent);letter-spacing:0.02em}
+.season ul{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2)}
+@media (max-width:640px){ .season{grid-template-columns:1fr} }
+</style>
+<style id="site-skin">
+:root{--ink:#111014;--ink-2:#3b3942;--ink-3:#797680;--line:rgba(17,16,20,.13);--line-2:rgba(17,16,20,.07);--bg:#f7f6f2;--bg-soft:#fffefa;--accent:#4334ff;--accent-soft:#eae7ff}
+html{scroll-behavior:smooth;scroll-padding-top:170px;-webkit-text-size-adjust:100%}
+body{background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important;font-family:"Montserrat",system-ui,sans-serif!important;line-height:1.7!important}
+.wrap{max-width:980px!important;margin:0 auto!important;padding:172px 28px 70px!important}
+h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-.045em!important;font-weight:600!important;color:var(--ink)!important;margin-bottom:18px!important}
+h2{font-size:22px!important;line-height:1.25!important;letter-spacing:-.02em!important;color:var(--ink)!important;border-color:var(--line)!important;margin-top:42px!important}
+h3{color:var(--ink-soft)!important;font-size:15px!important}
+p,li,td,th{color:var(--ink-soft)}
+a{color:var(--accent)!important;border-bottom-color:rgba(67,52,255,.3)!important}
+a:hover{border-bottom-color:var(--accent)!important}
+table{font-size:13px!important}
+th{border-bottom:2px solid var(--ink)!important;color:var(--ink)!important}
+td{border-bottom:1px solid var(--line)!important}
+.formula,.toc,.conclusion{background:var(--bg-soft)!important}
+.conclusion strong{color:var(--accent)!important}
+.callout{border-left-color:var(--accent)!important}
+small,.src,.note{color:var(--ink-3)!important}
+.docnav{position:sticky;top:0;z-index:90;background:rgba(247,246,242,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.docnav__in{max-width:980px;margin:auto;padding:0 28px;height:54px;display:flex;align-items:center;gap:18px}
+.docnav__back{font-size:12px!important;color:var(--muted)!important;border:0!important;white-space:nowrap}
+.docnav__back:hover{color:var(--accent)!important}
+.docnav__title{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docnav__toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:980px;margin:auto;padding:0 28px 10px;scroll-behavior:smooth}
+.docnav__toc::-webkit-scrollbar{display:none}
+.docnav__toc a{font-size:10.5px;border:1px solid var(--line)!important;border-radius:999px;padding:5px 7px;white-space:nowrap;color:var(--ink-soft)!important;transition:background .3s,color .3s}
+.docnav__toc a:hover{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)!important}
+@media(min-width:861px){.docnav__toc{flex-wrap:wrap;row-gap:6px;padding-bottom:10px}}
+.docnav__bar{display:block;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.docnav.is-current a[data-hit]{background:var(--accent);color:#fff!important;border-color:var(--accent)!important}
+@media(max-width:860px){.wrap{padding:110px 18px 50px!important}.docnav__in,.docnav__toc{padding-left:18px;padding-right:18px}.docnav__title{font-size:12px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.docnav__bar');
+  var nav=document.querySelector('.docnav');
+  var hits=Array.prototype.slice.call(document.querySelectorAll('[data-hit]'));
+  function update(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+    var best=null;
+    hits.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<180)best=a;});
+    if(nav){hits.forEach(function(a){a.classList.remove('is-current')});if(best)best.classList.add('is-current')}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+});
+</script>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+</head>
+<body>
+<header class="docnav"><div class="docnav__in"><a class="docnav__back" href="index.html">← Карта проекта</a><span class="docnav__title">Валидация: цитаты и сигналы спроса</span></div><nav class="docnav__toc" aria-label="Оглавление документа"><a href="#sec-1" data-hit>1. Цитаты авторов (RU)</a><a href="#sec-2" data-hit>2. Цитаты авторов (Global)</a><a href="#sec-3" data-hit>3. Сигналы спроса: Яндекс.Вордстат</a><a href="#sec-4" data-hit>4. Сигналы спроса: Kwork и Avito</a><a href="#sec-5" data-hit>5. Сигналы спроса: HH.ru</a><a href="#sec-6" data-hit>6. Ценовой benchmark: видеопродакшн-студии и системы</a><a href="#sec-7" data-hit>7. Почему проблема критична и ниша реальна</a><a href="#sec-8" data-hit>8. Целевая аудитория — гипотеза</a></nav><i class="docnav__bar"></i></header>
+
+<div class="wrap">
+
+<h1>Валидация: цитаты и сигналы спроса</h1>
+<p class="lead">6 цитат авторов (RU), 5 цитат (Global), Wordstat 2024–2026 (полные годы + одинаковые периоды), Kwork/Avito, HH.ru, benchmark студий и систем. В конце — 8 аргументированных выводов.</p>
+
+<h2 id="sec-1">1. Цитаты авторов (RU)</h2>
+<p>Прямая речь авторов, методистов и зрителей о производстве курсов. Источники: Хабр, vc.ru, YouTube.</p>
+
+<blockquote><p>Отсутствие доверия к продукту и его автору. Даже если поставить цену в 100 рублей, его никто не купит.</p><p>Продать холодной аудитории практически невозможно. Вы конкурируете даже не с подобными курсами коллег, а вообще за свободное время и деньги покупателей.</p><span class="src">— Евгения Карбышева. <a href="https://habr.com/ru/articles/824768/">Хабр, «Создание и запуск онлайн-курса: ожидания и реальность»</a></span></blockquote>
+<blockquote><p>Не смогла досмотреть только из-за этого звука клацания на видео… Очень тяжело слушать, отвлекает. Жаль.</p><p>Капец, я не смогла дослушать даже до середины, этот чпок идиотский повторяется бесконечно и музыка ноющая.</p><span class="src">— Комментарии под видео. <a href="https://www.youtube.com/watch?v=hV0zzXgaOf0">YouTube, «Как создать онлайн-продукт без бюджета и заработать на нем» (Наталья Кундера)</a></span></blockquote>
+<blockquote><p>Я уже несколько недель думаю на эту тему. Не понимаю, с чего начать.</p><p>Спасибо большое! Ввели в курс дела! А то на старте вообще ничего не понятно.</p><span class="src">— Комментарии под видео. <a href="https://www.youtube.com/watch?v=hV0zzXgaOf0">YouTube, «Как создать онлайн-продукт без бюджета и заработать на нем» (Наталья Кундера)</a></span></blockquote>
+<blockquote><p>Съёмочная студия в Москве в среднем стоит 3000–4000 рублей за один час.</p><p>Однако покупка оборудования — это лишь верхушка айсберга. Важно учитывать, что помимо этого есть и другие расходы: например, на оплату работы оператора, монтажёра и звукорежиссёра.</p><span class="src">— karpov.courses. <a href="https://vc.ru/life/470631-kak-organizovat-ploshadku-dlya-zapisi-onlain-kursov">vc.ru, «Как организовать площадку для записи онлайн-курсов»</a></span></blockquote>
+<blockquote><p>Как правило, для разработки качественного видеоконтента требуется четкий сценарий, продуманная операторская работа, подготовленный текст суфлера, многочисленные репетиции и пробные съемки со спикером.</p><p>Производство такого ролика (35 минут готового материала) обошлось нам всего в 30 000 российских рублей: мы пригласили только внештатного видеооператора, все остальное сделали силами штатных дизайнеров за две рабочие недели.</p><span class="src">— Павел Балышев, методист. <a href="https://vc.ru/life/627792-kak-sdelat-obuchayushii-videourok-bez-scenariya-suflera-i-mnogochasovyh-repetitsii">vc.ru, Garage Eight, «Как сделать обучающий видеоурок без сценария, суфлера и многочасовых репетиций?»</a></span></blockquote>
+<blockquote><p>Даже если вы потомственный интроверт, придется много общаться. Покупают у тех, кому доверяют.</p><p>Не старайтесь сделать сразу идеальный продукт. Возможно, это нужно только вам. На это уйдет драгоценное время, и продукт может «прокиснуть».</p><span class="src">— Евгения Карбышева. <a href="https://habr.com/ru/articles/824768/">Хабр, «Создание и запуск онлайн-курса: ожидания и реальность»</a></span></blockquote>
+
+<h2 id="sec-2">2. Цитаты авторов (Global)</h2>
+<p>Англоязычные авторы о том же процессе. Даны как глобальный тренд, не как прямая аналогия.</p>
+
+<blockquote><p>The first thing I learnt is you need to accept that you're going to spend more money than you want!</p><p>My feeling was that professional video and audio quality was table stakes.</p><span class="src">— u/Apprehensive-Ebb-473. <a href="https://www.reddit.com/r/editors/comments/1rs3e80/creating_an_online_course/">Reddit, r/editors, «Creating an Online Course?»</a></span></blockquote>
+<blockquote><p>Course creation stopped being mainly a "content problem" and became more of a workflow problem.</p><p>Writing lessons became faster with AI, but everything around structure, learner experience, formatting, testing, navigation, LMS compatibility, etc. still takes a huge amount of time.</p><span class="src">— u/Willing_History_1904. <a href="https://www.reddit.com/r/elearning/comments/1ta2rxz/why_is_elearning_course_creation_still_so/">Reddit, r/elearning, «Why is eLearning course creation still so time-consuming even with modern tools?»</a></span></blockquote>
+<blockquote><p>The part nobody mentions is that most of the time isn't in creating content — it's in verifying it.</p><p>You draft fast, then spend 3x as long checking that every diagram, formula, and procedure step is actually correct.</p><span class="src">— u/Famous-Call6538. <a href="https://www.reddit.com/r/elearning/comments/1ta2rxz/why_is_elearning_course_creation_still_so/">Reddit, r/elearning, «Why is eLearning course creation still so time-consuming even with modern tools?»</a></span></blockquote>
+<blockquote><p>Slide creation will take the longest time, an industry rule of thumb is 8 hours to create 15 minutes of content.</p><p>Templates will help, but it's just time consuming and it's hard to get around it.</p><span class="src">— u/enigmanaught. <a href="https://www.reddit.com/r/elearning/comments/11hkscq/requesting_advice_how_to_streamline_process_of/">Reddit, r/elearning, «Requesting Advice: How to streamline process of creating e-learning videos»</a></span></blockquote>
+<blockquote><p>The 2–3 hours includes everything — script, voiceover, assembly, export. But here's the key: I'm not making Netflix documentaries.</p><p>Once you let go of perfectionism, speed comes naturally.</p><span class="src">— u/Famous-Call6538. <a href="https://www.reddit.com/r/elearning/comments/1rovm5h/from_script_to_video_in_20_minutes_my_workflow/">Reddit, r/elearning, «From script to video in 20 minutes: my workflow for rapid course content creation»</a></span></blockquote>
+
+<div class="callout">
+Global-цитаты — не данные по RU-рынку. Служат подтверждением, что проблема workflow и стоимости производства существует и в англоязычном сегменте.
+</div>
+
+<h2 id="sec-3">3. Сигналы спроса: Яндекс.Вордстат</h2>
+
+<h3>3.1. Полные 2024 vs полные 2025</h3>
+<p>Запросы, у которых данные в Wordstat есть с января 2024. Сравниваем два полных года — 12 месяцев против 12 месяцев.</p>
+
+<table>
+<thead><tr><th>Запрос</th><th>2024 ср/мес</th><th>2025 ср/мес</th><th>Тренд</th></tr></thead>
+<tbody><tr><td>как записать курс</td><td class="num">1 138</td><td class="num">1 557</td><td class="num"><span class="up">+37%</span></td></tr><tr><td>как создать курс</td><td class="num">3 183</td><td class="num">3 649</td><td class="num"><span class="up">+15%</span></td></tr><tr><td>создание онлайн курса</td><td class="num">1 834</td><td class="num">2 095</td><td class="num"><span class="up">+14%</span></td></tr></tbody>
+</table>
+<p class="note">Полные годы. Среднее в месяц. Только запросы, у которых данные с января 2024.</p>
+
+<div class="conclusion">
+<strong>Что видно.</strong> Все три запроса выросли за год: <strong>«как записать курс» +37%</strong> (1 138 → 1 557), <strong>«как создать курс» +15%</strong> (3 183 → 3 649), <strong>«создание онлайн курса» +14%</strong> (1 834 → 2 095). 2025 год был сильнее 2024-го по всем производственным формулировкам.
+</div>
+
+<h3>3.2. Янв–сен 2024 / 2025 / 2026 — одинаковый период</h3>
+<p>Чтобы сравнить три года, берём одинаковый отрезок — январь–сентябрь. Октябрь–декабрь 2026 ещё не наступили, поэтому не сравниваем неполный год с полным.</p>
+
+<table>
+<thead><tr><th>Запрос</th><th>янв–сен 2024</th><th>янв–сен 2025</th><th>янв–сен 2026</th><th>Тренд 24→26</th></tr></thead>
+<tbody><tr><td>как записать курс</td><td class="num">1 088</td><td class="num">1 339</td><td class="num">1 398</td><td class="num"><span class="up">+28%</span></td></tr><tr><td>как создать курс</td><td class="num">3 006</td><td class="num">3 532</td><td class="num">2 896</td><td class="num"><span class="down">-4%</span></td></tr><tr><td>создание онлайн курса</td><td class="num">1 636</td><td class="num">2 101</td><td class="num">1 161</td><td class="num"><span class="down">-29%</span></td></tr></tbody>
+</table>
+<p class="note">Одинаковый период — январь–сентябрь каждого года. Среднее в месяц.</p>
+
+<div class="conclusion">
+<strong>Ключевой вывод.</strong> «Как записать курс» — 1 088 → 1 339 → 1 398. Рост 28% за два года. «Создание онлайн курса» — 1 636 → 2 101 → 1 161. После пика 2025 упало на 45%. «Как создать курс» — 3 006 → 3 532 → 2 896. Пик был в 2025, в 2026 откат к уровню 2024. <strong>Общие запросы стагнируют. Растёт только «как записать курс» — то есть производство видео.</strong>
+</div>
+
+<h3>3.3. Янв–сен 2025 vs 2026 — для запросов с данными с окт 2024</h3>
+<p>Для остальных запросов данные в Wordstat начинаются с октября 2024. Сравниваем одинаковый период — январь–сентябрь 2025 vs 2026.</p>
+
+<table>
+<thead><tr><th>Запрос</th><th>янв–сен 2025</th><th>янв–сен 2026</th><th>Тренд</th></tr></thead>
+<tbody><tr><td>создать свой обучающий курс</td><td class="num">77</td><td class="num">170</td><td class="num"><span class="up">+121%</span></td></tr><tr><td>как сделать первый курс</td><td class="num">118</td><td class="num">178</td><td class="num"><span class="up">+51%</span></td></tr><tr><td>как сделать свой курс</td><td class="num">299</td><td class="num">318</td><td class="num"><span class="up">+7%</span></td></tr><tr><td>монтаж лекции</td><td class="num">962</td><td class="num">793</td><td class="num"><span class="down">-18%</span></td></tr><tr><td>съемка лекций</td><td class="num">224</td><td class="num">184</td><td class="num"><span class="down">-18%</span></td></tr><tr><td>домашняя видеостудия</td><td class="num">31</td><td class="num">22</td><td class="num"><span class="down">-30%</span></td></tr><tr><td>obs вебинары</td><td class="num">51</td><td class="num">30</td><td class="num"><span class="down">-41%</span></td></tr><tr><td>создать свой курс обучения</td><td class="num">196</td><td class="num">112</td><td class="num"><span class="down">-43%</span></td></tr><tr><td>как создать свой онлайн курс</td><td class="num">194</td><td class="num">105</td><td class="num"><span class="down">-46%</span></td></tr></tbody>
+</table>
+<p class="note">Для запросов, у которых данные в Wordstat начинаются с октября 2024. Сравнение одинаковых периодов — январь–сентябрь.</p>
+
+<div class="conclusion">
+<strong>Что видно.</strong> Растут конкретные формулировки: «создать свой обучающий курс» +121%, «как сделать первый курс» +51%. Стабилен «как сделать свой курс» +7%. Падают общие и неспецифичные: «как создать свой онлайн курс» −46%, «создать свой курс обучения» −43%, «obs вебинары» −41%, «домашняя видеостудия» −30%. <strong>Аудитория уходит от общих запросов к конкретным.</strong>
+</div>
+
+<h3>3.4. Сезонность</h3>
+<p>Сумма по 12 релевантным запросам, среднее в месяц за 2025 год.</p>
+
+<div class="diagram">
+
+<svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Сезонность Wordstat 2025 по месяцам">
+  <rect x="63.0" y="44.8" width="55.7" height="135.2" fill="#1F3A5F" rx="2"/><text x="90.8" y="198" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#4A4A4A">янв</text><text x="90.8" y="40.8" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8A8A8A">9k</text><rect x="124.7" y="48.9" width="55.7" height="131.1" fill="#1F3A5F" rx="2"/><text x="152.5" y="198" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#4A4A4A">фев</text><text x="152.5" y="44.9" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8A8A8A">9k</text><rect x="186.3" y="47.3" width="55.7" height="132.7" fill="#B8C4D4" rx="2"/><text x="214.2" y="198" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#4A4A4A">мар</text><text x="214.2" y="43.3" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8A8A8A">9k</text><rect x="248.0" y="56.8" width="55.7" height="123.2" fill="#B8C4D4" rx="2"/><text x="275.8" y="198" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#4A4A4A">апр</text><text x="275.8" y="52.8" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8A8A8A">9k</text><rect x="309.7" y="65.2" width="55.7" height="114.8" fill="#B8C4D4" rx="2"/><text x="337.5" y="198" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#4A4A4A">май</text><text x="337.5" y="61.2" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8A8A8A">8k</text><rect x="371.3" y="66.2" width="55.7" height="113.8" fill="#B8C4D4" rx="2"/><text x="399.2" y="198" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#4A4A4A">июн</text><text x="399.2" y="62.2" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8A8A8A">8k</text><rect x="433.0" y="84.0" width="55.7" height="96.0" fill="#B8C4D4" rx="2"/><text x="460.8" y="198" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#4A4A4A">июл</text><text x="460.8" y="80.0" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8A8A8A">7k</text><rect x="494.7" y="74.7" width="55.7" height="105.3" fill="#B8C4D4" rx="2"/><text x="522.5" y="198" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#4A4A4A">авг</text><text x="522.5" y="70.7" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8A8A8A">7k</text><rect x="556.3" y="20.0" width="55.7" height="160.0" fill="#1F3A5F" rx="2"/><text x="584.2" y="198" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#4A4A4A">сен</text><text x="584.2" y="16.0" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8A8A8A">11k</text><rect x="618.0" y="23.4" width="55.7" height="156.6" fill="#1F3A5F" rx="2"/><text x="645.8" y="198" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#4A4A4A">окт</text><text x="645.8" y="19.4" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8A8A8A">11k</text><rect x="679.7" y="32.0" width="55.7" height="148.0" fill="#1F3A5F" rx="2"/><text x="707.5" y="198" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#4A4A4A">ноя</text><text x="707.5" y="28.0" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8A8A8A">10k</text><rect x="741.3" y="47.0" width="55.7" height="133.0" fill="#1F3A5F" rx="2"/><text x="769.2" y="198" text-anchor="middle" font-family="Montserrat" font-size="11" fill="#4A4A4A">дек</text><text x="769.2" y="43.0" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#8A8A8A">9k</text>
+  <line x1="60" y1="180" x2="800" y2="180" stroke="#1A1A1A" stroke-width="1"/>
+</svg>
+
+</div>
+
+<div class="season">
+  <div>
+    <h4>Пики</h4>
+    <ul>
+      <li><strong>Сентябрь–ноябрь</strong> — 11 813 / 11 559 / 10 927. Начало учебного сезона, запуск школ</li>
+      <li><strong>Декабрь–февраль</strong> — 9 817 / 9 984 / 9 678. Переходный период + старт года</li>
+    </ul>
+  </div>
+  <div>
+    <h4>Спады</h4>
+    <ul>
+      <li><strong>Июль–август</strong> — 7 085 / 7 773. Отпуска, минимум года</li>
+      <li><strong>Апрель–июнь</strong> — 9 097 / 8 475 / 8 400. Плавное снижение после марта</li>
+    </ul>
+  </div>
+</div>
+
+<div class="conclusion">
+<strong>Сезонность подтверждена численно.</strong> Осенний пик (сен–ноя) в <strong>1,5 раза выше летнего минимума</strong>. По отдельным запросам разрыв сильнее: «как записать курс» — июль 2026 — 464, сентябрь 2026 — 2 783 (×6). «Монтаж лекции» — июль 2026 — 271, сентябрь 2026 — 1 411 (×5).
+</div>
+
+<div class="conclusion">
+<strong>Окно запуска.</strong> Пик — <strong>сентябрь–ноябрь</strong> (три месяца максимального спроса). Второе окно — <strong>декабрь–февраль</strong>: декабрь 9 817, январь 9 984, февраль 9 678 — на уровне ноября. <strong>Март (9 799) — последний высокий месяц перед спадом.</strong> Запуск в марте уже рискован: апрель теряет 7% (9 799 → 9 097), июнь — ещё 8% (8 400), июль обваливается до 7 085. Дальше до сентября — низкий сезон. <strong>Оптимально: сентябрь–ноябрь или декабрь–февраль.</strong>
+</div>
+
+<h2 id="sec-4">4. Сигналы спроса: Kwork и Avito</h2>
+<p>Разовые услуги, которые авторы заказывают вместо системы.</p>
+
+<table>
+<thead><tr><th>Услуга</th><th>Цена</th><th>Источник</th></tr></thead>
+<tbody><tr><td>Монтаж видеоуроков, онлайн-курсов, вебинаров</td><td class="num">200 – 1 250 ₽ / мин</td><td class="note">Kwork, выдача «монтаж курсов»</td></tr><tr><td>Монтаж уроков + презентация</td><td class="num">357 ₽ / мин (от 2 500 ₽)</td><td class="note">Kwork, «ViktoriaEdit» 5.0 (1)</td></tr><tr><td>Чистка и монтаж аудио</td><td class="num">1 000 ₽</td><td class="note">Kwork, «Monofrequency»</td></tr><tr><td>Монтаж длинных видео: YouTube, лекции до 20 мин</td><td class="num">500 ₽ / мин (от 500 ₽)</td><td class="note">Kwork, топ выдачи</td></tr><tr><td>Разработка структуры онлайн-курса</td><td class="num">20 000 ₽</td><td class="note">Kwork, «Создам структуру онлайн-курса»</td></tr><tr><td>Методология курса под ключ</td><td class="num">от 500 ₽ / задача</td><td class="note">Kwork, «Разработка контента и методологии»</td></tr><tr><td>Создам онлайн-курс, 1 урок</td><td class="num">4 000 ₽</td><td class="note">Kwork, «bezmenova», высший рейтинг+</td></tr><tr><td>Разработка стратегии запуска онлайн-продукта</td><td class="num">от 185 000 ₽</td><td class="note">Kwork, «Producer5mm» 5.0 (633)</td></tr><tr><td>Консультация маркетолога для онлайн-школ</td><td class="num">7 000 ₽ / час</td><td class="note">Kwork, «konev_marketing» 4.9 (39)</td></tr><tr><td>Технический специалист GetCourse / запуск школы</td><td class="num">от 3 000 ₽</td><td class="note">Avito, 237 объявлений</td></tr><tr><td>Онлайн-курс под ключ</td><td class="num">от 10 000 ₽</td><td class="note">Avito, «Елена Карпова» 5.0 (15)</td></tr><tr><td>Методолог/продюсер: создание онлайн-курса под ключ</td><td class="num">7 000 ₽</td><td class="note">Avito, «Мария» 5.0 (4)</td></tr></tbody>
+</table>
+
+<div class="conclusion">
+<strong>Что видно.</strong> Монтаж — 200–1 250 ₽/мин. Структура и методология — 500–20 000 ₽. Консультации — 7 000 ₽/час. Стратегия под ключ — от 185 000 ₽. <strong>Автор платит за разовое, потому что не знает системы.</strong>
+</div>
+
+<h2 id="sec-5">5. Сигналы спроса: HH.ru</h2>
+<p>154 вакансии по запросу «методист онлайн-курсов» в Москве. Отфильтровано от школьных предметов.</p>
+
+<table>
+<thead><tr><th>Вакансия</th><th>Зарплата</th><th>Опыт</th></tr></thead>
+<tbody><tr><td>Специалист по обучению и развитию</td><td class="num">180 000 – 230 000 ₽</td><td class="note">более 6 лет</td></tr><tr><td>Заместитель директора по развитию образовательной деятельности</td><td class="num">150 000 – 200 000 ₽</td><td class="note">3–6 лет</td></tr><tr><td>Методист детской онлайн-школы</td><td class="num">от 150 000 ₽</td><td class="note">3–6 лет</td></tr><tr><td>Продюсер образовательного контента</td><td class="num">130 000 ₽</td><td class="note">1–3 года</td></tr><tr><td>Методист образовательных программ / Продюсер курсов</td><td class="num">от 120 000 ₽</td><td class="note">1–3 года</td></tr><tr><td>Дизайнер образовательного опыта</td><td class="num">100 000 – 150 000 ₽</td><td class="note">1–3 года</td></tr><tr><td>Методист вводного урока в онлайн-школу</td><td class="num">от 100 000 ₽</td><td class="note">1–3 года</td></tr><tr><td>Менеджер вводного урока в онлайн-школу</td><td class="num">от 100 000 ₽</td><td class="note">1–3 года</td></tr><tr><td>Куратор учебного процесса</td><td class="num">90 000 – 100 000 ₽</td><td class="note">1–3 года</td></tr><tr><td>Руководитель отдела продукта в онлайн-школу</td><td class="num">80 000 – 150 000 ₽</td><td class="note">1–3 года</td></tr><tr><td>Методист по программированию</td><td class="num">от 60 000 ₽</td><td class="note">1–3 года</td></tr><tr><td>Классный руководитель в онлайн-школу</td><td class="num">50 000 – 65 000 ₽</td><td class="note">1–3 года</td></tr><tr><td>Методист / Instructional Designer онлайн-курсов</td><td class="num">не указана</td><td class="note">1–3 года</td></tr></tbody>
+</table>
+
+<div class="conclusion">
+<strong>Что видно.</strong> Зарплаты методистов — 60 000–200 000 ₽. Продюсеров — 120 000–150 000 ₽. Дизайнеров образовательного опыта — 100 000–150 000 ₽. <strong>Рынок платит за эти роли.</strong> Автор либо нанимает, либо делает всё сам — и не знает как.
+</div>
+
+<h2 id="sec-6">6. Ценовой benchmark: видеопродакшн-студии и системы</h2>
+<p>Разброс цен на рынке — от часа аренды студии до годовой программы системного обучения. Таблица показывает, где находится наш продукт относительно ключевых ценовых ориентиров.</p>
+
+<table>
+<thead><tr><th>Игрок / продукт</th><th>Цена</th><th>Дополнительно</th><th>Ссылка</th></tr></thead>
+<tbody><tr><td>Skillbox</td><td class="num">15 000 – 45 000 ₽ / час</td><td>премиум — 100 000 – 150 000 ₽</td><td><a href="https://skillbox.ru/">skillbox.ru</a></td></tr><tr><td>Novikov Production</td><td class="num">39 600 / 59 300 / от 73 200 ₽</td><td>пакет под ключ</td><td><a href="https://novi-kov.ru/kursi/">novi-kov.ru</a></td></tr><tr><td>Media Dialog</td><td class="num">от 100 000 ₽ / смена</td><td>проект 150 000 – 1 500 000 ₽</td><td><a href="https://media-dialog.ru/">media-dialog.ru</a></td></tr><tr><td>Мыслеслово</td><td class="num">30 000 – 35 000 ₽ / день</td><td>+ монтаж от 10 000 ₽; аудит 15 000 ₽</td><td><a href="https://mysleslovo.ru/">mysleslovo.ru</a></td></tr><tr><td>Jalinga</td><td class="num">5 400 – 6 900 ₽ / час</td><td>интерактивная доска</td><td><a href="https://jalinga.ru/record_videocourse">jalinga.ru</a></td></tr><tr><td>Fabula Production</td><td class="num">от 3 990 ₽ / час</td><td>монтаж от 8 990 ₽ / час</td><td><a href="https://fabulaproduction.ru/studiya-dlya-onlajn-kursov-i-videourokov/">fabulaproduction.ru</a></td></tr><tr><td>Студии Алексея Чеснокова</td><td class="num">3 500 – 14 500 ₽ / студия</td><td>видеоурок от 5 000 ₽</td><td><a href="https://фотовидеостудия.рф/video-uslugi/obuchayushchee-video/videosemka-kursov">фотовидеостудия.рф</a></td></tr><tr><td>ТвоёКино</td><td class="num">от 14 000 ₽ / 2 часа аренды</td><td>съёмка с оператором — 4 000 – 5 000 ₽ / час</td><td><a href="https://pavilion.tvoiekino.ru/studiya-dlya-zapisi-kursov">pavilion.tvoiekino.ru</a></td></tr><tr><td>Video Doska</td><td class="num">от 3 300 ₽ / час</td><td>студия под ключ — от 2 399 000 ₽</td><td><a href="https://video-doska.ru/">video-doska.ru</a></td></tr><tr><td><strong>Millionsschool</strong></td><td class="num">189 000 · 259 000 · 359 000 ₽</td><td>годовая программа, 10 факультетов, 300+ уроков, 200+ шаблонов. Или 18 900 / 35 900 ₽/мес</td><td><a href="https://millionsschool.ru/">millionsschool.ru</a></td></tr></tbody>
+</table>
+<p class="note">Millionsschool — не студия. Строка дана как ориентир верхнего ценового сегмента рынка системного обучения: 189–359 тыс. ₽ за годовой продукт с шаблонами, трекером и автоматизацией.</p>
+
+<div class="conclusion">
+<strong>Что видно.</strong> Разброс — от 3 300 ₽/час (Video Doska) до 1 500 000 ₽ за проект (Media Dialog). Средний студийный день — 30 000–100 000 ₽. Годовые системы (Millionsschool) — 189 000–359 000 ₽. <strong>Наша система за 120 000 ₽ — меньше одного съёмочного дня у большинства подрядчиков и в 3–6 раз дешевле систем верхнего сегмента, при этом даёт клиенту систему, а не разовую услугу.</strong>
+</div>
+
+<h2 id="sec-7">7. Почему проблема критична и ниша реальна</h2>
+
+<div class="conclusion">
+<strong>1. Проблема подтверждена на всех уровнях.</strong> Цитаты (Карбышева, karpov.courses, Garage Eight, Reddit) — про доверие, звук, сценарий, суфлёр, репетиции. Wordstat — рост «как записать курс» на 28% за 2 года. Kwork — 10+ исполнителей в категории «монтаж курсов». Студии — 3 500–200 000 ₽. Это системная проблема рынка.
+</div>
+
+<div class="conclusion">
+<strong>2. Рынок платит.</strong> Разовые услуги: 500–20 000 ₽. Консультации: 7 000 ₽/час. Стратегия под ключ: 185 000 ₽. Студийный день: 30 000–100 000 ₽. Зарплаты методистов: 60 000–200 000 ₽. Годовые системы: 189 000–359 000 ₽.
+</div>
+
+<div class="conclusion">
+<strong>3. Спрос сместился в конкретику.</strong> «Как записать курс» +28% за 2 года. «Как сделать первый курс» +51% за год. «Создать свой обучающий курс» +121% за год. При этом общие запросы падают: «создание онлайн курса» −29%, «как создать свой онлайн курс» −46%. <strong>Рынок перешёл из «хочу курс» в «хочу произвести видео». Именно на этой стадии автор готов платить за методологию. Появление Millionsschool с чеком 189–359к подтверждает: рынок готов платить за системный подход, но пока только за управленческий, а не за производственный.</strong>
+</div>
+
+<div class="conclusion">
+<strong>4. Сезонность даёт тайминг.</strong> Пики — сентябрь–ноябрь и декабрь–февраль. Летом спрос падает в 1,5–6 раз в зависимости от запроса. <strong>Оптимальное окно запуска — сентябрь–ноябрь или декабрь–февраль. Март — край срока: с апреля начинается спад.</strong>
+</div>
+
+<div class="conclusion">
+<strong>5. Экономика разовых услуг перевешивает систему.</strong> Если автор платит за монтаж 500–1 250 ₽/мин и за структуру 20 000 ₽, то на курс из 20 уроков по 10 минут уходит <strong>от 100 000 ₽ только на монтаж</strong>. Система за 120 000 ₽ окупается с первого курса и остаётся навсегда.
+</div>
+
+<div class="conclusion">
+<strong>6. Ниша не занята.</strong> Прямые конкуренты продают профессию (методист, продюсер) — 60 000–200 000 ₽ и 3–6 месяцев. Студии продают разовую съёмку — 30 000–100 000 ₽ за смену. Конструкторы продают инструмент — 2 000–80 000 ₽. Системы верхнего сегмента (Millionsschool) продают управление школой — 189 000–359 000 ₽, но не производство. <strong>Никто не продаёт систему за 55 000–65 000 ₽, которая учит + даёт стек + шаблоны + ИИ-инструменты и отбивается за счёт экономии.</strong>
+</div>
+
+<div class="conclusion">
+<strong>7. Автор не идёт учиться на методиста.</strong> Курсы методистов — 60 000–200 000 ₽, 3–6 месяцев. Автор не хочет становиться методистом, он хочет сделать свой курс. Это разные задачи. Наш продукт — не «профессия», а «инструмент для своей задачи».
+</div>
+
+<div class="conclusion">
+<strong>8. ИИ-аватары не закрывают проблему доверия.</strong> Synthesia / HeyGen убирают съёмку, но теряют личный контакт. Для авторского курса это критично: «покупают у тех, кому доверяют» (Карбышева). <strong>ИИ-аватар не создаёт доверия.</strong>
+</div>
+
+<h2 id="sec-8">8. Целевая аудитория — гипотеза</h2>
+<p>Точных данных по сегменту в открытом доступе нет. ЦА описывается качественно, без непроверенных цифр дохода.</p>
+
+<div class="callout">
+<strong>Предположение без цифр.</strong> Три группы:
+<ul>
+  <li><strong>Соло-авторы и эксперты.</strong> Уже приняли решение делать курс, но не знают, как произвести видео. Ищут «как записать курс», «монтаж лекции».</li>
+  <li><strong>Частные репетиторы.</strong> Преподают индивидуально, хотят масштабироваться в курс. Уже умеют объяснять, но не умеют снимать и монтировать.</li>
+  <li><strong>Микро-школы (2–10 человек).</strong> Без своего продакшна, зависят от подрядчиков. Тратят на студии 30 000–100 000 ₽ за смену.</li>
+</ul>
+<strong>Цифры дохода не приводятся — это гипотеза.</strong> Прямое подтверждение даст только первый пилот с 3–5 клиентами.
+</div>
+
+<div class="callout">
+<strong>Гипотеза к проверке.</strong> Готовность платить 120 000 ₽ за систему, а не за разовую услугу. Подтверждается косвенно: суммарные траты автора на разовые услуги за год часто превышают 120 000 ₽. Прямое подтверждение — только через кейсы.
+</div>
+
+</div>
+
+</body>
+</html>

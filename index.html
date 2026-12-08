@@ -1,1 +1,206 @@
-first page
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Константин Усанов — Product Manager</title>
+<meta name="description" content="Портфолио и CV Product Manager: шесть проектов, работа с требованиями, процессами и результатом." />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="theme-color" content="#f7f6f2" />
+<meta property="og:title" content="Константин Усанов — Product Manager" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111014'/%3E%3Ctext x='50' y='68' font-family='Montserrat,Arial' font-size='50' font-weight='600' fill='%23f7f6f2' text-anchor='middle'%3E%D0%9A%D0%A3%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><span class="cursor__label">Открыть</span></span></div>
+<header class="nav" id="nav">
+  <a class="nav__brand" href="index.html" aria-label="Константин Усанов — на главную"><span>УСАНОВ</span><sup>©26</sup></a>
+  <nav class="nav__links" aria-label="Основная навигация">
+    <a href="#about" data-nav><i>01</i><span>О себе</span></a>
+    <a href="#cases" data-nav><i>02</i><span>Кейсы</span></a>
+    <a href="#experience" data-nav><i>03</i><span>Опыт</span></a>
+    <a href="#contact" data-nav><i>04</i><span>Контакт</span></a>
+  </nav>
+  <a class="nav__status" href="#contact"><span class="dot"></span><span>Открыт к предложениям</span></a>
+  <button class="nav__burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__head"><span class="loader__brand">УСАНОВ<sup>©</sup></span><button class="menu__close" id="menuClose" aria-label="Закрыть меню">Закрыть</button></div>
+  <nav class="menu__links" aria-label="Мобильная навигация">
+    <a href="#about"><i>01</i>О себе</a><a href="#cases"><i>02</i>Кейсы</a><a href="#experience"><i>03</i>Опыт</a><a href="#contact"><i>04</i>Контакт</a>
+  </nav>
+  <div class="menu__foot"><a href="https://t.me/KonstaUsanov" target="_blank" rel="noopener">@KonstaUsanov</a><a href="mailto:usanov.work@yandex.com">usanov.work@yandex.com</a></div>
+</div>
+<main id="main">
+  <section class="hero hero--v2" id="top">
+    <div class="hero__glow" aria-hidden="true"></div><div class="orb orb--1" aria-hidden="true"></div><div class="orb orb--2" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__media">
+        <figure class="portrait" id="portrait">
+          <div class="portrait__frame"><div class="portrait__mono" aria-hidden="true"><span>У</span></div><img class="portrait__img" src="assets/img/portrait.jpg" alt="Портрет Константина Усанова" onerror="this.classList.add('is-missing')" /><div class="portrait__sheen" aria-hidden="true"></div></div>
+        </figure>
+        <div class="hero__id">
+          <p class="hero__name">Константин Усанов</p>
+          <div class="hero__contacts">
+            <a href="https://t.me/KonstaUsanov" target="_blank" rel="noopener"><span>Telegram</span><b>@KonstaUsanov</b></a>
+            <a href="mailto:usanov.work@yandex.com"><span>Email</span><b>usanov.work@yandex.com</b></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero__body">
+        <p class="eyebrow">Открыт к предложениям · full-time · очно/удалённо</p>
+        <h1 class="display display--role">Product Manager</h1>
+        <p class="hero__lead">7 лет создавал видеоконтент для сферы образования и бизнеса, координировал микро-продакшн: требования, сроки, люди, итоговый материал. Сейчас перехожу в продукт и ищу роль Product Manager</p>
+        <p class="hero__note">Готов к тестовому заданию. Отвечаю в течение дня.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#cases" data-magnetic><span>Смотреть кейсы</span><span class="btn__icon" aria-hidden="true">↘</span></a>
+          <a class="btn btn--line" href="resume.pdf" data-magnetic><span>Скачать CV</span><span class="btn__icon" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marqueeTrack"><div class="marquee__group"><span>Discovery</span><i>·</i></div><div class="marquee__group"><span>CustDev</span><i>·</i></div><div class="marquee__group"><span>JTBD</span><i>·</i></div><div class="marquee__group"><span>CJM</span><i>·</i></div><div class="marquee__group"><span>Финмодель</span><i>·</i></div><div class="marquee__group"><span>Сценарии</span><i>·</i></div><div class="marquee__group"><span>Метрики</span><i>·</i></div><div class="marquee__group"><span>Результат</span><i>·</i></div><div class="marquee__group"><span>Discovery</span><i>·</i></div><div class="marquee__group"><span>CustDev</span><i>·</i></div><div class="marquee__group"><span>JTBD</span><i>·</i></div><div class="marquee__group"><span>CJM</span><i>·</i></div><div class="marquee__group"><span>Финмодель</span><i>·</i></div><div class="marquee__group"><span>Сценарии</span><i>·</i></div><div class="marquee__group"><span>Метрики</span><i>·</i></div><div class="marquee__group"><span>Результат</span><i>·</i></div></div></div>
+
+  <section class="section section--about" id="about">
+    <div class="container split">
+      <div class="split__aside"><p class="eyebrow" data-reveal>О себе</p><h2 class="h2" data-reveal>От требования —<br />к результату.</h2></div>
+      <div class="split__body"><div class="prose-lead"><p>Я работал создателем видеоконтента, объединяя в себе роли режиссера видеомонтажа, продюсера, редактора: собирал выпуски, отвечал за структуру и смысл материала, договаривался с заказчиком, ставил задачи монтажёру и дизайнеру, следил за сроками. Постепенно понял, что мне интереснее разбираться не только в том, «как сделать», но и в том, «зачем это нужно» и «что считать результатом».</p><p>На основе своей экспертизы собрал: продуктовое исследование в сфере производства видео лекций в EdTech, local-first инструмент для выявления и обработки гипотез, десктопное приложение для фотоархива и конструктор семейного альбома. В каждом сам формулировал задачу, выбирал ограничения, проверял решения и фиксировал, что получилось, а что осталось открытым.</p></div>
+      <dl class="facts"><div><dt>Роль</dt><dd>Product Manager</dd></div><div><dt>Формат</dt><dd>Full-time · очно/удалённо</dd></div><div><dt>Образование</dt><dd>Высшее экономическое · UX/UI · PM-курс</dd></div></dl></div>
+    </div>
+  </section>
+
+  <section class="section section--cases" id="cases">
+    <div class="container">
+      <header class="section__head"><p class="eyebrow" data-reveal>Кейсы</p><div class="section__headRow"><h2 class="h2" data-reveal>Шесть проектов.<br />Одна логика<span class="accent">.</span></h2><p class="section__intro" data-reveal>Задача, ограничения, решения и честный вывод. В каждом кейсе — рабочие материалы и ссылка на проект.</p></div></header>
+      <div class="casegrid"><article class="ccard" data-reveal style="--d:0">
+  <a class="ccard__hit" href="case-edtech-discovery.html" aria-label="Product-исследование: проверить перед запуском"></a>
+  <div class="ccard__media"><img src="assets/img/case-edtech.svg" alt="Схема исследования: сегменты, CJM, финмодель и интервью" loading="eager" /><span class="ccard__num">01</span></div>
+  <div class="ccard__body">
+    <div class="ccard__top"><span>Discovery · гипотеза</span><span>2025</span></div>
+    <h3>Product-исследование</h3>
+    <p>Проверил идею платного обучения организации производства видео лекций: рынок, сегменты, метрики и финмодель — и решил не запускать без дополнительной проверки.</p>
+    <div class="ccard__foot"><span class="ccard__tags"><span>Discovery</span><span>Гипотезы</span><span>Метрики</span></span><span class="ccard__arrow">↗</span></div>
+  </div>
+</article>
+<article class="ccard" data-reveal style="--d:1">
+  <a class="ccard__hit" href="case-card-manager.html" aria-label="Card Manager: данные в восьми представлениях"></a>
+  <div class="ccard__media"><img src="assets/img/case-cardapp.jpg" alt="Главный экран Card Manager: карточки, фильтры и представления" loading="eager" /><span class="ccard__num">02</span></div>
+  <div class="ccard__body">
+    <div class="ccard__top"><span>Продукт · веб-приложение</span><span>2025 — сейчас</span></div>
+    <h3>Card Manager</h3>
+    <p>Local-first инструмент для типизированных карточек: одна структура данных и восемь способов на неё посмотреть.</p>
+    <div class="ccard__foot"><span class="ccard__tags"><span>Local-first</span><span>UX</span><span>Итерации</span></span><span class="ccard__arrow">↗</span></div>
+  </div>
+</article>
+<article class="ccard" data-reveal style="--d:2">
+  <a class="ccard__hit" href="case-memory-calendar.html" aria-label="Memory Calendar: фотоархив по дням и годам"></a>
+  <div class="ccard__media"><img src="assets/img/case-memory-calendar.jpg" alt="Сетка фотографий в Memory Calendar" loading="lazy" /><span class="ccard__num">03</span></div>
+  <div class="ccard__body">
+    <div class="ccard__top"><span>Продукт · десктоп</span><span>2025 — 2026</span></div>
+    <h3>Memory Calendar</h3>
+    <p>Десктопный сортировщик личных фото: календарь по дате съёмки, неразрушающие правки, поиск дубликатов и офлайн-карта.</p>
+    <div class="ccard__foot"><span class="ccard__tags"><span>Desktop</span><span>SQLite</span><span>Тесты</span></span><span class="ccard__arrow">↗</span></div>
+  </div>
+</article>
+<article class="ccard" data-reveal style="--d:0">
+  <a class="ccard__hit" href="case-family-tree.html" aria-label="Family Tree: семейный архив в одном файле"></a>
+  <div class="ccard__media"><img src="assets/img/case-family-tree.jpg" alt="Семейное древо с карточками и цветными ветвями" loading="lazy" /><span class="ccard__num">04</span></div>
+  <div class="ccard__body">
+    <div class="ccard__top"><span>Продукт · offline-first</span><span>2025 — 2026</span></div>
+    <h3>Family Tree</h3>
+    <p>Дерево и фотоальбом в одном HTML-файле: открыл — и работает, без аккаунта, сервера и установки.</p>
+    <div class="ccard__foot"><span class="ccard__tags"><span>Offline</span><span>Canvas</span><span>UX</span></span><span class="ccard__arrow">↗</span></div>
+  </div>
+</article>
+<article class="ccard" data-reveal style="--d:1">
+  <a class="ccard__hit" href="case-implant-prototype.html" aria-label="Прототип приложения для подбора имплантов"></a>
+  <div class="ccard__media"><img src="assets/img/screens/proto-prototype.jpg" alt="Экраны прототипа приложения для подбора имплантов" loading="lazy" /><span class="ccard__num">05</span></div>
+  <div class="ccard__body">
+    <div class="ccard__top"><span>UX/UI · Figma</span><span>2023</span></div>
+    <h3>Прототип приложения для подбора имплантов</h3>
+    <p>Учебный UX/UI-проект: от технического задания и конкурентов до детализированного прототипа после ревью и показа клиенту.</p>
+    <div class="ccard__foot"><span class="ccard__tags"><span>Figma</span><span>Прототип</span><span>Итерации</span></span><span class="ccard__arrow">↗</span></div>
+  </div>
+</article>
+<article class="ccard" data-reveal style="--d:2">
+  <a class="ccard__hit" href="case-bank-landing.html" aria-label="Лендинг банковских услуг"></a>
+  <div class="ccard__media"><img src="assets/img/screens/land-first2.jpg" alt="Первый экран лендинга банковских услуг с картой «Мир»" loading="lazy" /><span class="ccard__num">06</span></div>
+  <div class="ccard__body">
+    <div class="ccard__top"><span>UX/UI · Figma</span><span>2023</span></div>
+    <h3>Лендинг банковских услуг</h3>
+    <p>Учебный UX/UI-проект: макет лендинга, мобильная версия и UI-кит, доработанные по комментариям преподавателя.</p>
+    <div class="ccard__foot"><span class="ccard__tags"><span>Figma</span><span>Landing</span><span>UI-kit</span></span><span class="ccard__arrow">↗</span></div>
+  </div>
+</article></div>
+    </div>
+  </section>
+
+  <section class="section section--skills" id="approach">
+    <div class="container">
+      <header class="section__head"><p class="eyebrow" data-reveal>Подход</p><div class="section__headRow"><h2 class="h2" data-reveal>Что я приношу<span class="accent">.</span></h2><p class="section__intro" data-reveal>Не набор инструментов, а способ довести задачу до результата.</p></div></header>
+      <div class="bento">
+        <article class="bento-card" data-reveal style="--d:0"><span class="bento-card__label">01 · Задача</span><p>Сначала выясняю, что аудитория хочет получить и почему. Без этого любое решение выглядит как догадка.</p><div class="bento-card__tags"><span>Разобраться в потребности</span><span>Уточнить требования</span><span>Сформулировать проблему</span></div></article>
+        <article class="bento-card" data-reveal style="--d:1"><span class="bento-card__label">02 · Контекст</span><p>Смотрю, как задача устроена сейчас: кто участвует, что мешает, какие есть обходные пути.</p><div class="bento-card__tags"><span>Пользователь</span><span>Ограничения</span><span>Альтернативы</span></div></article>
+        <article class="bento-card" data-reveal style="--d:2"><span class="bento-card__label">03 · Решение</span><p>Предлагаю конкретный шаг, а не общую идею. Ограничения помогают отсечь лишнее раньше разработки.</p><div class="bento-card__tags"><span>Гипотезы</span><span>Приоритеты</span><span>План проверки</span></div></article>
+        <article class="bento-card" data-reveal style="--d:3"><span class="bento-card__label">04 · Результат</span><p>Фиксирую, что изменилось. Если гипотеза не подтвердилась — это тоже результат, который экономит время команде.</p><div class="bento-card__tags"><span>Метрика</span><span>Обратная связь</span><span>Выводы</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--process" id="process">
+    <div class="container">
+      <header class="section__head"><p class="eyebrow" data-reveal>Как работаю</p><div class="section__headRow"><h2 class="h2" data-reveal>От задачи к результату<span class="accent">.</span></h2><p class="section__intro" data-reveal>Пять шагов, на каждом из которых видно, зачем мы делаем следующий.</p></div></header>
+      <div class="flow" data-reveal>
+        <div class="flow__line"><i></i></div>
+        <div class="flow__steps">
+          <div class="flow__step"><b>01</b><strong>Задача</strong><span>Что нужно получить и зачем</span></div>
+          <div class="flow__step"><b>02</b><strong>Контекст</strong><span>Пользователь, ограничения, альтернативы</span></div>
+          <div class="flow__step"><b>03</b><strong>Решение</strong><span>Гипотеза, приоритеты, план</span></div>
+          <div class="flow__step"><b>04</b><strong>Проверка</strong><span>Тест, метрика, обратная связь</span></div>
+          <div class="flow__step"><b>05</b><strong>Результат</strong><span>Что изменилось и что дальше</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--exp" id="experience">
+    <div class="container">
+      <header class="section__head"><p class="eyebrow" data-reveal>Опыт</p><div class="section__headRow"><h2 class="h2" data-reveal>Где и над чем работал<span class="accent">.</span></h2><p class="section__intro" data-reveal>Исследование, запуск, координация и работа с требованиями — маршрут за последние годы.</p></div></header>
+      <div class="timeline"><article class="exp" data-reveal style="--d:0"><div class="exp__period">2025 — сейчас</div><div class="exp__main"><h3 class="exp__role">Product Manager: собственные проекты</h3><p class="exp__company">Шесть проектов · Удалённо</p><p class="exp__summary">Исследование, гипотезы, интерфейс, проверка сценариев и финансовые расчёты. Собрал шесть кейсов — от discovery до работающих инструментов.</p><div class="exp__stack"><span>Discovery</span><span>Финмодель</span><span>Figma</span><span>SQLite</span></div></div><div class="exp__place">2025</div></article><article class="exp" data-reveal style="--d:1"><div class="exp__period">Июнь — конец 2025</div><div class="exp__main"><h3 class="exp__role">Продюсер проектов</h3><p class="exp__company">Частная практика · Удалённо</p><p class="exp__summary">Выявлял требования заказчика, согласовывал объём и сроки, решал, что сделать самому, а что отдать исполнителям. Ставил задачи по ТЗ, проверял материалы и организовывал правки.</p><div class="exp__stack"><span>Требования</span><span>Декомпозиция</span><span>Подрядчики</span></div></div><div class="exp__place">Июнь</div></article><article class="exp" data-reveal style="--d:2"><div class="exp__period">Осень 2024 — май 2025</div><div class="exp__main"><h3 class="exp__role">Режиссёр видеомонтажа / редактор</h3><p class="exp__company">Бизнес-школа и YouTube-блог «Достигатель» · Удалённо</p><p class="exp__summary">После сокращения команды взял на себя структуру выпусков, интро и графику; обсуждал с заказчиком содержание и развитие канала. Участвовал в создании 24 выпусков, суммарно набравших около 1,07 млн просмотров (командный результат).</p><div class="exp__stack"><span>Структура</span><span>Редактура</span><span>Аналитика</span></div></div><div class="exp__place">Осень 2024</div></article><article class="exp" data-reveal style="--d:3"><div class="exp__period">2019 — сентябрь 2024</div><div class="exp__main"><h3 class="exp__role">Режиссёр видеомонтажа</h3><p class="exp__company">Университет «Синергия» / Synergy Production · Москва</p><p class="exp__summary">Создавал шаблоны для типовых проектов, обосновал съёмку лекций в 1080p вместо 4K; шаблоны и настройки сокращали отдельные операции до 30% по личным замерам. Составлял задания motion-дизайнерам и писал инструкции.</p><div class="exp__stack"><span>Шаблоны</span><span>Процессы</span><span>Обучение</span></div></div><div class="exp__place">2019</div></article></div>
+    </div>
+  </section>
+
+  <section class="section section--edu" id="education">
+    <div class="container">
+      <header class="section__head"><p class="eyebrow" data-reveal>Обучение</p><div class="section__headRow"><h2 class="h2" data-reveal>Постоянно учусь<span class="accent">.</span></h2><p class="section__intro" data-reveal>Курсы и учебные проекты, где теория сразу превращалась в макет или процесс.</p></div></header>
+      <div class="edu-grid"><article class="edu-card" data-reveal style="--d:0"><span class="edu-card__year">2026</span><h3>Product Management</h3><p>Курс по продуктовому менеджменту: discovery, метрики, финмодель. Практика — собственные продуктовые кейсы.</p></article><article class="edu-card" data-reveal style="--d:1"><span class="edu-card__year">2025</span><h3>Продюсирование YouTube</h3><p>Курс Влада Козыры. Итоговый выпуск — проект «Ретроспектива. Давай поехали!»: гипотеза, сценарий, съёмка, аналитика.</p></article><article class="edu-card" data-reveal style="--d:2"><span class="edu-card__year">2023</span><h3>UX/UI · «Синергия»</h3><p>Внутренний курс. Итоговые работы: прототип приложения для подбора имплантов и лендинг банковских услуг в Figma.</p></article><article class="edu-card" data-reveal style="--d:3"><span class="edu-card__year">—</span><h3>Экономика · МГУПС МИИТ</h3><p>Высшее экономическое образование. Опыт работы с данными, расчётами и финансовыми моделями.</p></article><article class="edu-card" data-reveal style="--d:4"><span class="edu-card__year">—</span><h3>Основы C#</h3><p>Синтаксис, ООП и базовая работа с данными — достаточно, чтобы читать код и ставить задачи разработке.</p></article><article class="edu-card" data-reveal style="--d:5"><span class="edu-card__year">—</span><h3>Английский B1–B2</h3><p>Чтение документации и технических текстов, рабочая переписка.</p></article></div>
+    </div>
+  </section>
+
+  <section class="section section--contact" id="contact">
+    <div class="container">
+      <div class="contact__inner">
+        <p class="eyebrow" data-reveal>Контакт</p><h2 class="contact__title" data-reveal>Ищу роль<br />Product Manager.</h2><p class="contact__line" data-reveal><span>Отвечаю в течение дня. Готов к тестовому заданию.</span><span>Лучше всего написать в Telegram — там отвечаю быстрее.</span></p>
+        <a class="contact__mail" href="mailto:usanov.work@yandex.com" data-cursor="link"><span class="contact__mailText">usanov.work@yandex.com</span><span class="contact__mailIcon" aria-hidden="true">↗</span></a>
+        <a class="btn btn--solid contact__tg" href="https://t.me/KonstaUsanov" target="_blank" rel="noopener"><span>Написать в Telegram</span><span class="btn__icon" aria-hidden="true">↗</span></a>
+        <div class="contact__foot"><div class="contact__socials"><a href="https://t.me/KonstaUsanov" target="_blank" rel="noopener">Telegram ↗</a><a href="mailto:usanov.work@yandex.com">Email ↗</a></div></div>
+      </div>
+    </div>
+    <div class="contact__ghost" aria-hidden="true">УСАНОВ</div>
+  </section>
+</main>
+<footer class="footer"><div class="container footer__inner"><a href="#top" class="footer__top">Наверх ↑</a><span>Product Manager</span><span>© 2026 Константин Усанов</span></div></footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения" aria-hidden="true"><button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">Закрыть <span>✕</span></button><img class="lightbox__img" id="lightboxImg" alt="" /><span class="lightbox__hint">ESC — закрыть</span></div>
+<div class="transition" id="transition" aria-hidden="true"><div class="transition__inner"><span class="transition__brand">УСАНОВ</span><span class="transition__line"><i></i></span></div></div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

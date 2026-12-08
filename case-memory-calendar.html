@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Memory Calendar: фотоархив по дням и годам — кейс Константина Усанова</title>
+<meta name="description" content="Десктопный сортировщик личных фото: календарь по дате съёмки, неразрушающие правки, поиск дубликатов и офлайн-карта." />
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+<meta name="theme-color" content="#f7f6f2" />
+<meta property="og:title" content="Memory Calendar: фотоархив по дням и годам — кейс Константина Усанова" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111014'/%3E%3Ctext x='50' y='68' font-family='Montserrat,Arial' font-size='50' font-weight='600' fill='%23f7f6f2' text-anchor='middle'%3E%D0%9A%D0%A3%3C/text%3E%3C/svg%3E" />
+</head>
+<body class="case-page">
+<a class="skip" href="#caseRoot">Перейти к содержанию</a>
+<div class="grain" aria-hidden="true"></div>
+<header class="docbar" id="docbar">
+  <div class="docbar__inner">
+    <a class="docbar__back" href="index.html#cases"><span>←</span><span>Все кейсы</span></a>
+    <span class="docbar__title">Memory Calendar</span>
+    <nav class="docbar__toc" id="docToc" aria-label="Содержание кейса"><a href="#s1" class="docbar__link" data-toc="1"><b>01</b><span>Задача</span></a><a href="#s2" class="docbar__link" data-toc="2"><b>02</b><span>Продукт</span></a><a href="#s3" class="docbar__link" data-toc="3"><b>03</b><span>Решения</span></a><a href="#s4" class="docbar__link" data-toc="4"><b>04</b><span>Результат</span></a></nav>
+    <span class="docbar__count"><b id="tocNow">01</b> / 04</span>
+  </div>
+  <div class="docbar__progress"><i id="progressBar"></i></div>
+</header>
+
+<main id="caseRoot">
+  <header class="case-hero container">
+    <p class="eyebrow">Продукт · десктоп · 2025 — 2026</p>
+    <h1 class="case-hero__title">Memory Calendar: фотоархив по дням и годам</h1>
+    <div class="case-hero__row">
+      <p class="case-hero__lead">Папки по датам уже были, а нормального способа быстро просматривать, отбирать, править и выгружать снимки — нет. Memory Calendar собирает личный архив в календарь по дням, месяцам и годам — локально, без облака.</p>
+      <dl class="case-hero__meta">
+        <div><dt>Роль</dt><dd>Продукт и разработка</dd></div>
+        <div><dt>Тип</dt><dd>Десктоп · Python / Qt</dd></div>
+        <div><dt>Год</dt><dd>2025 — 2026</dd></div>
+      </dl>
+    </div>
+    <div class="projlinks"><a class="projlink projlink--main" href="https://github.com/TinoMakesDev/memory-calendar" target="_blank" rel="noopener"><span>Открыть репозиторий</span><i>↗</i></a></div>
+  </header>
+
+  <div class="case-cover container"><img src="assets/img/case-memory-calendar.jpg" alt="Сетка фотографий в Memory Calendar" /></div>
+
+  <section class="deck container" aria-label="История кейса"><article class="slide" id="s1" data-slide="1">
+  <div class="slide__main">
+    <p class="slide__kicker">01 · Задача</p>
+    <h2 class="slide__title">Задача: архив есть, работать с ним нельзя</h2>
+    <p class="slide__lead">Личный архив на 10–150 тысяч фото лежит локально, часто на внешнем диске. Найти кадр можно только перебирая папки, а удаление страшно, потому что непонятно, можно ли отменить.</p>
+    <ul class="slide__list"><li>Просмотр, отбор и правка живут в разных программах.</li><li>Одинаковые файлы расползлись по папкам, выгрузить отобранное можно только копированием.</li><li>Облачные альбомы требуют аккаунт и загрузку всего архива.</li></ul>
+    <div class="metrics"><div class="metric"><b>10–150 тыс.</b><span>фото в архиве</span></div><div class="metric"><b>0</b><span>облачных зависимостей</span></div></div>
+  </div>
+  
+</article>
+<article class="slide" id="s2" data-slide="2">
+  <div class="slide__main">
+    <p class="slide__kicker">02 · Продукт</p>
+    <h2 class="slide__title">Шесть экранов вместо одной галереи</h2>
+    <p class="slide__lead">Собрал приложение вокруг календаря: дата съёмки — естественная ось личного архива.</p>
+    <ul class="slide__list"><li>Calendar: дни, месяцы, годы, события и дубликаты.</li><li>All Media: вся библиотека с поиском, фильтрами и шестью сортировками.</li><li>Map, Gallery и Viewer: офлайн-карта геометок, сетка с пагинацией и полноэкранный просмотр с правками.</li></ul>
+    <div class="metrics"><div class="metric"><b>6</b><span>рабочих экранов</span></div><div class="metric"><b>4</b><span>режима календаря</span></div></div>
+  </div>
+  
+</article>
+<article class="slide" id="s3" data-slide="3">
+  <div class="slide__main">
+    <p class="slide__kicker">03 · Решения</p>
+    <h2 class="slide__title">Правки, которые можно отменить</h2>
+    <p class="slide__lead">Поворот, кроп и девять цветовых параметров хранятся в SQLite и не трогают оригиналы.</p>
+    <ul class="slide__list"><li>Неразрушающие правки: оригиналы остаются как есть, изменения применяются при экспорте.</li><li>Безопасное удаление в корзину приложения с undo и redo.</li><li>Поиск дубликатов по содержимому: SHA-256 для видео и выборка для крупных фото.</li></ul>
+    <div class="metrics"><div class="metric"><b>9</b><span>цветовых параметров</span></div><div class="metric"><b>SHA-256</b><span>поиск дублей</span></div></div>
+  </div>
+  
+</article>
+<article class="slide" id="s4" data-slide="4">
+  <div class="slide__main">
+    <p class="slide__kicker">04 · Результат</p>
+    <h2 class="slide__title">Скорость и проверка</h2>
+    <p class="slide__lead">Продукт доведён до версии 2.0 с измерениями и тестами, а не только с обещаниями.</p>
+    <ul class="slide__list"><li>Первая страница библиотеки открывается за 0,33 с.</li><li>122 функциональных теста и 42 smoke-теста — без падений.</li><li>Пять тестовых наборов, изолированный профиль и измеренные тайминги.</li></ul>
+    <div class="metrics"><div class="metric"><b>0,33 с</b><span>первая страница</span></div><div class="metric"><b>122</b><span>теста PASS</span></div><div class="metric"><b>42</b><span>smoke-теста PASS</span></div></div>
+  </div>
+  
+</article></section>
+
+  <section class="shots container" aria-label="Экраны проекта">
+  <header class="shots__head"><p class="eyebrow" data-reveal>Экраны</p><h2 class="h2" data-reveal>Как это выглядит<span class="accent">.</span></h2></header>
+  <div class="shots__grid"><figure class="shot" data-reveal><button type="button" class="shot__btn" data-zoom="assets/img/screens/mc-all_media.jpg" data-alt="All Media: вся библиотека с поиском и фильтрами." aria-label="Открыть изображение"><img src="assets/img/screens/mc-all_media.jpg" alt="All Media: вся библиотека с поиском и фильтрами." loading="lazy" /><span class="shot__zoom">Открыть ⤢</span></button><figcaption>All Media: вся библиотека с поиском и фильтрами.</figcaption></figure><figure class="shot" data-reveal><button type="button" class="shot__btn" data-zoom="assets/img/screens/mc-month.jpg" data-alt="Месяц: сетка снимков по датам съёмки." aria-label="Открыть изображение"><img src="assets/img/screens/mc-month.jpg" alt="Месяц: сетка снимков по датам съёмки." loading="lazy" /><span class="shot__zoom">Открыть ⤢</span></button><figcaption>Месяц: сетка снимков по датам съёмки.</figcaption></figure><figure class="shot" data-reveal><button type="button" class="shot__btn" data-zoom="assets/img/screens/mc-crop.jpg" data-alt="Кроп и поворот без изменения оригинала." aria-label="Открыть изображение"><img src="assets/img/screens/mc-crop.jpg" alt="Кроп и поворот без изменения оригинала." loading="lazy" /><span class="shot__zoom">Открыть ⤢</span></button><figcaption>Кроп и поворот без изменения оригинала.</figcaption></figure><figure class="shot" data-reveal><button type="button" class="shot__btn" data-zoom="assets/img/screens/mc-map.jpg" data-alt="Офлайн-карта геометок и кластеров." aria-label="Открыть изображение"><img src="assets/img/screens/mc-map.jpg" alt="Офлайн-карта геометок и кластеров." loading="lazy" /><span class="shot__zoom">Открыть ⤢</span></button><figcaption>Офлайн-карта геометок и кластеров.</figcaption></figure><figure class="shot" data-reveal><button type="button" class="shot__btn" data-zoom="assets/img/screens/mc-settings.jpg" data-alt="Настройки библиотеки и источников даты." aria-label="Открыть изображение"><img src="assets/img/screens/mc-settings.jpg" alt="Настройки библиотеки и источников даты." loading="lazy" /><span class="shot__zoom">Открыть ⤢</span></button><figcaption>Настройки библиотеки и источников даты.</figcaption></figure></div>
+</section>
+
+  <section class="case-out container">
+    <div class="case-out__grid">
+      <div><p class="eyebrow">Инструменты</p><ul class="tags"><li>Python</li><li>PySide6 (Qt 6)</li><li>SQLite</li><li>Pillow</li><li>OpenCV</li></ul></div>
+      <div><p class="eyebrow">Что дальше</p><p class="case-out__text">Следующий шаг — проверить решения на реальных пользователях и зафиксировать, что изменилось.</p></div>
+    </div>
+  </section>
+
+  <section class="case-next">
+    <div class="container case-next__inner">
+      <span class="case-next__label">Следующий кейс</span>
+      <a class="case-next__link" href="case-family-tree.html"><span>Family Tree</span><span>→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container footer__inner"><a href="index.html" class="footer__top">← На главную</a><span>Product Manager</span><span>© 2026 Константин Усанов</span></div></footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__scrim" data-drawer-close></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-label="Источник">
+    <header class="drawer__head">
+      <div><span class="drawer__label">Источник</span><b id="drawerTitle">Документ</b></div>
+      <div class="drawer__actions"><a id="drawerOpen" href="#" target="_blank" rel="noopener">Открыть отдельно ↗</a><button type="button" id="drawerClose" aria-label="Закрыть источник">Закрыть ✕</button></div>
+    </header>
+    <iframe id="drawerFrame" title="Документ-источник"></iframe>
+  </aside>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения" aria-hidden="true"><button class="lightbox__close" id="lightboxClose" aria-label="Закрыть">Закрыть <span>✕</span></button><img class="lightbox__img" id="lightboxImg" alt="" /><span class="lightbox__hint">ESC — закрыть</span></div>
+<div class="transition" id="transition" aria-hidden="true"><div class="transition__inner"><span class="transition__brand">УСАНОВ</span><span class="transition__line"><i></i></span></div></div>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>

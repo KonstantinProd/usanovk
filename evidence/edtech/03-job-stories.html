@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Job Stories — EdTech-кейс</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css">
+<style id="site-skin">
+:root{--ink:#111014;--ink-2:#3b3942;--ink-3:#797680;--line:rgba(17,16,20,.13);--line-2:rgba(17,16,20,.07);--bg:#f7f6f2;--bg-soft:#fffefa;--accent:#4334ff;--accent-soft:#eae7ff}
+html{scroll-behavior:smooth;scroll-padding-top:170px;-webkit-text-size-adjust:100%}
+body{background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important;font-family:"Montserrat",system-ui,sans-serif!important;line-height:1.7!important}
+.wrap{max-width:980px!important;margin:0 auto!important;padding:172px 28px 70px!important}
+h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-.045em!important;font-weight:600!important;color:var(--ink)!important;margin-bottom:18px!important}
+h2{font-size:22px!important;line-height:1.25!important;letter-spacing:-.02em!important;color:var(--ink)!important;border-color:var(--line)!important;margin-top:42px!important}
+h3{color:var(--ink-soft)!important;font-size:15px!important}
+p,li,td,th{color:var(--ink-soft)}
+a{color:var(--accent)!important;border-bottom-color:rgba(67,52,255,.3)!important}
+a:hover{border-bottom-color:var(--accent)!important}
+table{font-size:13px!important}
+th{border-bottom:2px solid var(--ink)!important;color:var(--ink)!important}
+td{border-bottom:1px solid var(--line)!important}
+.formula,.toc,.conclusion{background:var(--bg-soft)!important}
+.conclusion strong{color:var(--accent)!important}
+.callout{border-left-color:var(--accent)!important}
+small,.src,.note{color:var(--ink-3)!important}
+.docnav{position:sticky;top:0;z-index:90;background:rgba(247,246,242,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.docnav__in{max-width:980px;margin:auto;padding:0 28px;height:54px;display:flex;align-items:center;gap:18px}
+.docnav__back{font-size:12px!important;color:var(--muted)!important;border:0!important;white-space:nowrap}
+.docnav__back:hover{color:var(--accent)!important}
+.docnav__title{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docnav__toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:980px;margin:auto;padding:0 28px 10px;scroll-behavior:smooth}
+.docnav__toc::-webkit-scrollbar{display:none}
+.docnav__toc a{font-size:10.5px;border:1px solid var(--line)!important;border-radius:999px;padding:5px 7px;white-space:nowrap;color:var(--ink-soft)!important;transition:background .3s,color .3s}
+.docnav__toc a:hover{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)!important}
+@media(min-width:861px){.docnav__toc{flex-wrap:wrap;row-gap:6px;padding-bottom:10px}}
+.docnav__bar{display:block;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.docnav.is-current a[data-hit]{background:var(--accent);color:#fff!important;border-color:var(--accent)!important}
+@media(max-width:860px){.wrap{padding:110px 18px 50px!important}.docnav__in,.docnav__toc{padding-left:18px;padding-right:18px}.docnav__title{font-size:12px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.docnav__bar');
+  var nav=document.querySelector('.docnav');
+  var hits=Array.prototype.slice.call(document.querySelectorAll('[data-hit]'));
+  function update(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+    var best=null;
+    hits.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<180)best=a;});
+    if(nav){hits.forEach(function(a){a.classList.remove('is-current')});if(best)best.classList.add('is-current')}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+});
+</script>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+</head>
+<body>
+<header class="docnav"><div class="docnav__in"><a class="docnav__back" href="index.html">← Карта проекта</a><span class="docnav__title">Job Stories</span></div><nav class="docnav__toc" aria-label="Оглавление документа"><a href="#format" data-hit>Формат и проверка</a><a href="#table" data-hit>Сводная таблица историй</a><a href="#variants" data-hit>Краткие формулировки</a><a href="#emotional" data-hit>Эмоциональные и социальные задачи</a><a href="#priority" data-hit>Приоритеты проверки</a><a href="#limits" data-hit>Ограничения</a></nav><i class="docnav__bar"></i></header>
+<div class="wrap">
+
+<div class="topnav">
+  <a href="index.html">Все документы</a>
+  <span class="sep">/</span>
+  <span class="current">Job Stories</span>
+</div>
+
+<h1>Job Stories</h1>
+
+<p class="lead">Десять гипотез о задачах клиентов по сегментам A1.1–A3. Каждая история описывает ситуацию, желаемый прогресс и результат, а не конкретное решение. Это не требования к продукту.</p>
+
+<div class="toc">
+<strong>Содержание</strong>
+<ol>
+<li><a href="#format">Формат и проверка</a></li>
+<li><a href="#table">Сводная таблица историй</a></li>
+<li><a href="#variants">Краткие формулировки</a></li>
+<li><a href="#emotional">Эмоциональные и социальные задачи</a></li>
+<li><a href="#priority">Приоритеты проверки</a></li>
+<li><a href="#limits">Ограничения</a></li>
+</ol>
+</div>
+
+<h2 id="format">Формат и проверка</h2>
+
+<div class="formula">
+<span class="lbl">Формула</span><br>
+Когда [ситуация], я хочу [добиться прогресса], чтобы [получить результат].
+</div>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Проверочный вопрос</th><th>Зачем</th></tr></thead>
+<tbody>
+<tr><td>Может ли клиент решить задачу без нашего продукта?</td><td>Если да — это нормально; история не должна требовать продукт</td></tr>
+<tr><td>Не встроен ли заранее выбранный инструмент?</td><td>Иначе история превращается в описание решения, а не задачи</td></tr>
+<tr><td>Основана ли история на наблюдении или гипотезе?</td><td>Статус показывает степень доказательности</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="table">Сводная таблица историй</h2>
+
+<div class="table-scroll wide">
+<table class="data-table">
+<thead>
+<tr>
+<th>Код</th>
+<th>Сегмент</th>
+<th>Когда (ситуация)</th>
+<th>Я хочу (прогресс)</th>
+<th>Чтобы (результат)</th>
+<th>Основания</th>
+<th>Ограничение</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="code">JS-01</td><td>A1.1</td>
+<td>Хочу создать первый продукт на основе экспертизы</td>
+<td>Собрать знания в понятную программу и обсудить её с доверенным человеком</td>
+<td>Перейти от идеи к первым занятиям</td>
+<td>интервью; L8; B52</td>
+<td>Особенно близко участнице интервью</td>
+<td><span class="tag int">интервью</span></td>
+</tr>
+<tr>
+<td class="code">JS-02</td><td>A1.1</td>
+<td>Решил подготовить записанные материалы</td>
+<td>Выбрать способ записи и монтажа под доступные ресурсы</td>
+<td>Получить материал приемлемого качества</td>
+<td>L1, L9, B4–B6</td>
+<td>Только если выбран записанный формат</td>
+<td><span class="tag src">источник</span></td>
+</tr>
+<tr>
+<td class="code">JS-03</td><td>A1.1</td>
+<td>Понимаю, какую программу хочу провести</td>
+<td>Найти подходящих участников и объяснить ценность программы</td>
+<td>Начать первый поток</td>
+<td>интервью; L1, L8</td>
+<td>Покупатель и ученик могут не совпадать</td>
+<td><span class="tag int">интервью</span></td>
+</tr>
+<tr>
+<td class="code">JS-04</td><td>A1.2</td>
+<td>Команда вместе готовит первый продукт</td>
+<td>Понять, какие задачи и компетенции нужны и кто за них отвечает</td>
+<td>Довести продукт до первого запуска</td>
+<td>L11, L12, L15</td>
+<td>Состав ролей зависит от случая</td>
+<td><span class="tag src">источник</span></td>
+</tr>
+<tr>
+<td class="code">JS-05</td><td>A1.2</td>
+<td>Появилась идея первого курса</td>
+<td>Проверить интерес аудитории до завершения продукта</td>
+<td>Решить, стоит ли продолжать подготовку и вложения</td>
+<td>L12 — платные вебинары</td>
+<td>Не все команды выбирают такой порядок</td>
+<td><span class="tag src">источник</span></td>
+</tr>
+<tr>
+<td class="code">JS-06</td><td>A2.1</td>
+<td>Готовлю следующий запуск после предыдущего опыта</td>
+<td>Понять, что изменить в продукте и работе</td>
+<td>Не повторять прежние проблемы</td>
+<td>L18, B61, B82</td>
+<td>Реконструкция цикла</td>
+<td><span class="tag rec">реконструкция</span></td>
+</tr>
+<tr>
+<td class="code">JS-07</td><td>A2.1</td>
+<td>Подготовка материалов занимает слишком много времени</td>
+<td>Решить, что сделать самому, а где привлечь помощь</td>
+<td>Выпустить продукт и сохранить время для практики</td>
+<td>B34, B41, B61</td>
+<td>Приоритет экономии времени не проверен</td>
+<td><span class="tag hyp">гипотеза</span></td>
+</tr>
+<tr>
+<td class="code">JS-08</td><td>A2.2</td>
+<td>Готовлю курс с преподавателями и подрядчиками</td>
+<td>Согласовать задачи, сроки и требования к материалам</td>
+<td>Получить продукт к нужному моменту</td>
+<td>L1, L18, B38–B39</td>
+<td>Покупатель помощи неизвестен</td>
+<td><span class="tag src">источник</span></td>
+</tr>
+<tr>
+<td class="code">JS-09</td><td>A2.2</td>
+<td>Результат прошлого запуска не устроил</td>
+<td>Понять с командой, что изменить в продукте и продвижении</td>
+<td>Подготовить следующий запуск</td>
+<td>L1 — командная переработка</td>
+<td>Один случай</td>
+<td><span class="tag src">источник</span></td>
+</tr>
+<tr>
+<td class="code">JS-10</td><td>A3</td>
+<td>Растёт число материалов и участников</td>
+<td>Организовать совместную работу</td>
+<td>Управлять сроками и сохранять качество</td>
+<td>B22, B39, B49</td>
+<td>Неприоритетная гипотеза</td>
+<td><span class="tag hyp">гипотеза</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="variants">Краткие формулировки</h2>
+
+<p>Короткая версия нужна для интервью, полная — для документа. Это не отдельные истории.</p>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Код</th><th>Короткая формулировка</th><th>Где удобна</th></tr></thead>
+<tbody>
+<tr><td class="code">JS-01</td><td>Собрать разрозненные знания в программу и обсудить её с доверенным человеком</td><td>Проверить, звучит ли задача сама по себе</td></tr>
+<tr><td class="code">JS-03</td><td>Найти первых участников и объяснить, почему программа стоит внимания</td><td>Понять, что важнее: программа или поиск клиентов</td></tr>
+<tr><td class="code">JS-06</td><td>Понять, что изменить в следующем запуске, чтобы не повторить старое</td><td>Интервью об опыте автора</td></tr>
+<tr><td class="code">JS-07</td><td>Решить, что делать самому, а что отдать, когда времени не хватает</td><td>Проверка гипотезы о делегировании</td></tr>
+<tr><td class="code">JS-08</td><td>Согласовать задачи, сроки и требования, чтобы материалы были готовы к запуску</td><td>Разговор с владельцем или небольшой школой</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="emotional">Эмоциональные и социальные задачи</h2>
+
+<p>Мотивы не заполняются автоматически для каждого архетипа: они включаются только там, где помогают понять решение. <span class="tag hyp">гипотеза</span></p>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Архетип</th><th>Возможный мотив</th><th>Статус</th></tr></thead>
+<tbody>
+<tr><td>A1.1</td><td>Чувствовать уверенность в собственной экспертизе и программе</td><td>Сигнал одного интервью; перенос на сегмент — гипотеза</td></tr>
+<tr><td>A1.2</td><td>Чувствовать ясность и согласованность с партнёрами</td><td><span class="tag hyp">гипотеза</span></td></tr>
+<tr><td>A2.1</td><td>Чувствовать контроль над собственным временем</td><td><span class="tag hyp">гипотеза</span></td></tr>
+<tr><td>A2.2</td><td>Сохранять доверие команды и участников при выполнении обещаний</td><td><span class="tag hyp">гипотеза</span></td></tr>
+<tr><td>A3</td><td>Выглядеть надёжным организатором перед руководством и командой</td><td><span class="tag hyp">гипотеза</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="priority">Приоритеты проверки</h2>
+
+<div class="table-scroll wide">
+<table class="data-table">
+<thead><tr><th>№</th><th>Код</th><th>Почему проверяем</th><th>Вопрос для интервью</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="code">JS-01</td><td>Ближайшая задача участницы интервью; проверяет, нужен ли продукт на этапе идеи</td><td>«Что ты уже делал, чтобы собрать программу? Кто помогал?»</td></tr>
+<tr><td>2</td><td class="code">JS-03</td><td>Поиск участников может оказаться важнее производства</td><td>«Что было самым сложным в наборе первой группы?»</td></tr>
+<tr><td>3</td><td class="code">JS-06</td><td>Проверяет ценность улучшения у авторов с опытом</td><td>«Что именно ты изменил бы в следующем запуске?»</td></tr>
+<tr><td>4</td><td class="code">JS-07</td><td>Проверяет ядро исходной гипотезы о времени и помощи</td><td>«Где ты остановился бы сам, а где позвал специалиста?»</td></tr>
+<tr><td>5</td><td class="code">JS-08</td><td>Проверяет командный сценарий и покупателя</td><td>«Кто решает, что нанимать помощь, и кто платил в прошлый раз?»</td></tr>
+<tr><td>—</td><td class="code">JS-10</td><td>Вне первой проверки: A3 не основная ЦА</td><td>Не проверяется на текущем этапе</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="limits">Ограничения</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Ограничение</th><th>Следствие</th></tr></thead>
+<tbody>
+<tr><td>Истории — не требования к продукту</td><td>Их нужно проверять в интервью и конкретных тестах</td></tr>
+<tr><td>Разная доказательность</td><td>Часть историй опирается на открытые случаи, часть — на одно интервью</td></tr>
+<tr><td>Формулировки будут меняться</td><td>После следующих интервью приоритеты и сами истории могут сместиться</td></tr>
+<tr><td>Нет оценки рынка и цены</td><td>История не говорит, сколько людей заплатят и за какой результат</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="footer-nav">
+  <a href="02-archetypes.html">← Архетипы и прото-персоны</a>
+  <a href="04-cjm.html">CJM →</a>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Архетипы и прото-персоны — EdTech-кейс</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css">
+<style id="site-skin">
+:root{--ink:#111014;--ink-2:#3b3942;--ink-3:#797680;--line:rgba(17,16,20,.13);--line-2:rgba(17,16,20,.07);--bg:#f7f6f2;--bg-soft:#fffefa;--accent:#4334ff;--accent-soft:#eae7ff}
+html{scroll-behavior:smooth;scroll-padding-top:170px;-webkit-text-size-adjust:100%}
+body{background:var(--bg)!important;color:var(--ink)!important;font-size:15px!important;font-family:"Montserrat",system-ui,sans-serif!important;line-height:1.7!important}
+.wrap{max-width:980px!important;margin:0 auto!important;padding:172px 28px 70px!important}
+h1{font-size:clamp(30px,4vw,48px)!important;line-height:1.1!important;letter-spacing:-.045em!important;font-weight:600!important;color:var(--ink)!important;margin-bottom:18px!important}
+h2{font-size:22px!important;line-height:1.25!important;letter-spacing:-.02em!important;color:var(--ink)!important;border-color:var(--line)!important;margin-top:42px!important}
+h3{color:var(--ink-soft)!important;font-size:15px!important}
+p,li,td,th{color:var(--ink-soft)}
+a{color:var(--accent)!important;border-bottom-color:rgba(67,52,255,.3)!important}
+a:hover{border-bottom-color:var(--accent)!important}
+table{font-size:13px!important}
+th{border-bottom:2px solid var(--ink)!important;color:var(--ink)!important}
+td{border-bottom:1px solid var(--line)!important}
+.formula,.toc,.conclusion{background:var(--bg-soft)!important}
+.conclusion strong{color:var(--accent)!important}
+.callout{border-left-color:var(--accent)!important}
+small,.src,.note{color:var(--ink-3)!important}
+.docnav{position:sticky;top:0;z-index:90;background:rgba(247,246,242,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.docnav__in{max-width:980px;margin:auto;padding:0 28px;height:54px;display:flex;align-items:center;gap:18px}
+.docnav__back{font-size:12px!important;color:var(--muted)!important;border:0!important;white-space:nowrap}
+.docnav__back:hover{color:var(--accent)!important}
+.docnav__title{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docnav__toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:980px;margin:auto;padding:0 28px 10px;scroll-behavior:smooth}
+.docnav__toc::-webkit-scrollbar{display:none}
+.docnav__toc a{font-size:10.5px;border:1px solid var(--line)!important;border-radius:999px;padding:5px 7px;white-space:nowrap;color:var(--ink-soft)!important;transition:background .3s,color .3s}
+.docnav__toc a:hover{background:var(--ink);color:var(--paper)!important;border-color:var(--ink)!important}
+@media(min-width:861px){.docnav__toc{flex-wrap:wrap;row-gap:6px;padding-bottom:10px}}
+.docnav__bar{display:block;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%}
+.docnav.is-current a[data-hit]{background:var(--accent);color:#fff!important;border-color:var(--accent)!important}
+@media(max-width:860px){.wrap{padding:110px 18px 50px!important}.docnav__in,.docnav__toc{padding-left:18px;padding-right:18px}.docnav__title{font-size:12px}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var bar=document.querySelector('.docnav__bar');
+  var nav=document.querySelector('.docnav');
+  var hits=Array.prototype.slice.call(document.querySelectorAll('[data-hit]'));
+  function update(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(bar)bar.style.transform='scaleX('+(h>0?Math.min(1,window.scrollY/h):0)+')';
+    var best=null;
+    hits.forEach(function(a){var el=document.querySelector(a.getAttribute('href'));if(el&&el.getBoundingClientRect().top<180)best=a;});
+    if(nav){hits.forEach(function(a){a.classList.remove('is-current')});if(best)best.classList.add('is-current')}
+  }
+  window.addEventListener('scroll',update,{passive:true});update();
+});
+</script>
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+</head>
+<body>
+<header class="docnav"><div class="docnav__in"><a class="docnav__back" href="index.html">← Карта проекта</a><span class="docnav__title">Архетипы и прото-персоны</span></div><nav class="docnav__toc" aria-label="Оглавление документа"><a href="#terms" data-hit>Архетип или прото-персона</a><a href="#map" data-hit>Сводная таблица архетипов</a><a href="#detail" data-hit>Профили архетипов</a><a href="#personas" data-hit>Прото-персоны</a><a href="#check" data-hit>Что проверять</a><a href="#limits" data-hit>Ограничения</a></nav><i class="docnav__bar"></i></header>
+<div class="wrap">
+
+<div class="topnav">
+  <a href="index.html">Все документы</a>
+  <span class="sep">/</span>
+  <span class="current">Архетипы и персоны</span>
+</div>
+
+<h1>Архетипы и прото-персоны</h1>
+
+<p class="lead">Пять составных архетипов как каркас исследования и три прото-персоны как проверяемые снимки. Ни одна карточка не описывает конкретного человека и не означает, что представитель группы обладает всеми перечисленными чертами.</p>
+
+<div class="toc">
+<strong>Содержание</strong>
+<ol>
+<li><a href="#terms">Архетип или прото-персона</a></li>
+<li><a href="#map">Сводная таблица архетипов</a></li>
+<li><a href="#detail">Профили архетипов</a></li>
+<li><a href="#personas">Прото-персоны</a></li>
+<li><a href="#check">Что проверять</a></li>
+<li><a href="#limits">Ограничения</a></li>
+</ol>
+</div>
+
+<h2 id="terms">Архетип или прото-персона</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Характеристика</th><th>Архетип</th><th>Прото-персона</th></tr></thead>
+<tbody>
+<tr><td><b>Что это</b></td><td>Рабочая модель группы: задачи, триггеры, трудности, критерии</td><td>Гипотетический конкретный человек с набором черт</td></tr>
+<tr><td><b>Основание</b></td><td>Несколько историй, карточек и одно интервью</td><td>Один архетип плюс контекст интервью или типичной ситуации</td></tr>
+<tr><td><b>Сколько людей описывает</b></td><td>Группу без привязки к человеку</td><td>Условного одного представителя</td></tr>
+<tr><td><b>Главный риск</b></td><td>Сборная «средняя» модель, которой нет в жизни</td><td>Чужие детали, приписанные одному человеку</td></tr>
+<tr><td><b>Как проверять</b></td><td>Сравнить приоритеты задач у нескольких представителей</td><td>Найти человека с похожим контекстом и проверить боль и действия</td></tr>
+<tr><td><b>Роль сейчас</b></td><td>Каркас документов, Job Stories и CJM</td><td>Подготовка вопросов к интервью и проверка оффера</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout">
+<p><b>Вывод.</b> Архетипы не смешивают детали разных историй; прото-персоны удобны для интервью, но не являются результатом исследования. Контекст участницы — дети, пять учеников, ремонт ноутбука — остаётся её контекстом, а не свойством всех экспертов. <span class="tag int">интервью N</span></p>
+</div>
+
+<h2 id="map">Сводная таблица архетипов</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Код</th><th>Кто это</th><th>Стадия</th><th>Организация</th><th>Ключевая задача</th><th>Роль в исследовании</th><th>Основания</th></tr></thead>
+<tbody>
+<tr><td class="code">A1.1</td><td>Эксперт, первый собственный продукт</td><td>Первый продукт</td><td>Преимущественно сам</td><td>Собрать программу, выбрать формат, найти участников</td><td>Изучать отдельно</td><td><span class="tag src">L1, L8, L9</span> <span class="tag int">интервью</span></td></tr>
+<tr><td class="code">A1.2</td><td>Первый продукт с партнёром или командой</td><td>Первый продукт</td><td>Несколько участников</td><td>Распределить роли и провести первый запуск</td><td>Сравнительный</td><td><span class="tag src">L11, L12, L15, L18</span></td></tr>
+<tr><td class="code">A2.1</td><td>Опытный автор, работает сам</td><td>Есть опыт запуска</td><td>Основная работа у автора</td><td>Улучшить следующий запуск без чрезмерной нагрузки</td><td>Основное направление</td><td><span class="tag src">B34, B61, B82</span></td></tr>
+<tr><td class="code">A2.2</td><td>Опытный автор или небольшая школа с командой</td><td>Есть опыт запуска</td><td>Роли распределены</td><td>Организовать выпуск продукта и следующий запуск</td><td>Основное направление</td><td><span class="tag src">B38–B39</span> <span class="tag rec">L1, L18, L29</span></td></tr>
+<tr><td class="code">A3</td><td>Более крупная школа</td><td>Развитый процесс</td><td>Много ролей и направлений</td><td>Поддерживать выпуск материалов при сложности процессов</td><td>Граница, не ЦА</td><td><span class="tag src">B22, B39, B49</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="detail">Профили архетипов</h2>
+
+<h3>A1.1 — первый продукт преимущественно самостоятельно</h3>
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Параметр</th><th>Описание</th></tr></thead>
+<tbody>
+<tr><td><b>Контекст</b></td><td>Профессиональная практика; первый продукт ещё не запущен; формат может быть живым, записанным, текстовым или смешанным. Решения принимаются преимущественно самим автором.</td></tr>
+<tr><td><b>Задачи</b></td><td>Собрать знания в программу; выбрать формат; найти первых участников; понять, какая помощь нужна.</td></tr>
+<tr><td><b>Триггеры</b></td><td>Прежний формат недоступен; интерес аудитории; желание работать по своей программе; подготовка сложнее ожиданий.</td></tr>
+<tr><td><b>Трудности</b></td><td>Структура продукта и обратная связь; продажи и доверие; запись и переделки; выбор, что делать самому.</td></tr>
+<tr><td><b>Обходные пути</b></td><td>Самоподготовка; знакомые сервисы; советы знакомых; живой формат; разовая консультация.</td></tr>
+<tr><td><b>Критерии покупки</b> <span class="tag hyp">гипотеза</span></td><td>Понятный результат; доверие; обратная связь; объём личного участия; бюджет.</td></tr>
+<tr><td><b>Возражения</b> <span class="tag hyp">гипотеза</span></td><td>«Сначала разберусь сам»; «Мне важнее понять, кто купит»; «Возьму отдельную консультацию»; «Нет бюджета».</td></tr>
+<tr><td><b>Статус</b></td><td>Есть основания в историях и интервью; приоритет проблем и готовность платить требуют проверки.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>A1.2 — первый продукт с партнёром или командой</h3>
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Параметр</th><th>Описание</th></tr></thead>
+<tbody>
+<tr><td><b>Контекст</b></td><td>Партнёрство, временная команда или сотрудничество со школой. Роли: эксперт, организатор, продюсер, технические специалисты.</td></tr>
+<tr><td><b>Задачи</b></td><td>Распределить обязанности; закрыть нехватку компетенции; подготовить продукт и запуск; проверить интерес до полного производства.</td></tr>
+<tr><td><b>Обходные пути и триггеры</b></td><td>Роли по компетенциям; наём оператора или продюсера; передача операционки партнёру; платный вебинар до курса. Триггер — затянутый запуск или нехватка компетенций.</td></tr>
+<tr><td><b>Трудности</b></td><td>Ответственность; сроки; поиск покупателей после производства; зависимость от договорённостей.</td></tr>
+<tr><td><b>Критерии покупки</b> <span class="tag hyp">гипотеза</span></td><td>Ясный объём чужой работы; встраивание в распределённые роли; решение под конкретный этап.</td></tr>
+<tr><td><b>Статус</b></td><td>Несколько историй первого продукта с распределением ролей; кто покупает помощь — неизвестно.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>A2.1 — опытный автор, работает преимущественно сам</h3>
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Параметр</th><th>Описание</th></tr></thead>
+<tbody>
+<tr><td><b>Контекст</b></td><td>Есть хотя бы один запуск; основная работа и решения остаются у автора; точечная помощь знакомых и подрядчиков возможна. Наличие прибыли неизвестно.</td></tr>
+<tr><td><b>Задачи</b></td><td>Улучшить следующий запуск; выпускать материалы без личной перегрузки; решить, что делегировать; не повторять прежние ошибки.</td></tr>
+<tr><td><b>Триггеры</b></td><td>Подготовка следующего продукта; обновление старого; повторные исправления; заметные задержки.</td></tr>
+<tr><td><b>Трудности</b></td><td>Сценарий и подготовка; повторная запись; технические задачи конкурируют с основной практикой.</td></tr>
+<tr><td><b>Обходные пути</b></td><td>Привычные инструменты; самостоятельная подготовка; знакомые; разовые услуги; смена формата.</td></tr>
+<tr><td><b>Критерии покупки</b> <span class="tag hyp">гипотеза</span></td><td>Экономия полного времени; применение на ближайшем курсе; сравнение с точечным подрядчиком; предсказуемый объём своей работы.</td></tr>
+<tr><td><b>Возражения</b> <span class="tag hyp">гипотеза</span></td><td>«Я уже умею»; «Проще заказать монтаж»; «Некогда осваивать инструмент»; «Не уверен в цене».</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>A2.2 — опытный автор или небольшая школа с командой</h3>
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Параметр</th><th>Описание</th></tr></thead>
+<tbody>
+<tr><td><b>Контекст</b></td><td>Есть опыт запуска; партнёры, преподаватели, помощники и подрядчики. Размер команды жёстко не задан; покупатель помощи неизвестен.</td></tr>
+<tr><td><b>Задачи</b></td><td>Улучшить продукт; распределить задачи; получить материалы к сроку; поддержать качество и обратную связь.</td></tr>
+<tr><td><b>Триггеры</b></td><td>Прошлый результат не устроил; новый курс; нехватка людей или компетенций; задержки и переделки.</td></tr>
+<tr><td><b>Трудности</b></td><td>Согласование; зависимость от спикеров; повторные записи; контроль исполнителей; непонимание, что менять после неудачи.</td></tr>
+<tr><td><b>Обходные пути</b></td><td>Распределение внутри команды; точечные подрядчики; договорённости и шаблоны; переорганизация после запуска.</td></tr>
+<tr><td><b>Критерии покупки</b> <span class="tag hyp">гипотеза</span></td><td>Разделение ответственности; встраивание в текущий процесс; польза нескольким участникам; понятные сроки.</td></tr>
+<tr><td><b>Возражения</b> <span class="tag hyp">гипотеза</span></td><td>«У нас уже есть команда»; «Внедрение займёт слишком много времени»; «Нужна помощь с продажами».</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>A3 — более крупная школа</h3>
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Параметр</th><th>Описание</th></tr></thead>
+<tbody>
+<tr><td><b>Контекст</b></td><td>Большой объём материалов, несколько ролей и направлений, собственная инфраструктура и стандарты.</td></tr>
+<tr><td><b>Задача</b></td><td>Поддерживать и развивать выпуск материалов при высокой сложности процессов.</td></tr>
+<tr><td><b>Роль в исследовании</b></td><td>Не переносить данные крупных проектов на соло-авторов; оставить направление на будущее. Отдельный оффер и CJM не разрабатываются.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="personas">Прото-персоны</h2>
+
+<p>Три карточки — гипотезы для интервью. Возраст и доход не установлены и намеренно не заполняются.</p>
+
+<div class="table-scroll wide">
+<table class="data-table">
+<thead><tr><th>Параметр</th><th>P1. Эксперт с живой программой<br><span class="tag int">интервью</span></th><th>P2. Опытный автор-одиночка<br><span class="tag hyp">гипотеза</span></th><th>P3. Продюсер небольшой школы<br><span class="tag hyp">гипотеза</span></th></tr></thead>
+<tbody>
+<tr><td><b>Сегмент</b></td><td>A1.1, ситуация живой программы</td><td>A2.1</td><td>A2.2</td></tr>
+<tr><td><b>Контекст</b></td><td>Есть практика работы с детьми; первый продукт ещё не запущен; план — живые встречи</td><td>Есть хотя бы один запуск; работа и решения остаются у автора</td><td>Есть запуск; партнёры, преподаватели, подрядчики; владелец совмещает автора и организатора</td></tr>
+<tr><td><b>Цель</b></td><td>Собрать разрозненные знания в программу и начать занятия</td><td>Повторить или улучшить запуск, сохранив время для практики</td><td>Выпустить обновлённый продукт в срок и сохранить качество</td></tr>
+<tr><td><b>Боли</b></td><td>Структура программы; первые участники; доверие; техническая рутина</td><td>Сценарий и подготовка; повторные записи; выбор, что делегировать</td><td>Задержки и переделки; контроль исполнителей; что менять после неудачи</td></tr>
+<tr><td><b>Альтернативы</b></td><td>Обсуждение с коллегой; доверенный педагог; отдельная консультация</td><td>Привычные инструменты; знакомые; разовая услуга</td><td>Внутреннее распределение; подрядчики; шаблоны; переорганизация</td></tr>
+<tr><td><b>Триггер</b></td><td>Желание работать по своей программе</td><td>Подготовка следующего продукта</td><td>Плохой результат прошлого или новый курс</td></tr>
+<tr><td><b>Возражение</b></td><td>Не хочет проходить большой курс; нужна помощь под запрос</td><td>«Уже умею», «Проще заказать монтаж»</td><td>«У нас уже есть команда», «Внедрение долгое»</td></tr>
+<tr><td><b>Что проверить</b></td><td>Купит ли персональную помощь и какой результат сочтёт достаточным</td><td>Приоритетна ли экономия времени и как выбирается подрядчик</td><td>Кто решает и платит; готовы ли участники менять процесс</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="check">Что проверять</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Вопрос</th><th>Сегмент</th><th>Как проверить</th></tr></thead>
+<tbody>
+<tr><td>Какая задача важнее: продажи, программа, производство, команда?</td><td>A1.1, A2.1, A2.2</td><td>Интервью о последнем реальном проекте без наводящих формулировок</td></tr>
+<tr><td>Что человек уже делал, чтобы решить задачу?</td><td>Все приоритетные</td><td>Восстановить последовательность действий и альтернативы</td></tr>
+<tr><td>Обучение, консультация, сопровождение или услуга?</td><td>A2.1, A2.2</td><td>Спросить о прошлых покупках, затем показать конкретные варианты</td></tr>
+<tr><td>Кто принимает решение и кто платит?</td><td>A1.2, A2.2</td><td>Разобрать последний найм специалиста или покупку помощи</td></tr>
+<tr><td>Готов ли человек принять конкретное предложение и цену?</td><td>Выбранный сегмент</td><td>Проверка оффера с прозрачными условиями</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="limits">Ограничения</h2>
+
+<div class="table-scroll">
+<table class="data-table">
+<thead><tr><th>Ограничение</th><th>Следствие</th></tr></thead>
+<tbody>
+<tr><td>Архетипы — составные модели</td><td>Черты одного человека не переносятся на всю группу автоматически</td></tr>
+<tr><td>Одно интервью</td><td>Оно уточняет границы A1.1, но не даёт выводов обо всех экспертах</td></tr>
+<tr><td>Часть черт — гипотезы</td><td>Критерии покупки, возражения и мотивы нужно проверять</td></tr>
+<tr><td>Разные уровни данных</td><td>Коды L и B отсылают к пересказам и карточкам; оригиналы не перепроверялись</td></tr>
+<tr><td>Цена 120 000 ₽</td><td>Цена исходной концепции; готовность платить не подтверждена</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="footer-nav">
+  <a href="01-segments.html">← Сегментация</a>
+  <a href="03-job-stories.html">Job Stories →</a>
+</div>
+
+</div>
+</body>
+</html>
